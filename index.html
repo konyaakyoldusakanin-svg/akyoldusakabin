@@ -116,34 +116,29 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <button class="float-wa" onclick="askGeneralWhatsApp()">💬 WhatsApp Bilgi / Sor</button>
 
 <div id="detailModal" class="modal" style="display: none;"><div class="modal-box">
-<div class="modal-header"><h3 id="detTitle">Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</h3><button class="btn-sm btn-danger" onclick="closeDetail()">Kapat ✕</button></div>
-<img id="detMainImg" class="gallery-main" src="" alt="" style="display: none;">
+<div class="modal-header"><h3 id="detTitle">Ürün Detayı</h3><button class="btn-sm btn-danger" onclick="closeDetail()">Kapat ✕</button></div>
+<img id="detMainImg" class="gallery-main" src="" alt="">
 <div class="gallery-thumbs" id="detThumbs"></div>
 <div class="tabs">
 <button class="tab-btn active" onclick="switchTab('desc',this)">Ürün Açıklaması</button>
 <button class="tab-btn" onclick="switchTab('warranty',this)">Garanti &amp; İade</button>
 <button class="tab-btn" onclick="switchTab('delivery',this)">Teslimat &amp; Süre</button>
 </div>
-<div class="tab-content" id="detTabBody" style="margin-bottom:12px">Kararmaya dayanıklı özel altın (gold) eloksal alüminyum profil ve kumlama desenli 6 mm temperli cam.
-
-Öne Çıkan Özellikler:
-• 6 mm Şişecam Temperli Kumlamalı Cam
-• Özel Kaplama Gold Alüminyum Profil
-• İki Duvar Arası Çift Sürgülü Sistem</div>
+<div class="tab-content" id="detTabBody" style="margin-bottom:12px"></div>
 <button class="btn-wa" onclick="shareProductWhatsApp()">📤 Bu Ürünü WhatsApp'ta Paylaş</button>
 </div></div>
 
 <div id="cartModal" class="modal" style="display: none;"><div class="modal-box">
 <div class="modal-header"><h2>🛒 Alışveriş Sepetim</h2><button class="btn-sm btn-danger" onclick="closeCart()">Kapat ✕</button></div>
-<div id="cartItemsList"><p style="text-align:center;padding:15px;color:#777">Sepetiniz boş.</p></div>
+<div id="cartItemsList"></div>
 <div class="admin-section">
 <div class="form-group"><label>Adınız Soyadınız:</label><input type="text" id="custName" placeholder="Örn: Ahmet Yılmaz"></div>
 <div class="form-group"><label>Telefon Numaranız:</label><input type="text" id="custPhone" placeholder="Örn: 05XX XXX XX XX"></div>
-<div class="form-group"><label>Konya Teslimat / Montaj Bölgesi:</label><select id="custDistrict" onchange="renderCart()"><option value="Selçuklu">Selçuklu (Ücretsiz Teslimat - 0 TL)</option><option value="Meram">Meram (Ücretsiz Teslimat - 0 TL)</option><option value="Karatay">Karatay (Ücretsiz Teslimat - 0 TL)</option><option value="Ahırlı">Ahırlı (Ücretli Teslimat + 600 TL Nakliye)</option><option value="Akören">Akören (Ücretli Teslimat + 500 TL Nakliye)</option><option value="Akşehir">Akşehir (Ücretli Teslimat + 800 TL Nakliye)</option><option value="Altınekin">Altınekin (Ücretli Teslimat + 450 TL Nakliye)</option><option value="Beyşehir">Beyşehir (Ücretli Teslimat + 600 TL Nakliye)</option><option value="Bozkır">Bozkır (Ücretli Teslimat + 700 TL Nakliye)</option><option value="Cihanbeyli">Cihanbeyli (Ücretli Teslimat + 650 TL Nakliye)</option><option value="Çeltik">Çeltik (Ücretli Teslimat + 850 TL Nakliye)</option><option value="Çumra">Çumra (Ücretli Teslimat + 400 TL Nakliye)</option><option value="Derbent">Derbent (Ücretli Teslimat + 500 TL Nakliye)</option><option value="Derebucak">Derebucak (Ücretli Teslimat + 750 TL Nakliye)</option><option value="Doğanhisar">Doğanhisar (Ücretli Teslimat + 700 TL Nakliye)</option><option value="Emirgazi">Emirgazi (Ücretli Teslimat + 750 TL Nakliye)</option><option value="Ereğli">Ereğli (Ücretli Teslimat + 850 TL Nakliye)</option><option value="Güneysınır">Güneysınır (Ücretli Teslimat + 550 TL Nakliye)</option><option value="Hadim">Hadim (Ücretli Teslimat + 750 TL Nakliye)</option><option value="Halkapınar">Halkapınar (Ücretli Teslimat + 900 TL Nakliye)</option><option value="Hüyük">Hüyük (Ücretli Teslimat + 650 TL Nakliye)</option><option value="Ilgın">Ilgın (Ücretli Teslimat + 600 TL Nakliye)</option><option value="Kadınhanı">Kadınhanı (Ücretli Teslimat + 450 TL Nakliye)</option><option value="Karapınar">Karapınar (Ücretli Teslimat + 650 TL Nakliye)</option><option value="Kulu">Kulu (Ücretli Teslimat + 800 TL Nakliye)</option><option value="Sarayönü">Sarayönü (Ücretli Teslimat + 400 TL Nakliye)</option><option value="Seydişehir">Seydişehir (Ücretli Teslimat + 650 TL Nakliye)</option><option value="Taşkent">Taşkent (Ücretli Teslimat + 800 TL Nakliye)</option><option value="Tuzlukçu">Tuzlukçu (Ücretli Teslimat + 850 TL Nakliye)</option><option value="Yalıhüyük">Yalıhüyük (Ücretli Teslimat + 700 TL Nakliye)</option><option value="Yunak">Yunak (Ücretli Teslimat + 850 TL Nakliye)</option></select></div>
+<div class="form-group"><label>Konya Teslimat / Montaj Bölgesi:</label><select id="custDistrict" onchange="renderCart()"></select></div>
 <div class="form-group"><label>Açık Adresiniz (Mahalle, Sokak, Bina/Daire No):</label><textarea id="custAddress" rows="3" placeholder="Teslimat ve montaj için açık adresinizi yazınız..."></textarea></div>
 <div class="form-group"><label>Ödeme Yöntemi:</label><select id="custPayment" onchange="toggleCartIban()"><option value="Kredi Kartı (Link ile Ödeme)">Kredi Kartı (Link ile Ödeme)</option><option value="Havale / EFT">Havale / EFT</option></select></div>
 <div class="iban-info" id="cartIbanBox">
-<div id="cartIbanText" style="margin-bottom:8px"><strong>Banka:</strong> Ziraat Bankası<br><strong>Alıcı:</strong> Ahmet Akyol<br><strong>IBAN:</strong> TR130020500009859129900001<br><small>Açıklamaya Ad Soyad yazınız.</small></div>
+<div id="cartIbanText" style="margin-bottom:8px"><strong>Banka:</strong> Ziraat Bankası<br><strong>Alıcı:</strong> Akyol Duşakabin<br><strong>IBAN:</strong> TR00 0000 0000 0000 0000 0000 00<br><small>Açıklamaya Ad Soyad yazınız.</small></div>
 <div class="btn-group">
 <button type="button" class="btn-sm btn-primary" onclick="copyText('ibanName')">📋 Alıcı Adını Kopyala</button>
 <button type="button" class="btn-sm btn-primary" onclick="copyText('ibanNo')">📋 IBAN Kopyala</button>
@@ -166,12 +161,12 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <div class="form-group"><label>Ana Vitrin Alt Açıklaması:</label><textarea id="admHeroSub" rows="2"></textarea></div>
 <div class="form-group"><label>Teslimat &amp; Üretim Bilgi Kutusu:</label><textarea id="admDeliveryBox" rows="2"></textarea></div>
 <div class="form-group"><label>Ürün Kartı Teslimat Süresi Rozeti:</label><input type="text" id="admDeliveryBadge"></div>
-<div class="form-group"><label>Garanti &amp; İade Sekmesi Metni:</label><textarea id="admWarrantyText" rows="3" style="width: 312px; height: 15px;"></textarea></div>
+<div class="form-group"><label>Garanti &amp; İade Sekmesi Metni:</label><textarea id="admWarrantyText" rows="3"></textarea></div>
 <div class="form-group"><label>Teslimat &amp; Süre Sekmesi Metni:</label><textarea id="admDeliveryTabText" rows="3"></textarea></div>
 <div class="form-group"><label>Alt Kısım (Footer) Firma Adı:</label><input type="text" id="admFooterTitle"></div>
 <div class="form-group"><label>Alt Kısım (Footer) Alt Yazı:</label><input type="text" id="admFooterSub"></div>
 <div class="form-group"><label>Montaj Hizmet Bedeli (TL):</label><input type="number" id="admMontaj"></div>
-<div class="form-group"><label>Konya İlçe &amp; Nakliye Ücretleri (Her satıra: İlçe=ÜcretTL):</label><textarea id="admDistrictFees" rows="6" style="width: 315px; height: 15px;"></textarea></div>
+<div class="form-group"><label>Konya İlçe &amp; Nakliye Ücretleri (Her satıra: İlçe=ÜcretTL):</label><textarea id="admDistrictFees" rows="6"></textarea></div>
 <div class="form-group"><label>Banka Adı:</label><input type="text" id="admBank" placeholder="Örn: Ziraat Bankası"></div>
 <div class="form-group"><label>IBAN Alıcı Adı Soyadı / Ünvanı:</label><input type="text" id="admIbanName" placeholder="Örn: Akyol Duşakabin"></div>
 <div class="form-group"><label>IBAN Numarası:</label><input type="text" id="admIbanNo" placeholder="TR00 0000 0000 0000 0000 0000 00"></div>
@@ -221,7 +216,7 @@ Füme Cam=500</textarea></div>
 </div>
 </div></div>
 <script id="site-data" type="application/json">{
-  "password": "akyol2026",
+  "password": "Aky258080-",
   "logoMain": "AKYOL",
   "logoSub": "DUŞAKABİN",
   "topBar": "ÖZEL ÖLÇÜ ÜRETİM DUŞAKABİN | 2 YIL CAM GARANTİSİ | KONYA İÇİ HİZMET",
@@ -236,8 +231,8 @@ Füme Cam=500</textarea></div>
   "montajUcreti": 1000,
   "districtFees": "Selçuklu=0\nMeram=0\nKaratay=0\nAhırlı=600\nAkören=500\nAkşehir=800\nAltınekin=450\nBeyşehir=600\nBozkır=700\nCihanbeyli=650\nÇeltik=850\nÇumra=400\nDerbent=500\nDerebucak=750\nDoğanhisar=700\nEmirgazi=750\nEreğli=850\nGüneysınır=550\nHadim=750\nHalkapınar=900\nHüyük=650\nIlgın=600\nKadınhanı=450\nKarapınar=650\nKulu=800\nSarayönü=400\nSeydişehir=650\nTaşkent=800\nTuzlukçu=850\nYalıhüyük=700\nYunak=850",
   "bankName": "Ziraat Bankası",
-  "ibanName": "Ahmet Akyol",
-  "ibanNo": "TR130020500009859129900001",
+  "ibanName": "Akyol Duşakabin",
+  "ibanNo": "TR00 0000 0000 0000 0000 0000 00",
   "tgToken": "8860390239:AAGD8f2SGnOJk4yrVySHlbYGlU7Z3Zoele4",
   "tgChat": "8569438637",
   "categories": [
