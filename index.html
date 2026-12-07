@@ -110,11 +110,11 @@ footer{text-align:center;margin-top:30px;font-size:13px;color:#7f8c8d;padding:0 
 
 <div id="cartModal" class="modal" style="display: none;"><div class="modal-box">
 <div class="modal-header"><h2>🛒 Alışveriş Sepetim</h2><button class="btn-sm btn-danger" onclick="closeCart()">Kapat ✕</button></div>
-<div id="cartItemsList"></div>
+<div id="cartItemsList"><p style="text-align:center;padding:15px;color:#777">Sepetiniz boş.</p></div>
 <div class="admin-section">
 <div class="form-group"><label>Adınız Soyadınız:</label><input type="text" id="custName" placeholder="Örn: Ahmet Yılmaz"></div>
 <div class="form-group"><label>Telefon Numaranız:</label><input type="text" id="custPhone" placeholder="Örn: 05XX XXX XX XX"></div>
-<div class="form-group"><label>Konya Teslimat / Montaj Bölgesi:</label><select id="custDistrict" onchange="renderCart()"></select></div>
+<div class="form-group"><label>Konya Teslimat / Montaj Bölgesi:</label><select id="custDistrict" onchange="renderCart()"><option value="selcuklu">Selçuklu (Ücretsiz Teslimat - 0 TL)</option><option value="meram">Meram (Ücretsiz Teslimat - 0 TL)</option><option value="karatay">Karatay (Ücretsiz Teslimat - 0 TL)</option><option value="dis">Diğer Konya İlçesi (Ücretli Teslimat + 500 TL)</option></select></div>
 <div class="form-group"><label>Açık Adresiniz (Mahalle, Sokak, Bina/Daire No):</label><textarea id="custAddress" rows="3" placeholder="Teslimat ve montaj için açık adresinizi yazınız..."></textarea></div>
 <div class="form-group"><label>Ödeme Yöntemi:</label><select id="custPayment" onchange="toggleCartIban()"><option value="Kredi Kartı (Link ile Ödeme)">Kredi Kartı (Link ile Ödeme)</option><option value="Havale / EFT">Havale / EFT</option></select></div>
 <div class="iban-info" id="cartIbanBox">
