@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
+<html lang="tr"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Akyol Duşakabin | Konya Özel Ölçü Üretim Duşakabin ve Banyo Sistemleri</title>
@@ -97,7 +96,7 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <body>
 <div class="top-bar" id="topBarText">ÖZEL ÖLÇÜ ÜRETİM DUŞAKABİN | 2 YIL CAM GARANTİSİ | KONYA İÇİ HİZMET</div>
 <header><div class="header-inner"><div class="logo"><span id="logoMainText">AKYOL</span> <span id="logoSubText">DUŞAKABİN</span></div><button class="cart-btn" onclick="openCart()">🛒 Sepetim (<span id="cartCount">0</span>)</button></div></header>
-<div class="hero"><h1 id="heroTitleText">Konya’ya Özel Ölçü Üretim Duşakabin & Banyo Sistemleri</h1><p id="heroSubText">Selçuklu, Meram ve Karatay ilçelerine ÜCRETSİZ teslimat! Banyonuzun ölçüsüne özel imalat ve 3-5 iş günü içinde profesyonel montaj.</p></div>
+<div class="hero"><h1 id="heroTitleText">Konya’ya Özel Ölçü Üretim Duşakabin &amp; Banyo Sistemleri</h1><p id="heroSubText">Selçuklu, Meram ve Karatay ilçelerine ÜCRETSİZ teslimat! Banyonuzun ölçüsüne özel imalat ve 3-5 iş günü içinde profesyonel montaj.</p></div>
 <div class="toolbar">
 <input type="text" id="searchInput" placeholder="🔍 Ürün, ölçü veya model ara..." oninput="renderSite()">
 <select id="sortSelect" onchange="renderSite()">
@@ -106,9 +105,9 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
 </select>
 </div>
-<div class="categories" id="categoryBar"></div>
+<div class="categories" id="categoryBar"><button class="cat-btn active" onclick="filterProducts('all')">Tümü</button><button class="cat-btn " onclick="filterProducts('luks')">Lüks Serisi (6 mm)</button><button class="cat-btn " onclick="filterProducts('gold')">Gold &amp; Bronz</button><button class="cat-btn " onclick="filterProducts('siyah')">Siyah Duş Kabinleri</button><button class="cat-btn " onclick="filterProducts('krom')">Krom Duş Kabinleri</button><button class="cat-btn " onclick="filterProducts('katlanir')">Katlanır Sistemler</button></div>
 <div class="container">
-<div class="delivery-notice" id="deliveryBoxText">📍 Teslimat & Üretim Bilgisi: Tüm ürünlerimiz banyonuza özel ölçüde üretilir ve 3-5 iş günü içinde teslim edilir. Konya Merkez (Selçuklu, Meram, Karatay) teslimatı ÜCRETSİZDİR.</div>
+<div class="delivery-notice" id="deliveryBoxText">📍 Teslimat &amp; Üretim Bilgisi: Tüm ürünlerimiz banyonuza özel ölçüde üretilir ve 3-5 iş günü içinde teslim edilir. Konya Merkez (Selçuklu, Meram, Karatay) teslimatı ÜCRETSİZDİR.</div>
 <div class="grid" id="productGrid"></div>
 <div class="trust-grid"><div class="trust-item">📐 Özel Ölçü İmalat</div><div class="trust-item">⏱️ 3-5 İş Gününde Teslimat</div><div class="trust-item">🛡️ 2 Yıl Cam Garantisi</div><div class="trust-item">🚚 Konya Merkez Ücretsiz Teslimat</div></div>
 </div>
@@ -116,30 +115,35 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 
 <button class="float-wa" onclick="askGeneralWhatsApp()">💬 WhatsApp Bilgi / Sor</button>
 
-<div id="detailModal" class="modal"><div class="modal-box">
-<div class="modal-header"><h3 id="detTitle">Ürün Detayı</h3><button class="btn-sm btn-danger" onclick="closeDetail()">Kapat ✕</button></div>
-<img id="detMainImg" class="gallery-main" src="" alt="">
+<div id="detailModal" class="modal" style="display: none;"><div class="modal-box">
+<div class="modal-header"><h3 id="detTitle">Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</h3><button class="btn-sm btn-danger" onclick="closeDetail()">Kapat ✕</button></div>
+<img id="detMainImg" class="gallery-main" src="" alt="" style="display: none;">
 <div class="gallery-thumbs" id="detThumbs"></div>
 <div class="tabs">
 <button class="tab-btn active" onclick="switchTab('desc',this)">Ürün Açıklaması</button>
-<button class="tab-btn" onclick="switchTab('warranty',this)">Garanti & İade</button>
-<button class="tab-btn" onclick="switchTab('delivery',this)">Teslimat & Süre</button>
+<button class="tab-btn" onclick="switchTab('warranty',this)">Garanti &amp; İade</button>
+<button class="tab-btn" onclick="switchTab('delivery',this)">Teslimat &amp; Süre</button>
 </div>
-<div class="tab-content" id="detTabBody" style="margin-bottom:12px"></div>
+<div class="tab-content" id="detTabBody" style="margin-bottom:12px">Kararmaya dayanıklı özel altın (gold) eloksal alüminyum profil ve kumlama desenli 6 mm temperli cam.
+
+Öne Çıkan Özellikler:
+• 6 mm Şişecam Temperli Kumlamalı Cam
+• Özel Kaplama Gold Alüminyum Profil
+• İki Duvar Arası Çift Sürgülü Sistem</div>
 <button class="btn-wa" onclick="shareProductWhatsApp()">📤 Bu Ürünü WhatsApp'ta Paylaş</button>
 </div></div>
 
-<div id="cartModal" class="modal"><div class="modal-box">
+<div id="cartModal" class="modal" style="display: none;"><div class="modal-box">
 <div class="modal-header"><h2>🛒 Alışveriş Sepetim</h2><button class="btn-sm btn-danger" onclick="closeCart()">Kapat ✕</button></div>
-<div id="cartItemsList"></div>
+<div id="cartItemsList"><p style="text-align:center;padding:15px;color:#777">Sepetiniz boş.</p></div>
 <div class="admin-section">
 <div class="form-group"><label>Adınız Soyadınız:</label><input type="text" id="custName" placeholder="Örn: Ahmet Yılmaz"></div>
 <div class="form-group"><label>Telefon Numaranız:</label><input type="text" id="custPhone" placeholder="Örn: 05XX XXX XX XX"></div>
-<div class="form-group"><label>Konya Teslimat / Montaj Bölgesi:</label><select id="custDistrict" onchange="renderCart()"></select></div>
+<div class="form-group"><label>Konya Teslimat / Montaj Bölgesi:</label><select id="custDistrict" onchange="renderCart()"><option value="Selçuklu">Selçuklu (Ücretsiz Teslimat - 0 TL)</option><option value="Meram">Meram (Ücretsiz Teslimat - 0 TL)</option><option value="Karatay">Karatay (Ücretsiz Teslimat - 0 TL)</option><option value="Ahırlı">Ahırlı (Ücretli Teslimat + 600 TL Nakliye)</option><option value="Akören">Akören (Ücretli Teslimat + 500 TL Nakliye)</option><option value="Akşehir">Akşehir (Ücretli Teslimat + 800 TL Nakliye)</option><option value="Altınekin">Altınekin (Ücretli Teslimat + 450 TL Nakliye)</option><option value="Beyşehir">Beyşehir (Ücretli Teslimat + 600 TL Nakliye)</option><option value="Bozkır">Bozkır (Ücretli Teslimat + 700 TL Nakliye)</option><option value="Cihanbeyli">Cihanbeyli (Ücretli Teslimat + 650 TL Nakliye)</option><option value="Çeltik">Çeltik (Ücretli Teslimat + 850 TL Nakliye)</option><option value="Çumra">Çumra (Ücretli Teslimat + 400 TL Nakliye)</option><option value="Derbent">Derbent (Ücretli Teslimat + 500 TL Nakliye)</option><option value="Derebucak">Derebucak (Ücretli Teslimat + 750 TL Nakliye)</option><option value="Doğanhisar">Doğanhisar (Ücretli Teslimat + 700 TL Nakliye)</option><option value="Emirgazi">Emirgazi (Ücretli Teslimat + 750 TL Nakliye)</option><option value="Ereğli">Ereğli (Ücretli Teslimat + 850 TL Nakliye)</option><option value="Güneysınır">Güneysınır (Ücretli Teslimat + 550 TL Nakliye)</option><option value="Hadim">Hadim (Ücretli Teslimat + 750 TL Nakliye)</option><option value="Halkapınar">Halkapınar (Ücretli Teslimat + 900 TL Nakliye)</option><option value="Hüyük">Hüyük (Ücretli Teslimat + 650 TL Nakliye)</option><option value="Ilgın">Ilgın (Ücretli Teslimat + 600 TL Nakliye)</option><option value="Kadınhanı">Kadınhanı (Ücretli Teslimat + 450 TL Nakliye)</option><option value="Karapınar">Karapınar (Ücretli Teslimat + 650 TL Nakliye)</option><option value="Kulu">Kulu (Ücretli Teslimat + 800 TL Nakliye)</option><option value="Sarayönü">Sarayönü (Ücretli Teslimat + 400 TL Nakliye)</option><option value="Seydişehir">Seydişehir (Ücretli Teslimat + 650 TL Nakliye)</option><option value="Taşkent">Taşkent (Ücretli Teslimat + 800 TL Nakliye)</option><option value="Tuzlukçu">Tuzlukçu (Ücretli Teslimat + 850 TL Nakliye)</option><option value="Yalıhüyük">Yalıhüyük (Ücretli Teslimat + 700 TL Nakliye)</option><option value="Yunak">Yunak (Ücretli Teslimat + 850 TL Nakliye)</option></select></div>
 <div class="form-group"><label>Açık Adresiniz (Mahalle, Sokak, Bina/Daire No):</label><textarea id="custAddress" rows="3" placeholder="Teslimat ve montaj için açık adresinizi yazınız..."></textarea></div>
 <div class="form-group"><label>Ödeme Yöntemi:</label><select id="custPayment" onchange="toggleCartIban()"><option value="Kredi Kartı (Link ile Ödeme)">Kredi Kartı (Link ile Ödeme)</option><option value="Havale / EFT">Havale / EFT</option></select></div>
 <div class="iban-info" id="cartIbanBox">
-<div id="cartIbanText" style="margin-bottom:8px"></div>
+<div id="cartIbanText" style="margin-bottom:8px"><strong>Banka:</strong> Ziraat Bankası<br><strong>Alıcı:</strong> Ahmet Akyol<br><strong>IBAN:</strong> TR130020500009859129900001<br><small>Açıklamaya Ad Soyad yazınız.</small></div>
 <div class="btn-group">
 <button type="button" class="btn-sm btn-primary" onclick="copyText('ibanName')">📋 Alıcı Adını Kopyala</button>
 <button type="button" class="btn-sm btn-primary" onclick="copyText('ibanNo')">📋 IBAN Kopyala</button>
@@ -150,24 +154,24 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <button class="btn-wa" onclick="checkoutWhatsApp()">✅ Siparişi Tamamla (WhatsApp ile Gönder)</button>
 </div>
 </div></div>
-<div id="adminModal" class="modal"><div class="modal-box">
+<div id="adminModal" class="modal" style="display: none;"><div class="modal-box">
 <div class="modal-header"><h2>Akyol Duşakabin - Yönetim Paneli</h2><button class="btn-sm btn-danger" onclick="closeAdmin()">Kapat ✕</button></div>
 
 <div class="admin-section">
-<h3>1. Ana Sayfa Yazıları, Teslim Süresi, Nakliye & Ayarlar</h3>
+<h3>1. Ana Sayfa Yazıları, Teslim Süresi, Nakliye &amp; Ayarlar</h3>
 <div class="form-group"><label>Logo Ana Kelime (Beyaz):</label><input type="text" id="admLogoMain"></div>
 <div class="form-group"><label>Logo İkinci Kelime (Sarı):</label><input type="text" id="admLogoSub"></div>
 <div class="form-group"><label>En Üst Duyuru Bandı:</label><input type="text" id="admTopBar"></div>
 <div class="form-group"><label>Ana Vitrin Başlığı:</label><input type="text" id="admHeroTitle"></div>
 <div class="form-group"><label>Ana Vitrin Alt Açıklaması:</label><textarea id="admHeroSub" rows="2"></textarea></div>
-<div class="form-group"><label>Teslimat & Üretim Bilgi Kutusu:</label><textarea id="admDeliveryBox" rows="2"></textarea></div>
+<div class="form-group"><label>Teslimat &amp; Üretim Bilgi Kutusu:</label><textarea id="admDeliveryBox" rows="2"></textarea></div>
 <div class="form-group"><label>Ürün Kartı Teslimat Süresi Rozeti:</label><input type="text" id="admDeliveryBadge"></div>
-<div class="form-group"><label>Garanti & İade Sekmesi Metni:</label><textarea id="admWarrantyText" rows="3"></textarea></div>
-<div class="form-group"><label>Teslimat & Süre Sekmesi Metni:</label><textarea id="admDeliveryTabText" rows="3"></textarea></div>
+<div class="form-group"><label>Garanti &amp; İade Sekmesi Metni:</label><textarea id="admWarrantyText" rows="3" style="width: 312px; height: 15px;"></textarea></div>
+<div class="form-group"><label>Teslimat &amp; Süre Sekmesi Metni:</label><textarea id="admDeliveryTabText" rows="3"></textarea></div>
 <div class="form-group"><label>Alt Kısım (Footer) Firma Adı:</label><input type="text" id="admFooterTitle"></div>
 <div class="form-group"><label>Alt Kısım (Footer) Alt Yazı:</label><input type="text" id="admFooterSub"></div>
 <div class="form-group"><label>Montaj Hizmet Bedeli (TL):</label><input type="number" id="admMontaj"></div>
-<div class="form-group"><label>Konya İlçe & Nakliye Ücretleri (Her satıra: İlçe=ÜcretTL):</label><textarea id="admDistrictFees" rows="6"></textarea></div>
+<div class="form-group"><label>Konya İlçe &amp; Nakliye Ücretleri (Her satıra: İlçe=ÜcretTL):</label><textarea id="admDistrictFees" rows="6" style="width: 315px; height: 15px;"></textarea></div>
 <div class="form-group"><label>Banka Adı:</label><input type="text" id="admBank" placeholder="Örn: Ziraat Bankası"></div>
 <div class="form-group"><label>IBAN Alıcı Adı Soyadı / Ünvanı:</label><input type="text" id="admIbanName" placeholder="Örn: Akyol Duşakabin"></div>
 <div class="form-group"><label>IBAN Numarası:</label><input type="text" id="admIbanNo" placeholder="TR00 0000 0000 0000 0000 0000 00"></div>
@@ -183,21 +187,21 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <input type="text" id="newCatName" placeholder="Örn: Jakuzi, Banyo Dolabı, Duş Başlığı...">
 <button class="btn-sm btn-primary" onclick="addCategory()">+ Ekle</button>
 </div>
-<div id="adminCatList"></div>
+<div id="adminCatList"><div class="list-item"><span>Lüks Serisi (6 mm)</span><button class="btn-sm btn-danger" onclick="deleteCategory('luks')">Sil</button></div><div class="list-item"><span>Gold &amp; Bronz</span><button class="btn-sm btn-danger" onclick="deleteCategory('gold')">Sil</button></div><div class="list-item"><span>Siyah Duş Kabinleri</span><button class="btn-sm btn-danger" onclick="deleteCategory('siyah')">Sil</button></div><div class="list-item"><span>Krom Duş Kabinleri</span><button class="btn-sm btn-danger" onclick="deleteCategory('krom')">Sil</button></div><div class="list-item"><span>Katlanır Sistemler</span><button class="btn-sm btn-danger" onclick="deleteCategory('katlanir')">Sil</button></div></div>
 </div>
 
 <div class="admin-section" id="productFormBox">
 <h3 id="formModeTitle">3. Yeni Ürün Ekle</h3>
-<input type="hidden" id="editProdId">
+<input type="hidden" id="editProdId" value="">
 <div class="form-group"><label>Ürün Adı:</label><input type="text" id="newTitle" placeholder="Örn: Gold Profil | 6 mm Temperli Kumlamalı Desen"></div>
-<div class="form-group"><label>Kategori Seçin:</label><select id="newCat"></select></div>
-<div class="form-group"><label>Ürün Fotoğrafları Seçin (Birden fazla seçebilirsiniz):</label><input type="file" id="newImgFiles" accept="image/*" multiple onchange="encodeMultipleImages(this)"><div id="imgPreviewCount" style="font-size:12px;color:#27ae60;margin-top:4px"></div></div>
+<div class="form-group"><label>Kategori Seçin:</label><select id="newCat"><option value="luks">Lüks Serisi (6 mm)</option><option value="gold">Gold &amp; Bronz</option><option value="siyah">Siyah Duş Kabinleri</option><option value="krom">Krom Duş Kabinleri</option><option value="katlanir">Katlanır Sistemler</option></select></div>
+<div class="form-group"><label>Ürün Fotoğrafları Seçin (Birden fazla seçebilirsiniz):</label><input type="file" id="newImgFiles" accept="image/*" multiple="" onchange="encodeMultipleImages(this)"><div id="imgPreviewCount" style="font-size:12px;color:#27ae60;margin-top:4px"></div></div>
 <div class="form-group"><label>İndirim Etiketi:</label><input type="text" id="newDiscount" placeholder="Örn: -%30 İndirim"></div>
 <div class="form-group"><label>Üstü Çizili Eski Fiyat (TL):</label><input type="number" id="newOldPrice" placeholder="Örn: 12500"></div>
 <div class="form-group"><label>Ölçü ve Ana Fiyatlar (Her satıra: Ölçü=Fiyat):</label><textarea id="newSizes" rows="3">80x80 cm=8000
 90x90 cm=8500
 100x100 cm=9000</textarea></div>
-<div class="form-group"><label>Cam / Model Seçenekleri & Ek Fark (Her satıra: Seçenek=FarkTL):</label><textarea id="newGlass" rows="3">Şeffaf Cam=0
+<div class="form-group"><label>Cam / Model Seçenekleri &amp; Ek Fark (Her satıra: Seçenek=FarkTL):</label><textarea id="newGlass" rows="3">Şeffaf Cam=0
 Kumlamalı (Buzlu) Desen=400
 Füme Cam=500</textarea></div>
 <div class="form-group"><label>Kısa Özellikler (Virgülle ayırın):</label><input type="text" id="newSpecs" value="6 mm Şişecam Temperli Cam, %100 Saf Alüminyum Profil, Su Sızdırmaz Conta"></div>
@@ -208,17 +212,181 @@ Füme Cam=500</textarea></div>
 </div>
 </div>
 
-<div class="admin-section"><h3>4. Mevcut Ürünler</h3><div id="adminProductList"></div></div>
+<div class="admin-section"><h3>4. Mevcut Ürünler</h3><div id="adminProductList"><div class="list-item"><span><strong>Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin</strong> (8000 TL)</span><div class="btn-group"><button class="btn-sm btn-warn" onclick="editProduct(1)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(1)">Sil</button></div></div><div class="list-item"><span><strong>Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</strong> (9200 TL)</span><div class="btn-group"><button class="btn-sm btn-warn" onclick="editProduct(2)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(2)">Sil</button></div></div><div class="list-item"><span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (7500 TL)</span><div class="btn-group"><button class="btn-sm btn-warn" onclick="editProduct(3)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(3)">Sil</button></div></div></div></div>
 
 <div class="admin-section">
 <h3>5. Tek Tuşla Canlı Yayınla (Dosya İndirmeden Kaydet)</h3>
 <div class="form-group"><label>GitHub Yayın Anahtarı (Bir kez girmeniz yeterlidir):</label><input type="password" id="ghToken" placeholder="ghp_... ile başlayan anahtarı yapıştırın"></div>
-<button class="btn-success" id="publishBtn" onclick="publishToGitHub()">🚀 Değişiklikleri Canlı Siteye Kaydet</button>
+<button class="btn-success" id="publishBtn" onclick="publishToGitHub()" disabled="">⏳ Canlı Siteye Kaydediliyor...</button>
 </div>
 </div></div>
-<script id="site-data" type="application/json">
-{"password":"akyol2026","logoMain":"AKYOL","logoSub":"DUŞAKABİN","topBar":"ÖZEL ÖLÇÜ ÜRETİM DUŞAKABİN | 2 YIL CAM GARANTİSİ | KONYA İÇİ HİZMET","heroTitle":"Konya’ya Özel Ölçü Üretim Duşakabin & Banyo Sistemleri","heroSub":"Selçuklu, Meram ve Karatay ilçelerine ÜCRETSİZ teslimat! Banyonuzun ölçüsüne özel imalat ve 3-5 iş günü içinde profesyonel montaj.","deliveryBox":"📍 Teslimat & Üretim Bilgisi: Tüm ürünlerimiz banyonuza özel ölçüde üretilir ve 3-5 iş günü içinde teslim edilir. Konya Merkez (Selçuklu, Meram, Karatay) teslimatı ÜCRETSİZDİR.","deliveryBadge":"⏱️ 3-5 İş Gününde Teslimat","warrantyText":"• Tüm duşakabin ve cam sistemlerimiz üretim ve temper hatalarına karşı 2 YIL Akyol Duşakabin garantisi altındadır.\n• 1. sınıf Şişecam temperli güvenlik camı kullanılmaktadır.","deliveryTabText":"• Tahmini Teslimat Süresi: Sipariş onayından itibaren 3-5 iş günü içinde ölçünüze özel üretilip teslim edilir.\n• Konya Merkez ilçeleri (Selçuklu, Meram, Karatay) için teslimat ÜCRETSİZDİR.\n• Montaj hizmeti seçildiğinde uzman ekibimiz teslimat günü kurulumu tamamlar.","footerTitle":"Akyol Duşakabin - Konya","footerSub":"Özel Ölçü Üretim Duşakabin Online Sipariş Sistemi","montajUcreti":1000,"districtFees":"Selçuklu=0\nMeram=0\nKaratay=0\nAhırlı=600\nAkören=500\nAkşehir=800\nAltınekin=450\nBeyşehir=600\nBozkır=700\nCihanbeyli=650\nÇeltik=850\nÇumra=400\nDerbent=500\nDerebucak=750\nDoğanhisar=700\nEmirgazi=750\nEreğli=850\nGüneysınır=550\nHadim=750\nHalkapınar=900\nHüyük=650\nIlgın=600\nKadınhanı=450\nKarapınar=650\nKulu=800\nSarayönü=400\nSeydişehir=650\nTaşkent=800\nTuzlukçu=850\nYalıhüyük=700\nYunak=850","bankName":"Ziraat Bankası","ibanName":"Akyol Duşakabin","ibanNo":"TR00 0000 0000 0000 0000 0000 00","tgToken":"8860390239:AAGD8f2SGnOJk4yrVySHlbYGlU7Z3Zoele4","tgChat":"8569438637","categories":[{"id":"luks","name":"Lüks Serisi (6 mm)"},{"id":"gold","name":"Gold & Bronz"},{"id":"siyah","name":"Siyah Duş Kabinleri"},{"id":"krom","name":"Krom Duş Kabinleri"},{"id":"katlanir","name":"Katlanır Sistemler"}],"products":[{"id":1,"category":"luks","title":"Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin","discount":"-%30 İndirim","oldPrice":11500,"images":[],"specs":["6 mm Şişecam Temperli Desenli Cam","Parlak Krom Saf Alüminyum Profil","Köşe Girişli Çift Sürgülü Sistem"],"desc":"6 mm Şişecam temperli güvenlik camı ve özel kumlama çizgi deseniyle uzun ömürlü kullanım sunar.","sizes":[{"label":"80x80 cm","price":8000},{"label":"90x90 cm","price":8400},{"label":"100x100 cm","price":8900}],"glass":[{"label":"Kumlamalı Desen Cam","extra":0},{"label":"Şeffaf Cam","extra":0},{"label":"Füme Cam","extra":500}]},{"id":2,"category":"gold","title":"Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin","discount":"-%28 İndirim","oldPrice":13500,"images":[],"specs":["6 mm Şişecam Temperli Kumlamalı Cam","Özel Kaplama Gold Alüminyum Profil","İki Duvar Arası Çift Sürgülü Sistem"],"desc":"Kararmaya dayanıklı özel altın (gold) eloksal alüminyum profil ve kumlama desenli 6 mm temperli cam.","sizes":[{"label":"100 cm","price":9200},{"label":"120 cm","price":9700},{"label":"140 cm","price":10400}],"glass":[{"label":"Kumlamalı Desen Cam","extra":0},{"label":"Şeffaf Cam","extra":0}]},{"id":3,"category":"siyah","title":"Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190","discount":"-%35 İndirim","oldPrice":11500,"images":[],"specs":["6 mm Şişecam Temperli Cam","%100 Saf Alüminyum Mat Siyah Profil","Su Sızdırmaz Mıknatıslı Conta"],"desc":"Mat siyah elektrostatik boyalı saf alüminyum profiller ile modern banyolar için tasarlanmıştır.","sizes":[{"label":"80x80 cm","price":7500},{"label":"90x90 cm","price":7800},{"label":"100x100 cm","price":8200}],"glass":[{"label":"Şeffaf Cam","extra":0},{"label":"Kumlamalı (Buzlu) Cam","extra":400},{"label":"Füme Cam","extra":500}]}]}
-</script>
+<script id="site-data" type="application/json">{
+  "password": "akyol2026",
+  "logoMain": "AKYOL",
+  "logoSub": "DUŞAKABİN",
+  "topBar": "ÖZEL ÖLÇÜ ÜRETİM DUŞAKABİN | 2 YIL CAM GARANTİSİ | KONYA İÇİ HİZMET",
+  "heroTitle": "Konya’ya Özel Ölçü Üretim Duşakabin & Banyo Sistemleri",
+  "heroSub": "Selçuklu, Meram ve Karatay ilçelerine ÜCRETSİZ teslimat! Banyonuzun ölçüsüne özel imalat ve 3-5 iş günü içinde profesyonel montaj.",
+  "deliveryBox": "📍 Teslimat & Üretim Bilgisi: Tüm ürünlerimiz banyonuza özel ölçüde üretilir ve 3-5 iş günü içinde teslim edilir. Konya Merkez (Selçuklu, Meram, Karatay) teslimatı ÜCRETSİZDİR.",
+  "deliveryBadge": "⏱️ 3-5 İş Gününde Teslimat",
+  "warrantyText": "• Tüm duşakabin ve cam sistemlerimiz üretim ve temper hatalarına karşı 2 YIL Akyol Duşakabin garantisi altındadır.\n• 1. sınıf Şişecam temperli güvenlik camı kullanılmaktadır.",
+  "deliveryTabText": "• Tahmini Teslimat Süresi: Sipariş onayından itibaren 3-5 iş günü içinde ölçünüze özel üretilip teslim edilir.\n• Konya Merkez ilçeleri (Selçuklu, Meram, Karatay) için teslimat ÜCRETSİZDİR.\n• Montaj hizmeti seçildiğinde uzman ekibimiz teslimat günü kurulumu tamamlar.",
+  "footerTitle": "Akyol Duşakabin - Konya",
+  "footerSub": "Özel Ölçü Üretim Duşakabin Online Sipariş Sistemi",
+  "montajUcreti": 1000,
+  "districtFees": "Selçuklu=0\nMeram=0\nKaratay=0\nAhırlı=600\nAkören=500\nAkşehir=800\nAltınekin=450\nBeyşehir=600\nBozkır=700\nCihanbeyli=650\nÇeltik=850\nÇumra=400\nDerbent=500\nDerebucak=750\nDoğanhisar=700\nEmirgazi=750\nEreğli=850\nGüneysınır=550\nHadim=750\nHalkapınar=900\nHüyük=650\nIlgın=600\nKadınhanı=450\nKarapınar=650\nKulu=800\nSarayönü=400\nSeydişehir=650\nTaşkent=800\nTuzlukçu=850\nYalıhüyük=700\nYunak=850",
+  "bankName": "Ziraat Bankası",
+  "ibanName": "Ahmet Akyol",
+  "ibanNo": "TR130020500009859129900001",
+  "tgToken": "8860390239:AAGD8f2SGnOJk4yrVySHlbYGlU7Z3Zoele4",
+  "tgChat": "8569438637",
+  "categories": [
+    {
+      "id": "luks",
+      "name": "Lüks Serisi (6 mm)"
+    },
+    {
+      "id": "gold",
+      "name": "Gold & Bronz"
+    },
+    {
+      "id": "siyah",
+      "name": "Siyah Duş Kabinleri"
+    },
+    {
+      "id": "krom",
+      "name": "Krom Duş Kabinleri"
+    },
+    {
+      "id": "katlanir",
+      "name": "Katlanır Sistemler"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "category": "luks",
+      "title": "Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin",
+      "discount": "-%30 İndirim",
+      "oldPrice": 11500,
+      "images": [],
+      "specs": [
+        "6 mm Şişecam Temperli Desenli Cam",
+        "Parlak Krom Saf Alüminyum Profil",
+        "Köşe Girişli Çift Sürgülü Sistem"
+      ],
+      "desc": "6 mm Şişecam temperli güvenlik camı ve özel kumlama çizgi deseniyle uzun ömürlü kullanım sunar.",
+      "sizes": [
+        {
+          "label": "80x80 cm",
+          "price": 8000
+        },
+        {
+          "label": "90x90 cm",
+          "price": 8400
+        },
+        {
+          "label": "100x100 cm",
+          "price": 8900
+        }
+      ],
+      "glass": [
+        {
+          "label": "Kumlamalı Desen Cam",
+          "extra": 0
+        },
+        {
+          "label": "Şeffaf Cam",
+          "extra": 0
+        },
+        {
+          "label": "Füme Cam",
+          "extra": 500
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "category": "gold",
+      "title": "Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin",
+      "discount": "-%28 İndirim",
+      "oldPrice": 13500,
+      "images": [],
+      "specs": [
+        "6 mm Şişecam Temperli Kumlamalı Cam",
+        "Özel Kaplama Gold Alüminyum Profil",
+        "İki Duvar Arası Çift Sürgülü Sistem"
+      ],
+      "desc": "Kararmaya dayanıklı özel altın (gold) eloksal alüminyum profil ve kumlama desenli 6 mm temperli cam.",
+      "sizes": [
+        {
+          "label": "100 cm",
+          "price": 9200
+        },
+        {
+          "label": "120 cm",
+          "price": 9700
+        },
+        {
+          "label": "140 cm",
+          "price": 10400
+        }
+      ],
+      "glass": [
+        {
+          "label": "Kumlamalı Desen Cam",
+          "extra": 0
+        },
+        {
+          "label": "Şeffaf Cam",
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "category": "siyah",
+      "title": "Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190",
+      "discount": "-%35 İndirim",
+      "oldPrice": 11500,
+      "images": [],
+      "specs": [
+        "6 mm Şişecam Temperli Cam",
+        "%100 Saf Alüminyum Mat Siyah Profil",
+        "Su Sızdırmaz Mıknatıslı Conta"
+      ],
+      "desc": "Mat siyah elektrostatik boyalı saf alüminyum profiller ile modern banyolar için tasarlanmıştır.",
+      "sizes": [
+        {
+          "label": "80x80 cm",
+          "price": 7500
+        },
+        {
+          "label": "90x90 cm",
+          "price": 7800
+        },
+        {
+          "label": "100x100 cm",
+          "price": 8200
+        }
+      ],
+      "glass": [
+        {
+          "label": "Şeffaf Cam",
+          "extra": 0
+        },
+        {
+          "label": "Kumlamalı (Buzlu) Cam",
+          "extra": 400
+        },
+        {
+          "label": "Füme Cam",
+          "extra": 500
+        }
+      ]
+    }
+  ]
+}</script>
 <script>
 let siteData=JSON.parse(document.getElementById('site-data').textContent),currentFilter='all',cart=new Array(),tempImages=new Array(),activeDetailProd=null;
 function renderCategories(){const bar=document.getElementById('categoryBar');let html=`<button class="cat-btn ${currentFilter==='all'?'active':''}" onclick="filterProducts('all')">Tümü</button>`;siteData.categories.forEach(c=>{html+=`<button class="cat-btn ${currentFilter===c.id?'active':''}" onclick="filterProducts('${c.id}')">${c.name}</button>`});bar.innerHTML=html}
@@ -282,5 +450,7 @@ function renderAdminList(){document.getElementById('adminProductList').innerHTML
 async function publishToGitHub(){const token=document.getElementById('ghToken').value.trim();if(!token)return alert("Lütfen GitHub Yayın Anahtarını (ghp_...) giriniz.");localStorage.setItem('akyol_gh_token',token);const btn=document.getElementById('publishBtn');btn.disabled=true;btn.textContent="⏳ Canlı Siteye Kaydediliyor...";try{closeAdmin();closeCart();closeDetail();document.getElementById('site-data').textContent=JSON.stringify(siteData,null,2);document.getElementById('productGrid').innerHTML='';const fullHtml='<!DOCTYPE html>\n'+document.documentElement.outerHTML;renderSite();const api=['https:/','api.'+'github.com','repos','konyaakyoldusakanin-svg','akyoldusakabin','contents','index.html'].join('/');const getRes=await fetch(api,{headers:{'Authorization':'token '+token}});const fileData=await getRes.json();const encoded=btoa(unescape(encodeURIComponent(fullHtml)));const putRes=await fetch(api,{method:'PUT',headers:{'Authorization':'token '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Site guncellendi',content:encoded,sha:fileData.sha})});if(putRes.ok){alert("✅ Başarılı! Değişiklikler canlı siteye gönderildi. 20-30 saniye içinde konyadusakabin.online güncellenecektir.")}else{alert("❌ Hata oluştu. Anahtarınızı kontrol edin.")}}catch(e){alert("❌ Bağlantı hatası: "+e.message)}finally{btn.disabled=false;btn.textContent="🚀 Değişiklikleri Canlı Siteye Kaydet"}}
 renderSite();
 </script>
-</body>
-</html>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;d3f7d10cb5b34cbbaab2e643742365bc&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>
