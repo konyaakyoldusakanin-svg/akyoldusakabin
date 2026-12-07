@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akyol Duşakabin | Konya Duşakabin Sistemleri</title>
+<style>
+:root{--primary:#1a252f;--accent:#c59b27;--badge:#e74c3c;--whatsapp:#25d366;--bg:#f5f6fa;--text:#2c3e50}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:40px}
+.top-bar{background:#111;color:#fff;text-align:center;font-size:12px;padding:8px;font-weight:600}
+header{background:#fff;padding:15px;border-bottom:1px solid #e1e4e8;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:800;color:var(--primary);text-transform:uppercase}
+.logo span{color:var(--accent)}
+.call-btn{background:var(--primary);color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:13px;font-weight:600}
+.hero{background:linear-gradient(135deg,#1a252f 0%,#2c3e50 100%);color:#fff;padding:25px 15px;text-align:center}
+.hero h1{font-size:22px;margin-bottom:8px}
+.hero p{font-size:14px;opacity:.9;max-width:600px;margin:0 auto}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:15px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.cat-btn{background:#fff;border:1px solid #dcdde1;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;color:var(--text)}
+.cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.container{max-width:1100px;margin:0 auto;padding:0 15px}
+.delivery-notice{background:#fff8e1;border-left:4px solid var(--accent);padding:12px;border-radius:6px;font-size:13px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e1e4e8;position:relative;display:flex;flex-direction:column}
+.discount-badge{position:absolute;top:10px;left:10px;background:var(--badge);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:4px;z-index:2}
+.shipping-badge{position:absolute;top:10px;right:10px;background:#27ae60;color:#fff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:4px;z-index:2}
+.card-img{width:100%;height:220px;background:#eaecef;display:flex;align-items:center;justify-content:center;color:#7f8c8d;font-size:14px;font-weight:600;object-fit:cover;text-align:center;padding:10px}
+.card-body{padding:15px;display:flex;flex-direction:column;flex-grow:1}
+.card-title{font-size:16px;font-weight:700;margin-bottom:8px;color:var(--primary)}
+.specs{list-style:none;font-size:12px;color:#576574;margin-bottom:12px}
+.specs li::before{content:"✓ ";color:#27ae60;font-weight:700}
+.price-box{margin-bottom:12px}
+.old-price{text-decoration:line-through;color:#95a5a6;font-size:13px;margin-right:6px}
+.current-price{font-size:20px;font-weight:800;color:var(--primary)}
+.form-group{margin-bottom:10px}
+.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#34495e}
+select,input[type=text],input[type=number],textarea{width:100%;padding:10px;border:1px solid #ced6e0;border-radius:6px;font-size:14px;background:#fff}
+.iban-info{display:none;background:#eef6fc;border:1px solid #b6d4fe;padding:10px;border-radius:6px;font-size:12px;margin-bottom:10px;color:#084298;line-height:1.5}
+.montaj-box{display:flex;align-items:center;gap:8px;background:#f1f2f6;padding:10px;border-radius:6px;margin:10px 0;cursor:pointer;font-size:13px;font-weight:600}
+.montaj-box input{width:18px;height:18px;accent-color:var(--primary)}
+.buy-btn{background:var(--whatsapp);color:#fff;border:none;padding:13px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:auto}
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px}
+.trust-item{background:#fff;padding:12px;border-radius:8px;text-align:center;font-size:12px;font-weight:600;border:1px solid #e1e4e8}
+footer{text-align:center;margin-top:30px;font-size:13px;color:#7f8c8d;padding:0 15px}
+.admin-trigger{display:inline-block;margin-top:12px;color:#95a5a6;text-decoration:underline;font-size:12px;cursor:pointer}
+#adminModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;overflow-y:auto;padding:15px}
+.admin-box{background:#fff;max-width:700px;margin:20px auto;border-radius:10px;padding:20px}
+.admin-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:10px;margin-bottom:15px}
+.admin-section{background:#f8f9fa;padding:15px;border-radius:8px;margin-bottom:15px;border:1px solid #e1e4e8}
+.admin-section h3{font-size:15px;margin-bottom:10px;color:var(--primary)}
+.btn-sm{padding:8px 12px;border:none;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-success{background:#27ae60;color:#fff;width:100%;padding:14px;font-size:15px;margin-top:10px;border:none;border-radius:6px;font-weight:700;cursor:pointer}
+.btn-danger{background:#e74c3c;color:#fff}
+.admin-prod-item{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:8px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top-bar" id="topBarText">TÜM ÜRÜNLERİMİZDE 2 YIL CAM GARANTİSİ | SADECE KONYA İÇİ HİZMET</div>
+<header><div class="header-inner"><div class="logo">AKYOL <span>DUŞAKABİN</span></div><a href="tel:+905326532803" class="call-btn">📞 0532 653 28 03</a></div></header>
+<div class="hero"><h1>Konya’ya Özel Duşakabin Sistemleri</h1><p>Selçuklu, Meram ve Karatay ilçelerine ÜCRETSİZ teslimat! Ölçünüze özel üretim ve profesyonel montaj seçeneği.</p></div>
+<div class="categories">
+<button class="cat-btn active" onclick="filterProducts('all', this)">Tümü</button>
+<button class="cat-btn" onclick="filterProducts('siyah', this)">Siyah Duş Kabinleri</button>
+<button class="cat-btn" onclick="filterProducts('krom', this)">Krom Duş Kabinleri</button>
+<button class="cat-btn" onclick="filterProducts('katlanir', this)">Katlanır Sistemler</button>
+<button class="cat-btn" onclick="filterProducts('gold', this)">Gold & Bronz</button>
+</div>
+<div class="container">
+<div class="delivery-notice"><strong>📍 Teslimat Bilgisi:</strong> Konya Merkez ilçeleri (<strong>Selçuklu, Meram, Karatay</strong>) için teslimat <strong>ÜCRETSİZDİR</strong>. Diğer Konya ilçeleri için mesafeye göre ek teslimat ücreti uygulanır.</div>
+<div class="grid" id="productGrid"></div>
+<div class="trust-grid"><div class="trust-item">🛡️ 2 Yıl Cam Garantisi</div><div class="trust-item">🚚 Konya Merkez Ücretsiz Teslimat</div><div class="trust-item">🔧 Profesyonel Montaj Desteği</div><div class="trust-item">💳 Link ile Kart & Havale/EFT</div></div>
+</div>
+<footer><p><strong>Akyol Duşakabin - Konya</strong></p><p>Müşteri Hizmetleri & WhatsApp Sipariş: 0532 653 28 03</p><span class="admin-trigger" onclick="openAdmin()">Yönetici Paneli</span></footer>
+<div id="adminModal"><div class="admin-box">
+<div class="admin-header"><h2>Akyol Duşakabin - Yönetim Paneli</h2><button class="btn-sm btn-danger" onclick="closeAdmin()">Kapat ✕</button></div>
+<div class="admin-section">
+<h3>1. Genel Ayarlar & Havale/EFT Bilgileri</h3>
+<div class="form-group"><label>Üst Duyuru Bandı:</label><input type="text" id="admTopBar"></div>
+<div class="form-group"><label>Montaj Hizmet Bedeli (TL):</label><input type="number" id="admMontaj"></div>
+<div class="form-group"><label>Havale / EFT IBAN Bilgileri:</label><textarea id="admIban" rows="3"></textarea></div>
+<div class="form-group"><label>Yönetici Şifresi:</label><input type="text" id="admPass"></div>
+<button class="btn-sm btn-primary" onclick="saveSettings()">Ayarları Uygula</button>
+</div>
+<div class="admin-section">
+<h3>2. Yeni Ürün Ekle</h3>
+<div class="form-group"><label>Ürün Adı:</label><input type="text" id="newTitle" placeholder="Örn: Enzo Kare | Mat Siyah"></div>
+<div class="form-group"><label>Kategori:</label><select id="newCat"><option value="siyah">Siyah Duş Kabinleri</option><option value="krom">Krom Duş Kabinleri</option><option value="katlanir">Katlanır Sistemler</option><option value="gold">Gold & Bronz</option></select></div>
+<div class="form-group"><label>Ürün Fotoğrafı Seç:</label><input type="file" id="newImgFile" accept="image/*" onchange="encodeImageFile(this)"><input type="hidden" id="newImgData"></div>
+<div class="form-group"><label>İndirim Etiketi:</label><input type="text" id="newDiscount" placeholder="Örn: -%35 İndirim"></div>
+<div class="form-group"><label>Eski Fiyat (TL):</label><input type="number" id="newOldPrice" placeholder="Örn: 11500"></div>
+<div class="form-group"><label>Ölçü ve Fiyatlar (Ölçü=Fiyat):</label><textarea id="newSizes" rows="3">80x80 cm=7500
+90x90 cm=7800
+100x100 cm=8200</textarea></div>
+<div class="form-group"><label>Özellikler (Virgülle ayırın):</label><input type="text" id="newSpecs" value="6 mm Şişecam Temperli Cam, %100 Saf Alüminyum Profil, Su Sızdırmaz Conta"></div>
+<button class="btn-sm btn-primary" onclick="addProduct()">+ Ürünü Listeye Ekle</button>
+</div>
+<div class="admin-section"><h3>3. Mevcut Ürünler</h3><div id="adminProductList"></div></div>
+<div class="admin-section"><h3>4. Değişiklikleri İndir</h3><button class="btn-success" onclick="exportHTML()">📥 Güncel Siteyi İndir (index.html)</button></div>
+</div></div>
+<script id="site-data" type="application/json">
+{"password":"akyol2026","topBar":"TÜM ÜRÜNLERİMİZDE 2 YIL CAM GARANTİSİ | SADECE KONYA İÇİ HİZMET","montajUcreti":1000,"ibanText":"Alıcı: Akyol Duşakabin\nBanka: Ziraat Bankası\nIBAN: TR00 0000 0000 0000 0000 0000 00\nAçıklamaya Ad Soyad yazınız.","products":[{"id":1,"category":"siyah","title":"Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190","discount":"-%35 İndirim","oldPrice":11500,"image":"","specs":["6 mm Şişecam Temperli Cam","%100 Saf Alüminyum Mat Siyah Profil","Su Sızdırmaz Mıknatıslı Conta"],"sizes":[{"label":"80x80 cm","price":7500},{"label":"90x90 cm","price":7800},{"label":"100x100 cm","price":8200}]},{"id":2,"category":"krom","title":"Enzo Kare | Parlak Krom Şeffaf Duş Kabini H:190","discount":"-%33 İndirim","oldPrice":11000,"image":"","specs":["6 mm Şişecam Temperli Cam","Parlak Eloksal Alüminyum Profil","Kolay Temizlenebilir Yüzey"],"sizes":[{"label":"80x80 cm","price":7400},{"label":"90x90 cm","price":7700},{"label":"100x100 cm","price":8100}]},{"id":3,"category":"katlanir","title":"Vikka Katlanır | Mat Siyah Duş Kabini H:190","discount":"-%40 İndirim","oldPrice":11600,"image":"","specs":["İçe Katlanır Yer Tasarruflu Sistem","5 mm Şişecam Temperli Cam","%100 Saf Alüminyum Profil"],"sizes":[{"label":"70x70 cm","price":7000},{"label":"80x80 cm","price":7300},{"label":"90x90 cm","price":7600}]}]}
+</script>
+<script>
+let siteData=JSON.parse(document.getElementById('site-data').textContent),currentFilter='all';
+function renderSite(){
+document.getElementById('topBarText').textContent=siteData.topBar;
+const grid=document.getElementById('productGrid');grid.innerHTML='';
+siteData.products.forEach(prod=>{
+if(currentFilter!=='all'&&prod.category!==currentFilter)return;
+const firstPrice=prod.sizes.length?prod.sizes[0].price:0;
+const imgHtml=prod.image?`<img src="${prod.image}" class="card-img" alt="${prod.title}">`:`<div class="card-img">${prod.title}</div>`;
+const specsHtml=prod.specs.map(s=>`<li>${s}</li>`).join('');
+const sizesHtml=prod.sizes.map(sz=>`<option value="${sz.label}" data-price="${sz.price}">${sz.label} - ${sz.price.toLocaleString('tr-TR')} TL</option>`).join('');
+const card=document.createElement('div');card.className='card';
+card.innerHTML=`${prod.discount?`<span class="discount-badge">${prod.discount}</span>`:''}<span class="shipping-badge">Merkez Ücretsiz Teslimat</span>${imgHtml}<div class="card-body"><div class="card-title">${prod.title}</div><ul class="specs">${specsHtml}</ul><div class="price-box">${prod.oldPrice?`<span class="old-price">${Number(prod.oldPrice).toLocaleString('tr-TR')} TL</span>`:''}<span class="current-price">${firstPrice.toLocaleString('tr-TR')} TL</span></div><div class="form-group"><label>Ölçü Seçiniz:</label><select class="size-select" onchange="updatePrice(this)">${sizesHtml}</select></div><div class="form-group"><label>Konya Teslimat İlçesi:</label><select class="district-select"><option value="Selçuklu (Ücretsiz Teslimat)">Selçuklu (Ücretsiz Teslimat)</option><option value="Meram (Ücretsiz Teslimat)">Meram (Ücretsiz Teslimat)</option><option value="Karatay (Ücretsiz Teslimat)">Karatay (Ücretsiz Teslimat)</option><option value="Diğer Konya İlçesi (Ücretli Teslimat)">Diğer Konya İlçesi (Ücretli Teslimat)</option></select></div><div class="form-group"><label>Ödeme Yöntemi:</label><select class="payment-select" onchange="toggleIban(this)"><option value="Kredi Kartı (Link ile Ödeme)">Kredi Kartı (Link ile Ödeme)</option><option value="Havale / EFT">Havale / EFT</option></select></div><div class="iban-info">${siteData.ibanText.replace(/\n/g,'<br>')}</div><label class="montaj-box"><input type="checkbox" class="montaj-check" onchange="updatePrice(this)"><span>Montaj Hizmeti İstiyorum (+${Number(siteData.montajUcreti).toLocaleString('tr-TR')} TL)</span></label><button class="buy-btn" onclick="orderWhatsApp(this,'${prod.title.replace(/'/g,"\\'")}')">Satın Al (WhatsApp Sipariş)</button></div>`;
+grid.appendChild(card);
+});
+}
+function filterProducts(cat,btn){currentFilter=cat;document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderSite()}
+function updatePrice(el){const card=el.closest('.card'),sizeSelect=card.querySelector('.size-select'),montajCheck=card.querySelector('.montaj-check'),priceEl=card.querySelector('.current-price');let total=parseInt(sizeSelect.options[sizeSelect.selectedIndex].dataset.price);if(montajCheck.checked)total+=Number(siteData.montajUcreti);priceEl.textContent=total.toLocaleString('tr-TR')+' TL'}
+function toggleIban(sel){sel.closest('.card').querySelector('.iban-info').style.display=sel.value.includes('Havale')?'block':'none'}
+function orderWhatsApp(btn,title){const card=btn.closest('.card'),size=card.querySelector('.size-select').value,district=card.querySelector('.district-select').value,payment=card.querySelector('.payment-select').value,montaj=card.querySelector('.montaj-check').checked?`Evet (+${siteData.montajUcreti} TL)`:'Hayır (Sadece Ürün)',totalPrice=card.querySelector('.current-price').textContent;let msg=`Merhaba *Akyol Duşakabin*, web siteniz üzerinden sipariş vermek istiyorum:\n\n• *Ürün:* ${title}\n• *Ölçü:* ${size}\n• *Teslimat Bölgesi:* ${district}\n• *Montaj Hizmeti:* ${montaj}\n• *Ödeme Yöntemi:* ${payment}\n• *Toplam Tutar:* ${totalPrice}`;if(payment.includes('Kredi Kartı'))msg+=`\n\n💳 *Kredi kartı ile ödeme yapmak istiyorum. Lütfen bu sipariş tutarı için ödeme linki gönderir misiniz?*`;window.open(`https://wa.me{encodeURIComponent(msg)}`,'_blank')}
+function openAdmin(){const pass=prompt("Yönetici Şifresini Giriniz:");if(pass!==siteData.password){if(pass!==null)alert("Hatalı şifre!");return}document.getElementById('admTopBar').value=siteData.topBar;document.getElementById('admMontaj').value=siteData.montajUcreti;document.getElementById('admIban').value=siteData.ibanText;document.getElementById('admPass').value=siteData.password;renderAdminList();document.getElementById('adminModal').style.display='block'}
+function closeAdmin(){document.getElementById('adminModal').style.display='none'}
+function saveSettings(){siteData.topBar=document.getElementById('admTopBar').value;siteData.montajUcreti=Number(document.getElementById('admMontaj').value);siteData.ibanText=document.getElementById('admIban').value;siteData.password=document.getElementById('admPass').value;renderSite();alert("Ayarlar uygulandı!")}
+function encodeImageFile(input){const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(e){const img=new Image();img.onload=function(){const canvas=document.createElement('canvas'),maxW=600,scale=maxW/img.width;canvas.width=maxW;canvas.height=img.height*scale;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);document.getElementById('newImgData').value=canvas.toDataURL('image/jpeg',0.75)};img.src=e.target.result};reader.readAsDataURL(file)}
+function addProduct(){const title=document.getElementById('newTitle').value.trim();if(!title)return alert("Lütfen ürün adı girin.");const sizes=document.getElementById('newSizes').value.trim().split('\n').map(line=>{const[lbl,prc]=line.split('=');return{label:lbl.trim(),price:Number(prc.trim())||0}});siteData.products.push({id:Date.now(),category:document.getElementById('newCat').value,title:title,discount:document.getElementById('newDiscount').value.trim(),oldPrice:Number(document.getElementById('newOldPrice').value)||0,image:document.getElementById('newImgData').value,specs:document.getElementById('newSpecs').value.split(',').map(s=>s.trim()),sizes:sizes});document.getElementById('newTitle').value='';document.getElementById('newImgFile').value='';document.getElementById('newImgData').value='';renderSite();renderAdminList();alert("Ürün eklendi!")}
+function deleteProduct(id){if(!confirm("Silmek istediğinize emin misiniz?"))return;siteData.products=siteData.products.filter(p=>p.id!==id);renderSite();renderAdminList()}
+function renderAdminList(){document.getElementById('adminProductList').innerHTML=siteData.products.map(p=>`<div class="admin-prod-item"><span><strong>${p.title}</strong> (${p.sizes[0]?.price} TL)</span><button class="btn-sm btn-danger" onclick="deleteProduct(${p.id})">Sil</button></div>`).join('')}
+function exportHTML(){closeAdmin();document.getElementById('site-data').textContent=JSON.stringify(siteData,null,2);document.getElementById('productGrid').innerHTML='';const fullHtml='<!DOCTYPE html>\n'+document.documentElement.outerHTML;renderSite();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fullHtml],{type:'text/html'}));a.download='index.html';a.click()}
+renderSite();
+</script>
+</body>
+</html>
