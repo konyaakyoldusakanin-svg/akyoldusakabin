@@ -90,13 +90,12 @@ footer{text-align:center;margin-top:30px;font-size:13px;color:#7f8c8d;padding:0 
 </div>
 <div class="categories" id="categoryBar"></div>
 <div class="container">
-<div class="delivery-notice"><strong>📍 Teslimat Bilgisi:</strong> Konya Merkez ilçeleri (<strong>Selçuklu, Meram, Karatay</strong>) için teslimat <strong>ÜCRETSİZDİR</strong>. Diğer Konya ilçeleri için mesafeye göre ek teslimat ücreti uygulanır.</div>
+<div class="delivery-notice"><strong>📍 Teslimat Bilgisi:</strong> Konya Merkez ilçeleri (<strong>Selçuklu, Meram, Karatay</strong>) için teslimat <strong>ÜCRETSİZDİR</strong>. Diğer Konya ilçeleri için mesafeye göre ek nakliye ücreti uygulanır.</div>
 <div class="grid" id="productGrid"></div>
 <div class="trust-grid"><div class="trust-item">🛡️ 2 Yıl Cam Garantisi</div><div class="trust-item">🚚 Konya Merkez Ücretsiz Teslimat</div><div class="trust-item">🔧 Profesyonel Montaj Desteği</div><div class="trust-item">💳 Link ile Kart & Havale/EFT</div></div>
 </div>
 <footer><p><strong>Akyol Duşakabin - Konya</strong></p><p>Online Sipariş ve Teslimat Sistemi</p><span class="admin-trigger" onclick="openAdmin()">Yönetici Paneli</span></footer>
 
-<!-- ÜRÜN DETAY & GALERİ MODALI -->
 <div id="detailModal" class="modal"><div class="modal-box">
 <div class="modal-header"><h3 id="detTitle">Ürün Detayı</h3><button class="btn-sm btn-danger" onclick="closeDetail()">Kapat ✕</button></div>
 <img id="detMainImg" class="gallery-main" src="" alt="">
@@ -109,28 +108,29 @@ footer{text-align:center;margin-top:30px;font-size:13px;color:#7f8c8d;padding:0 
 <div class="tab-content" id="detTabBody"></div>
 </div></div>
 
-<!-- SEPET MODALI -->
 <div id="cartModal" class="modal"><div class="modal-box">
 <div class="modal-header"><h2>🛒 Alışveriş Sepetim</h2><button class="btn-sm btn-danger" onclick="closeCart()">Kapat ✕</button></div>
 <div id="cartItemsList"></div>
-<div class="cart-total" id="cartTotalText">Toplam: 0 TL</div>
 <div class="admin-section">
 <div class="form-group"><label>Adınız Soyadınız:</label><input type="text" id="custName" placeholder="Örn: Ahmet Yılmaz"></div>
-<div class="form-group"><label>Konya Teslimat İlçesi:</label><select id="custDistrict"><option value="Selçuklu (Ücretsiz Teslimat)">Selçuklu (Ücretsiz Teslimat)</option><option value="Meram (Ücretsiz Teslimat)">Meram (Ücretsiz Teslimat)</option><option value="Karatay (Ücretsiz Teslimat)">Karatay (Ücretsiz Teslimat)</option><option value="Diğer Konya İlçesi (Ücretli Teslimat)">Diğer Konya İlçesi (Ücretli Teslimat)</option></select></div>
+<div class="form-group"><label>Telefon Numaranız:</label><input type="text" id="custPhone" placeholder="Örn: 05XX XXX XX XX"></div>
+<div class="form-group"><label>Konya Teslimat / Montaj Bölgesi:</label><select id="custDistrict" onchange="renderCart()"></select></div>
 <div class="form-group"><label>Açık Adresiniz (Mahalle, Sokak, Bina/Daire No):</label><textarea id="custAddress" rows="3" placeholder="Teslimat ve montaj için açık adresinizi yazınız..."></textarea></div>
 <div class="form-group"><label>Ödeme Yöntemi:</label><select id="custPayment" onchange="toggleCartIban()"><option value="Kredi Kartı (Link ile Ödeme)">Kredi Kartı (Link ile Ödeme)</option><option value="Havale / EFT">Havale / EFT</option></select></div>
 <div class="iban-info" id="cartIbanBox"></div>
+<div id="cartFeeInfo" style="font-size:13px;color:#555;text-align:right;margin-bottom:4px"></div>
+<div class="cart-total" id="cartTotalText">Toplam: 0 TL</div>
 <button class="btn-wa" onclick="checkoutWhatsApp()">✅ Siparişi Tamamla (WhatsApp ile Gönder)</button>
 </div>
 </div></div>
-<!-- YÖNETİM PANELİ MODALI -->
 <div id="adminModal" class="modal"><div class="modal-box">
 <div class="modal-header"><h2>Akyol Duşakabin - Yönetim Paneli</h2><button class="btn-sm btn-danger" onclick="closeAdmin()">Kapat ✕</button></div>
 
 <div class="admin-section">
-<h3>1. Genel Ayarlar & Havale/EFT Bilgileri</h3>
+<h3>1. Genel Ayarlar, Nakliye & Havale/EFT Bilgileri</h3>
 <div class="form-group"><label>Üst Duyuru Bandı:</label><input type="text" id="admTopBar"></div>
 <div class="form-group"><label>Montaj Hizmet Bedeli (TL):</label><input type="number" id="admMontaj"></div>
+<div class="form-group"><label>Konya Dış İlçe Nakliye Ücreti (TL):</label><input type="number" id="admShipping"></div>
 <div class="form-group"><label>Havale / EFT IBAN Bilgileri:</label><textarea id="admIban" rows="3"></textarea></div>
 <div class="form-group"><label>Yönetici Şifresi:</label><input type="text" id="admPass"></div>
 <button class="btn-sm btn-primary" onclick="saveSettings()">Ayarları Uygula</button>
@@ -171,31 +171,22 @@ Füme Cam=500</textarea></div>
 <div class="admin-section"><h3>5. Değişiklikleri Kalıcı Yap (GitHub İçin İndir)</h3><button class="btn-success" onclick="exportHTML()">📥 Güncel Siteyi İndir (index.html)</button></div>
 </div></div>
 <script id="site-data" type="application/json">
-{"password":"akyol2026","topBar":"TÜM ÜRÜNLERİMİZDE 2 YIL CAM GARANTİSİ | SADECE KONYA İÇİ HİZMET","montajUcreti":1000,"ibanText":"Alıcı: Akyol Duşakabin\nBanka: Ziraat Bankası\nIBAN: TR00 0000 0000 0000 0000 0000 00\nAçıklamaya Ad Soyad yazınız.","categories":[{"id":"luks","name":"Lüks Serisi (6 mm)"},{"id":"gold","name":"Gold & Bronz"},{"id":"siyah","name":"Siyah Duş Kabinleri"},{"id":"krom","name":"Krom Duş Kabinleri"},{"id":"katlanir","name":"Katlanır Sistemler"}],"products":[{"id":1,"category":"luks","title":"Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin","discount":"-%30 İndirim","oldPrice":11500,"images":[],"specs":["6 mm Şişecam Temperli Desenli Cam","Parlak Krom Saf Alüminyum Profil","Köşe Girişli Çift Sürgülü Sistem"],"desc":"6 mm Şişecam temperli güvenlik camı, özel kumlama çizgi deseni ve sessiz rulmanlı çift sürgülü kapı sistemiyle uzun ömürlü kullanım sunar.","sizes":[{"label":"80x80 cm","price":8000},{"label":"90x90 cm","price":8400},{"label":"100x100 cm","price":8900}],"glass":[{"label":"Kumlamalı Desen Cam","extra":0},{"label":"Şeffaf Cam","extra":0},{"label":"Füme Cam","extra":500}]},{"id":2,"category":"gold","title":"Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin","discount":"-%28 İndirim","oldPrice":13500,"images":[],"specs":["6 mm Şişecam Temperli Kumlamalı Cam","Özel Kaplama Gold Alüminyum Profil","İki Duvar Arası Çift Sürgülü Sistem"],"desc":"Kararmaya dayanıklı özel altın (gold) eloksal alüminyum profil ve orta şerit kumlama desenli 6 mm temperli cam ile banyonuza lüks görünüm kazandırır.","sizes":[{"label":"100 cm","price":9200},{"label":"120 cm","price":9700},{"label":"140 cm","price":10400}],"glass":[{"label":"Kumlamalı Desen Cam","extra":0},{"label":"Şeffaf Cam","extra":0}]},{"id":3,"category":"siyah","title":"Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190","discount":"-%35 İndirim","oldPrice":11500,"images":[],"specs":["6 mm Şişecam Temperli Cam","%100 Saf Alüminyum Mat Siyah Profil","Su Sızdırmaz Mıknatıslı Conta"],"desc":"Mat siyah elektrostatik boyalı saf alüminyum profiller ve mıknatıslı su sızdırmaz fitiller ile modern banyolar için tasarlanmıştır.","sizes":[{"label":"80x80 cm","price":7500},{"label":"90x90 cm","price":7800},{"label":"100x100 cm","price":8200}],"glass":[{"label":"Şeffaf Cam","extra":0},{"label":"Kumlamalı (Buzlu) Cam","extra":400},{"label":"Füme Cam","extra":500}]}]}
+{"password":"akyol2026","topBar":"TÜM ÜRÜNLERİMİZDE 2 YIL CAM GARANTİSİ | SADECE KONYA İÇİ HİZMET","montajUcreti":1000,"disIlceNakliye":500,"ibanText":"Alıcı: Akyol Duşakabin\nBanka: Ziraat Bankası\nIBAN: TR00 0000 0000 0000 0000 0000 00\nAçıklamaya Ad Soyad yazınız.","categories":[{"id":"luks","name":"Lüks Serisi (6 mm)"},{"id":"gold","name":"Gold & Bronz"},{"id":"siyah","name":"Siyah Duş Kabinleri"},{"id":"krom","name":"Krom Duş Kabinleri"},{"id":"katlanir","name":"Katlanır Sistemler"}],"products":[{"id":1,"category":"luks","title":"Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin","discount":"-%30 İndirim","oldPrice":11500,"images":[],"specs":["6 mm Şişecam Temperli Desenli Cam","Parlak Krom Saf Alüminyum Profil","Köşe Girişli Çift Sürgülü Sistem"],"desc":"6 mm Şişecam temperli güvenlik camı ve özel kumlama çizgi deseniyle uzun ömürlü kullanım sunar.","sizes":[{"label":"80x80 cm","price":8000},{"label":"90x90 cm","price":8400},{"label":"100x100 cm","price":8900}],"glass":[{"label":"Kumlamalı Desen Cam","extra":0},{"label":"Şeffaf Cam","extra":0},{"label":"Füme Cam","extra":500}]},{"id":2,"category":"gold","title":"Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin","discount":"-%28 İndirim","oldPrice":13500,"images":[],"specs":["6 mm Şişecam Temperli Kumlamalı Cam","Özel Kaplama Gold Alüminyum Profil","İki Duvar Arası Çift Sürgülü Sistem"],"desc":"Kararmaya dayanıklı özel altın (gold) eloksal alüminyum profil ve kumlama desenli 6 mm temperli cam.","sizes":[{"label":"100 cm","price":9200},{"label":"120 cm","price":9700},{"label":"140 cm","price":10400}],"glass":[{"label":"Kumlamalı Desen Cam","extra":0},{"label":"Şeffaf Cam","extra":0}]},{"id":3,"category":"siyah","title":"Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190","discount":"-%35 İndirim","oldPrice":11500,"images":[],"specs":["6 mm Şişecam Temperli Cam","%100 Saf Alüminyum Mat Siyah Profil","Su Sızdırmaz Mıknatıslı Conta"],"desc":"Mat siyah elektrostatik boyalı saf alüminyum profiller ile modern banyolar için tasarlanmıştır.","sizes":[{"label":"80x80 cm","price":7500},{"label":"90x90 cm","price":7800},{"label":"100x100 cm","price":8200}],"glass":[{"label":"Şeffaf Cam","extra":0},{"label":"Kumlamalı (Buzlu) Cam","extra":400},{"label":"Füme Cam","extra":500}]}]}
 </script>
 <script>
 let siteData=JSON.parse(document.getElementById('site-data').textContent),currentFilter='all',cart=[],tempImages=[],activeDetailProd=null;
-function renderCategories(){
-const bar=document.getElementById('categoryBar');
-let html=`<button class="cat-btn ${currentFilter==='all'?'active':''}" onclick="filterProducts('all')">Tümü</button>`;
-siteData.categories.forEach(c=>{html+=`<button class="cat-btn ${currentFilter===c.id?'active':''}" onclick="filterProducts('${c.id}')">${c.name}</button>`});
-bar.innerHTML=html;
-}
+function renderCategories(){const bar=document.getElementById('categoryBar');let html=`<button class="cat-btn ${currentFilter==='all'?'active':''}" onclick="filterProducts('all')">Tümü</button>`;siteData.categories.forEach(c=>{html+=`<button class="cat-btn ${currentFilter===c.id?'active':''}" onclick="filterProducts('${c.id}')">${c.name}</button>`});bar.innerHTML=html}
 function renderSite(){
-renderCategories();
-document.getElementById('topBarText').textContent=siteData.topBar;
-document.getElementById('cartIbanBox').innerHTML=siteData.ibanText.replace(/\n/g,'<br>');
-const q=(document.getElementById('searchInput').value||'').toLowerCase().trim();
-const sort=document.getElementById('sortSelect').value;
+renderCategories();document.getElementById('topBarText').textContent=siteData.topBar;document.getElementById('cartIbanBox').innerHTML=siteData.ibanText.replace(/\n/g,'<br>');
+const q=(document.getElementById('searchInput').value||'').toLowerCase().trim(),sort=document.getElementById('sortSelect').value;
 let list=siteData.products.filter(p=>(currentFilter==='all'||p.category===currentFilter)&&(!q||p.title.toLowerCase().includes(q)||p.specs.join(' ').toLowerCase().includes(q)));
 if(sort==='price-asc')list.sort((a,b)=>(a.sizes[0]?.price||0)-(b.sizes[0]?.price||0));
 if(sort==='price-desc')list.sort((a,b)=>(b.sizes[0]?.price||0)-(a.sizes[0]?.price||0));
 const grid=document.getElementById('productGrid');grid.innerHTML='';
-if(!list.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:30px;color:#777">Aramanıza uygun ürün bulunamadı.</p>';return}
+if(!list.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:30px;color:#777">Ürün bulunamadı.</p>';return}
 list.forEach(prod=>{
-const firstPrice=(prod.sizes[0]?.price||0)+(prod.glass?.[0]?.extra||0);
-const imgs=prod.images||[];
-const imgHtml=imgs.length?`<div class="img-wrap" onclick="openDetail(${prod.id})"><img src="${imgs[0]}" class="card-img" alt="${prod.title}"><span class="zoom-hint">🔍 ${imgs.length>1?imgs.length+' Fotoğraf / ':''}İncele</span></div>`:`<div class="img-wrap" onclick="openDetail(${prod.id})"><div class="card-img">${prod.title}</div><span class="zoom-hint">🔍 Detayları Gör</span></div>`;
+const firstPrice=(prod.sizes[0]?.price||0)+(prod.glass?.[0]?.extra||0),imgs=prod.images||[];
+const imgHtml=imgs.length?`<div class="img-wrap" onclick="openDetail(${prod.id})"><img src="${imgs[0]}" class="card-img"><span class="zoom-hint">🔍 İncele</span></div>`:`<div class="img-wrap" onclick="openDetail(${prod.id})"><div class="card-img">${prod.title}</div><span class="zoom-hint">🔍 Detayları Gör</span></div>`;
 const specsHtml=prod.specs.map(s=>`<li>${s}</li>`).join('');
 const sizesHtml=prod.sizes.map(sz=>`<option value="${sz.label}" data-price="${sz.price}">${sz.label} - ${sz.price.toLocaleString('tr-TR')} TL</option>`).join('');
 const glassList=prod.glass&&prod.glass.length?prod.glass:[{label:'Standart Cam',extra:0}];
@@ -207,65 +198,55 @@ grid.appendChild(card);
 }
 function filterProducts(cat){currentFilter=cat;renderSite()}
 function updatePrice(el){const card=el.closest('.card'),sz=card.querySelector('.size-select'),gl=card.querySelector('.glass-select'),mj=card.querySelector('.montaj-check'),pr=card.querySelector('.current-price');let total=parseInt(sz.options[sz.selectedIndex].dataset.price)+parseInt(gl.options[gl.selectedIndex].dataset.extra||0);if(mj.checked)total+=Number(siteData.montajUcreti);pr.textContent=total.toLocaleString('tr-TR')+' TL'}
-function openDetail(id){
-const p=siteData.products.find(x=>x.id===id);if(!p)return;activeDetailProd=p;
-document.getElementById('detTitle').textContent=p.title;
-const imgs=p.images||[];
-const mainImg=document.getElementById('detMainImg');
-if(imgs.length){mainImg.style.display='block';mainImg.src=imgs[0]}else{mainImg.style.display='none'}
-document.getElementById('detThumbs').innerHTML=imgs.map((src,i)=>`<img src="${src}" class="${i===0?'active':''}" onclick="selectThumb(this,'${src}')">`).join('');
-document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
-switchTab('desc');
-document.getElementById('detailModal').style.display='block';
-}
+function openDetail(id){const p=siteData.products.find(x=>x.id===id);if(!p)return;activeDetailProd=p;document.getElementById('detTitle').textContent=p.title;const imgs=p.images||[],mainImg=document.getElementById('detMainImg');if(imgs.length){mainImg.style.display='block';mainImg.src=imgs[0]}else{mainImg.style.display='none'}document.getElementById('detThumbs').innerHTML=imgs.map((src,i)=>`<img src="${src}" class="${i===0?'active':''}" onclick="selectThumb(this,'${src}')">`).join('');document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0));switchTab('desc');document.getElementById('detailModal').style.display='block'}
 function selectThumb(el,src){document.getElementById('detMainImg').src=src;document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active'));el.classList.add('active')}
-function switchTab(tab,btn){
-if(btn){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-const body=document.getElementById('detTabBody');
-if(tab==='desc')body.textContent=(activeDetailProd.desc||'')+'\n\nÖne Çıkan Özellikler:\n• '+activeDetailProd.specs.join('\n• ');
-if(tab==='warranty')body.textContent='• Tüm duşakabin ve cam sistemlerimiz üretim ve temper hatalarına karşı 2 YIL Akyol Duşakabin garantisi altındadır.\n• Kırılmaya karşı yüksek mukavemetli 1. sınıf Şişecam temperli güvenlik camı kullanılmaktadır.\n• Ölçüye özel üretilen ürünlerde üretim başladıktan sonra keyfi iade yapılmamakta, üretim kaynaklı tüm kusurlar birebir ücretsiz değiştirilmektedir.';
-if(tab==='delivery')body.textContent='• Konya Merkez ilçeleri (Selçuklu, Meram, Karatay) için teslimat tamamen ÜCRETSİZDİR.\n• Diğer Konya ilçeleri için mesafeye göre uygun nakliye ücreti uygulanır.\n• Montaj hizmeti seçildiğinde uzman ekibimiz adresinize gelerek kurulum ve silikon izolasyonunu eksiksiz tamamlar.';
-}
+function switchTab(tab,btn){if(btn){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}const body=document.getElementById('detTabBody');if(tab==='desc')body.textContent=(activeDetailProd.desc||'')+'\n\nÖne Çıkan Özellikler:\n• '+activeDetailProd.specs.join('\n• ');if(tab==='warranty')body.textContent='• Tüm duşakabin ve cam sistemlerimiz üretim ve temper hatalarına karşı 2 YIL Akyol Duşakabin garantisi altındadır.\n• 1. sınıf Şişecam temperli güvenlik camı kullanılmaktadır.';if(tab==='delivery')body.textContent='• Konya Merkez ilçeleri (Selçuklu, Meram, Karatay) için teslimat ÜCRETSİZDİR.\n• Montaj hizmeti seçildiğinde uzman ekibimiz adresinize gelerek kurulumu tamamlar.'}
 function closeDetail(){document.getElementById('detailModal').style.display='none'}
-function addToCart(btn,id){
-const p=siteData.products.find(x=>x.id===id),card=btn.closest('.card'),sz=card.querySelector('.size-select'),gl=card.querySelector('.glass-select'),mj=card.querySelector('.montaj-check').checked;
-let price=parseInt(sz.options[sz.selectedIndex].dataset.price)+parseInt(gl.options[gl.selectedIndex].dataset.extra||0);if(mj)price+=Number(siteData.montajUcreti);
-cart.push({id:Date.now(),title:p.title,size:sz.value,glass:gl.value,montaj:mj?'Evet (+'+siteData.montajUcreti+' TL)':'Hayır',price:price});
-document.getElementById('cartCount').textContent=cart.length;
-alert('Ürün sepete eklendi! Sağ üstteki "Sepetim" butonundan siparişinizi tamamlayabilirsiniz.');
+function addToCart(btn,id){const p=siteData.products.find(x=>x.id===id),card=btn.closest('.card'),sz=card.querySelector('.size-select'),gl=card.querySelector('.glass-select'),mj=card.querySelector('.montaj-check').checked;let price=parseInt(sz.options[sz.selectedIndex].dataset.price)+parseInt(gl.options[gl.selectedIndex].dataset.extra||0);if(mj)price+=Number(siteData.montajUcreti);cart.push({id:Date.now(),title:p.title,size:sz.value,glass:gl.value,hasMontaj:mj,montaj:mj?'Evet (+'+siteData.montajUcreti+' TL)':'Hayır',price:price});document.getElementById('cartCount').textContent=cart.length;alert('Ürün sepete eklendi!')}
+function updateDistrictOptions(){
+const sel=document.getElementById('custDistrict'),prev=sel.value||'selcuklu',hasMontaj=cart.some(i=>i.hasMontaj),fee=Number(siteData.disIlceNakliye||0);
+if(hasMontaj){
+sel.innerHTML=`<option value="selcuklu">Selçuklu (Montajlı Teslimat)</option><option value="meram">Meram (Montajlı Teslimat)</option><option value="karatay">Karatay (Montajlı Teslimat)</option><option value="dis">Diğer Konya İlçesi (Montajlı + ${fee.toLocaleString('tr-TR')} TL Nakliye)</option>`;
+}else{
+sel.innerHTML=`<option value="selcuklu">Selçuklu (Ücretsiz Teslimat - 0 TL)</option><option value="meram">Meram (Ücretsiz Teslimat - 0 TL)</option><option value="karatay">Karatay (Ücretsiz Teslimat - 0 TL)</option><option value="dis">Diğer Konya İlçesi (Ücretli Teslimat + ${fee.toLocaleString('tr-TR')} TL)</option>`;
 }
-function openCart(){renderCart();document.getElementById('cartModal').style.display='block'}
+sel.value=prev;
+}
+function openCart(){updateDistrictOptions();renderCart();document.getElementById('cartModal').style.display='block'}
 function closeCart(){document.getElementById('cartModal').style.display='none'}
-function removeFromCart(id){cart=cart.filter(i=>i.id!==id);document.getElementById('cartCount').textContent=cart.length;renderCart()}
+function removeFromCart(id){cart=cart.filter(i=>i.id!==id);document.getElementById('cartCount').textContent=cart.length;updateDistrictOptions();renderCart()}
 function renderCart(){
-const list=document.getElementById('cartItemsList');
-if(!cart.length){list.innerHTML='<p style="text-align:center;padding:15px;color:#777">Sepetiniz şu an boş.</p>';document.getElementById('cartTotalText').textContent='Toplam: 0 TL';return}
-let total=0;
-list.innerHTML=cart.map((item,idx)=>{total+=item.price;return`<div class="list-item"><div><strong>${idx+1}. ${item.title}</strong><br><small>Ölçü: ${item.size} | Cam: ${item.glass} | Montaj: ${item.montaj} | <b>${item.price.toLocaleString('tr-TR')} TL</b></small></div><button class="btn-sm btn-danger" onclick="removeFromCart(${item.id})">Sil</button></div>`}).join('');
-document.getElementById('cartTotalText').textContent='Genel Toplam: '+total.toLocaleString('tr-TR')+' TL';
+const list=document.getElementById('cartItemsList'),feeInfo=document.getElementById('cartFeeInfo'),totEl=document.getElementById('cartTotalText');
+if(!cart.length){list.innerHTML='<p style="text-align:center;padding:15px;color:#777">Sepetiniz boş.</p>';feeInfo.textContent='';totEl.textContent='Toplam: 0 TL';return}
+let subTotal=0;
+list.innerHTML=cart.map((item,idx)=>{subTotal+=item.price;return`<div class="list-item"><div><strong>${idx+1}. ${item.title}</strong><br><small>Ölçü: ${item.size} | Cam: ${item.glass} | Montaj: ${item.montaj} | <b>${item.price.toLocaleString('tr-TR')} TL</b></small></div><button class="btn-sm btn-danger" onclick="removeFromCart(${item.id})">Sil</button></div>`}).join('');
+const dist=document.getElementById('custDistrict').value,hasMontaj=cart.some(i=>i.hasMontaj),extraFee=dist==='dis'?Number(siteData.disIlceNakliye||0):0;
+if(extraFee>0){feeInfo.textContent='Dış İlçe Nakliye Ücreti: +'+extraFee.toLocaleString('tr-TR')+' TL'}
+else{feeInfo.textContent=hasMontaj?'Teslimat Durumu: Montajlı Teslimat':'Teslimat Durumu: Ücretsiz Teslimat (0 TL)'}
+totEl.textContent='Genel Toplam: '+(subTotal+extraFee).toLocaleString('tr-TR')+' TL';
 }
 function toggleCartIban(){document.getElementById('cartIbanBox').style.display=document.getElementById('custPayment').value.includes('Havale')?'block':'none'}
 function checkoutWhatsApp(){
 if(!cart.length)return alert('Sepetiniz boş.');
-const name=document.getElementById('custName').value.trim(),district=document.getElementById('custDistrict').value,address=document.getElementById('custAddress').value.trim(),payment=document.getElementById('custPayment').value;
-if(!name||!address)return alert('Lütfen Ad Soyad ve Açık Adres giriniz.');
-let total=0,itemsText='';
-cart.forEach((item,idx)=>{total+=item.price;itemsText+=`\n${idx+1}) *${item.title}*\n   Ölçü: ${item.size} | Cam: ${item.glass} | Montaj: ${item.montaj} | Tutar: ${item.price.toLocaleString('tr-TR')} TL`});
-let msg='Merhaba *Akyol Duşakabin*, web siteniz üzerinden sepet siparişi vermek istiyorum:\n\n*--- SEPETTEKİ ÜRÜNLER ---*'+itemsText+'\n\n*Genel Toplam:* '+total.toLocaleString('tr-TR')+' TL\n\n*--- TESLİMAT BİLGİLERİ ---*\n• *Ad Soyad:* '+name+'\n• *Konya İlçesi:* '+district+'\n• *Açık Adres:* '+address+'\n• *Ödeme Yöntemi:* '+payment;
+const name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),sel=document.getElementById('custDistrict'),distText=sel.options[sel.selectedIndex].text,address=document.getElementById('custAddress').value.trim(),payment=document.getElementById('custPayment').value;
+if(!name||!phone||!address)return alert('Lütfen Ad Soyad, Telefon Numarası ve Açık Adres giriniz.');
+let subTotal=0,itemsText='';
+cart.forEach((item,idx)=>{subTotal+=item.price;itemsText+=`\n${idx+1}) *${item.title}*\n   Ölçü: ${item.size} | Cam: ${item.glass} | Montaj: ${item.montaj} | Tutar: ${item.price.toLocaleString('tr-TR')} TL`});
+const extraFee=sel.value==='dis'?Number(siteData.disIlceNakliye||0):0,grandTotal=subTotal+extraFee;
+let msg='Merhaba *Akyol Duşakabin*, web siteniz üzerinden sepet siparişi vermek istiyorum:\n\n*--- SEPETTEKİ ÜRÜNLER ---*'+itemsText+(extraFee>0?'\n• *Dış İlçe Nakliye:* +'+extraFee.toLocaleString('tr-TR')+' TL':'')+'\n\n*Genel Toplam:* '+grandTotal.toLocaleString('tr-TR')+' TL\n\n*--- TESLİMAT BİLGİLERİ ---*\n• *Ad Soyad:* '+name+'\n• *Müşteri Telefon:* '+phone+'\n• *Bölge & Durum:* '+distText+'\n• *Açık Adres:* '+address+'\n• *Ödeme Yöntemi:* '+payment;
 if(payment.includes('Kredi Kartı'))msg+='\n\n💳 *Kredi kartı ile ödeme yapmak istiyorum. Lütfen ödeme linki gönderir misiniz?*';
 window.open(['https:/','wa.me','90532'+'6532803'].join('/')+'?text='+encodeURIComponent(msg));
-
 }
-function openAdmin(){const pass=prompt("Yönetici Şifresini Giriniz:");if(pass!==siteData.password){if(pass!==null)alert("Hatalı şifre!");return}document.getElementById('admTopBar').value=siteData.topBar;document.getElementById('admMontaj').value=siteData.montajUcreti;document.getElementById('admIban').value=siteData.ibanText;document.getElementById('admPass').value=siteData.password;renderAdminCategories();resetProdForm();renderAdminList();document.getElementById('adminModal').style.display='block'}
+function openAdmin(){const pass=prompt("Yönetici Şifresini Giriniz:");if(pass!==siteData.password){if(pass!==null)alert("Hatalı şifre!");return}document.getElementById('admTopBar').value=siteData.topBar;document.getElementById('admMontaj').value=siteData.montajUcreti;document.getElementById('admShipping').value=siteData.disIlceNakliye||0;document.getElementById('admIban').value=siteData.ibanText;document.getElementById('admPass').value=siteData.password;renderAdminCategories();resetProdForm();renderAdminList();document.getElementById('adminModal').style.display='block'}
 function closeAdmin(){document.getElementById('adminModal').style.display='none'}
-function saveSettings(){siteData.topBar=document.getElementById('admTopBar').value;siteData.montajUcreti=Number(document.getElementById('admMontaj').value);siteData.ibanText=document.getElementById('admIban').value;siteData.password=document.getElementById('admPass').value;renderSite();alert("Ayarlar uygulandı!")}
+function saveSettings(){siteData.topBar=document.getElementById('admTopBar').value;siteData.montajUcreti=Number(document.getElementById('admMontaj').value);siteData.disIlceNakliye=Number(document.getElementById('admShipping').value);siteData.ibanText=document.getElementById('admIban').value;siteData.password=document.getElementById('admPass').value;renderSite();alert("Ayarlar uygulandı!")}
 function renderAdminCategories(){document.getElementById('adminCatList').innerHTML=siteData.categories.map(c=>`<div class="list-item"><span>${c.name}</span><button class="btn-sm btn-danger" onclick="deleteCategory('${c.id}')">Sil</button></div>`).join('');document.getElementById('newCat').innerHTML=siteData.categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}
 function addCategory(){const name=document.getElementById('newCatName').value.trim();if(!name)return;siteData.categories.push({id:'cat_'+Date.now(),name:name});document.getElementById('newCatName').value='';renderAdminCategories();renderSite()}
 function deleteCategory(id){if(!confirm("Silmek istediğinize emin misiniz?"))return;siteData.categories=siteData.categories.filter(c=>c.id!==id);renderAdminCategories();renderSite()}
 function encodeMultipleImages(input){const files=Array.from(input.files);if(!files.length)return;tempImages=[];let done=0;files.forEach(file=>{const reader=new FileReader();reader.onload=function(e){const img=new Image();img.onload=function(){const canvas=document.createElement('canvas'),maxW=650,scale=maxW/img.width;canvas.width=maxW;canvas.height=img.height*scale;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);tempImages.push(canvas.toDataURL('image/jpeg',0.75));done++;document.getElementById('imgPreviewCount').textContent=done+' fotoğraf hazırlandı.'};img.src=e.target.result};reader.readAsDataURL(file)})}
-function editProduct(id){const p=siteData.products.find(x=>x.id===id);if(!p)return;document.getElementById('editProdId').value=p.id;document.getElementById('newTitle').value=p.title;document.getElementById('newCat').value=p.category;tempImages=[...(p.images||[])];document.getElementById('imgPreviewCount').textContent=tempImages.length?tempImages.length+' fotoğraf yüklü':'';document.getElementById('newDiscount').value=p.discount||'';document.getElementById('newOldPrice').value=p.oldPrice||'';document.getElementById('newSizes').value=p.sizes.map(s=>s.label+'='+s.price).join('\n');document.getElementById('newGlass').value=(p.glass||[{label:'Standart Cam',extra:0}]).map(g=>g.label+'='+g.extra).join('\n');document.getElementById('newSpecs').value=p.specs.join(', ');document.getElementById('newDesc').value=p.desc||'';document.getElementById('formModeTitle').textContent='3. Ürünü Düzenle';document.getElementById('saveProdBtn').textContent='✓ Değişiklikleri Kaydet';document.getElementById('cancelEditBtn').style.display='inline-block';document.getElementById('productFormBox').scrollIntoView({behavior:'smooth'})}
-function resetProdForm(){document.getElementById('editProdId').value='';document.getElementById('newTitle').value='';document.getElementById('newImgFiles').value='';tempImages=[];document.getElementById('imgPreviewCount').textContent='';document.getElementById('newDiscount').value='';document.getElementById('newOldPrice').value='';document.getElementById('newSizes').value='80x80 cm=8000\n90x90 cm=8500\n100x100 cm=9000';document.getElementById('newGlass').value='Şeffaf Cam=0\nKumlamalı (Buzlu) Desen=400\nFüme Cam=500';document.getElementById('newSpecs').value='6 mm Şişecam Temperli Cam, %100 Saf Alüminyum Profil, Su Sızdırmaz Conta';document.getElementById('newDesc').value='1. sınıf Şişecam temperli güvenlik camı ile üretilmektedir.';document.getElementById('formModeTitle').textContent='3. Yeni Ürün Ekle';document.getElementById('saveProdBtn').textContent='+ Ürünü Listeye Ekle';document.getElementById('cancelEditBtn').style.display='none'}
-function saveProduct(){const title=document.getElementById('newTitle').value.trim();if(!title)return alert("Ürün adı girin.");const editId=Number(document.getElementById('editProdId').value);const sizes=document.getElementById('newSizes').value.trim().split('\n').map(l=>{const[lbl,prc]=l.split('=');return{label:lbl.trim(),price:Number(prc.trim())||0}});const glass=document.getElementById('newGlass').value.trim().split('\n').map(l=>{const[lbl,ext]=l.split('=');return{label:lbl.trim(),extra:Number(ext.trim())||0}});const prodObj={id:editId||Date.now(),category:document.getElementById('newCat').value,title:title,discount:document.getElementById('newDiscount').value.trim(),oldPrice:Number(document.getElementById('newOldPrice').value)||0,images:[...tempImages],specs:document.getElementById('newSpecs').value.split(',').map(s=>s.trim()),desc:document.getElementById('newDesc').value.trim(),sizes:sizes,glass:glass};if(editId){const idx=siteData.products.findIndex(x=>x.id===editId);if(idx>-1)siteData.products[idx]=prodObj;alert("Ürün güncellendi!")}else{siteData.products.push(prodObj);alert("Ürün eklendi!")}resetProdForm();renderSite();renderAdminList()}
+function editProduct(id){const p=siteData.products.find(x=>x.id===id);if(!p)return;document.getElementById('editProdId').value=p.id;document.getElementById('newTitle').value=p.title;document.getElementById('newCat').value=p.category;tempImages=(p.images||new Array()).slice();document.getElementById('imgPreviewCount').textContent=tempImages.length?tempImages.length+' fotoğraf yüklü':'';document.getElementById('newDiscount').value=p.discount||'';document.getElementById('newOldPrice').value=p.oldPrice||'';document.getElementById('newSizes').value=p.sizes.map(s=>s.label+'='+s.price).join('\n');document.getElementById('newGlass').value=(p.glass||[{label:'Standart Cam',extra:0}]).map(g=>g.label+'='+g.extra).join('\n');document.getElementById('newSpecs').value=p.specs.join(', ');document.getElementById('newDesc').value=p.desc||'';document.getElementById('formModeTitle').textContent='3. Ürünü Düzenle';document.getElementById('saveProdBtn').textContent='✓ Değişiklikleri Kaydet';document.getElementById('cancelEditBtn').style.display='inline-block';document.getElementById('productFormBox').scrollIntoView({behavior:'smooth'})}
+function resetProdForm(){document.getElementById('editProdId').value='';document.getElementById('newTitle').value='';document.getElementById('newImgFiles').value='';tempImages=new Array();document.getElementById('imgPreviewCount').textContent='';document.getElementById('newDiscount').value='';document.getElementById('newOldPrice').value='';document.getElementById('newSizes').value='80x80 cm=8000\n90x90 cm=8500\n100x100 cm=9000';document.getElementById('newGlass').value='Şeffaf Cam=0\nKumlamalı (Buzlu) Desen=400\nFüme Cam=500';document.getElementById('newSpecs').value='6 mm Şişecam Temperli Cam, %100 Saf Alüminyum Profil, Su Sızdırmaz Conta';document.getElementById('newDesc').value='1. sınıf Şişecam temperli güvenlik camı ile üretilmektedir.';document.getElementById('formModeTitle').textContent='3. Yeni Ürün Ekle';document.getElementById('saveProdBtn').textContent='+ Ürünü Listeye Ekle';document.getElementById('cancelEditBtn').style.display='none'}
+function saveProduct(){const title=document.getElementById('newTitle').value.trim();if(!title)return alert("Ürün adı girin.");const editId=Number(document.getElementById('editProdId').value);const sizes=document.getElementById('newSizes').value.trim().split('\n').map(l=>{const[lbl,prc]=l.split('=');return{label:lbl.trim(),price:Number(prc.trim())||0}});const glass=document.getElementById('newGlass').value.trim().split('\n').map(l=>{const[lbl,ext]=l.split('=');return{label:lbl.trim(),extra:Number(ext.trim())||0}});const prodObj={id:editId||Date.now(),category:document.getElementById('newCat').value,title:title,discount:document.getElementById('newDiscount').value.trim(),oldPrice:Number(document.getElementById('newOldPrice').value)||0,images:tempImages.slice(),specs:document.getElementById('newSpecs').value.split(',').map(s=>s.trim()),desc:document.getElementById('newDesc').value.trim(),sizes:sizes,glass:glass};if(editId){const idx=siteData.products.findIndex(x=>x.id===editId);if(idx>-1)siteData.products[idx]=prodObj;alert("Ürün güncellendi!")}else{siteData.products.push(prodObj);alert("Ürün eklendi!")}resetProdForm();renderSite();renderAdminList()}
 function deleteProduct(id){if(!confirm("Silinsin mi?"))return;siteData.products=siteData.products.filter(p=>p.id!==id);renderSite();renderAdminList()}
 function renderAdminList(){document.getElementById('adminProductList').innerHTML=siteData.products.map(p=>`<div class="list-item"><span><strong>${p.title}</strong> (${p.sizes[0]?.price} TL)</span><div class="btn-group"><button class="btn-sm btn-warn" onclick="editProduct(${p.id})">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(${p.id})">Sil</button></div></div>`).join('')}
 function exportHTML(){closeAdmin();closeCart();closeDetail();document.getElementById('site-data').textContent=JSON.stringify(siteData,null,2);document.getElementById('productGrid').innerHTML='';const fullHtml='<!DOCTYPE html>\n'+document.documentElement.outerHTML;renderSite();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fullHtml],{type:'text/html'}));a.download='index.html';a.click()}
