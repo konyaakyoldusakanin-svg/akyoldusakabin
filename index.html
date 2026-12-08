@@ -350,11 +350,11 @@ Füme Cam=500</textarea><button type="button" class="field-copy-btn" onclick="co
 <button type="button" class="btn-sm btn-danger" id="cancelEditBtn" style="display: none;" onclick="resetProdForm()">İptal</button>
 </div>
 </div>
-<div class="admin-section"><h3>4. Mevcut Ürünler</h3><div id="adminProductList"><div class="list-item"><div class="prod-row-left"><div class="prod-row-noimg">GÖRSEL</div><span><strong>Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin</strong> (8.000 TL | Baza: 1.000 TL | Montaj: 1.000 TL)</span></div><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(1)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(1)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(1)">Sil</button></div></div><div class="list-item"><div class="prod-row-left"><div class="prod-row-noimg">GÖRSEL</div><span><strong>Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</strong> (9.200 TL | Baza: 1.000 TL | Montaj: 1.000 TL)</span></div><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(2)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(2)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(2)">Sil</button></div></div><div class="list-item"><div class="prod-row-left"><div class="prod-row-noimg">GÖRSEL</div><span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (7.500 TL | Baza: 1.000 TL | Montaj: 1.000 TL)</span></div><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(3)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(3)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(3)">Sil</button></div></div></div></div>
+<div class="admin-section"><h3>4. Mevcut Ürünler</h3><div id="adminProductList"></div></div>
 
 <div class="admin-section">
 <h3>5. Tek Tuşla Canlı Yayınla (Dosya İndirmeden Kaydet)</h3>
-<div id="publishSummaryBox" class="publish-summary-box">📊 Kontrol Özeti: <strong>3</strong> kayıtlı ürün • <strong>5</strong> kategori<br>Durum: Yeni Ekleme / Liste Hazır</div>
+<div id="publishSummaryBox" class="publish-summary-box">📊 Kontrol Özeti: <strong>0</strong> kayıtlı ürün • <strong>5</strong> kategori<br>Durum: Yeni Ekleme / Liste Hazır</div>
 <div class="form-group"><label>GitHub Yayın Anahtarı (Bir kez girmeniz yeterlidir):</label><input type="password" id="ghToken" placeholder="ghp_... ile başlayan anahtarı yapıştırın"><button type="button" class="field-copy-btn" onclick="copyFieldVal('ghToken',this)">📋 Kopyala</button></div>
 <button type="button" class="btn-success" id="publishBtn" onclick="publishToGitHub()">🚀 Değişiklikleri Canlı Siteye Kaydet</button>
 <div id="publishStatus" style="margin-top: 10px; font-weight: 700; font-size: 13px; text-align: center; color: rgb(51, 51, 51);"></div>
@@ -404,148 +404,7 @@ Füme Cam=500</textarea><button type="button" class="field-copy-btn" onclick="co
       "name": "Katlanır Sistemler"
     }
   ],
-  "products": [
-    {
-      "id": 1,
-      "category": "luks",
-      "title": "Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin",
-      "discount": "-%30 İndirim",
-      "deliveryBadge": "⏱️ 3-5 İş Gününde Teslimat",
-      "oldPrice": 11500,
-      "customSizePrice": 0,
-      "montajPrice": 1000,
-      "showMontaj": true,
-      "images": [],
-      "specs": [
-        "6 mm Şişecam Temperli Desenli Cam",
-        "Parlak Krom Saf Alüminyum Profil",
-        "Köşe Girişli Çift Sürgülü Sistem"
-      ],
-      "desc": "6 mm Şişecam temperli güvenlik camı ve özel kumlama çizgi deseniyle uzun ömürlü kullanım sunar.",
-      "sizes": [
-        {
-          "label": "80x80 cm",
-          "price": 8000
-        },
-        {
-          "label": "90x90 cm",
-          "price": 8400
-        },
-        {
-          "label": "100x100 cm",
-          "price": 8900
-        }
-      ],
-      "glass": [
-        {
-          "label": "Kumlamalı Desen Cam",
-          "extra": 0
-        },
-        {
-          "label": "Şeffaf Cam",
-          "extra": 0
-        },
-        {
-          "label": "Füme Cam",
-          "extra": 500
-        }
-      ],
-      "bazaPrice": 1000,
-      "showBaza": true
-    },
-    {
-      "id": 2,
-      "category": "gold",
-      "title": "Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin",
-      "discount": "-%28 İndirim",
-      "deliveryBadge": "⏱️ 3-5 İş Gününde Teslimat",
-      "oldPrice": 13500,
-      "customSizePrice": 0,
-      "montajPrice": 1000,
-      "showMontaj": true,
-      "images": [],
-      "specs": [
-        "6 mm Şişecam Temperli Kumlamalı Cam",
-        "Özel Kaplama Gold Alüminyum Profil",
-        "İki Duvar Arası Çift Sürgülü Sistem"
-      ],
-      "desc": "Kararmaya dayanıklı özel altın (gold) eloksal alüminyum profil ve kumlama desenli 6 mm temperli cam.",
-      "sizes": [
-        {
-          "label": "100 cm",
-          "price": 9200
-        },
-        {
-          "label": "120 cm",
-          "price": 9700
-        },
-        {
-          "label": "140 cm",
-          "price": 10400
-        }
-      ],
-      "glass": [
-        {
-          "label": "Kumlamalı Desen Cam",
-          "extra": 0
-        },
-        {
-          "label": "Şeffaf Cam",
-          "extra": 0
-        }
-      ],
-      "bazaPrice": 1000,
-      "showBaza": true
-    },
-    {
-      "id": 3,
-      "category": "siyah",
-      "title": "Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190",
-      "discount": "-%35 İndirim",
-      "deliveryBadge": "⏱️ 3-5 İş Gününde Teslimat",
-      "oldPrice": 11500,
-      "customSizePrice": 0,
-      "montajPrice": 1000,
-      "showMontaj": true,
-      "images": [],
-      "specs": [
-        "6 mm Şişecam Temperli Cam",
-        "%100 Saf Alüminyum Mat Siyah Profil",
-        "Su Sızdırmaz Mıknatıslı Conta"
-      ],
-      "desc": "Mat siyah elektrostatik boyalı saf alüminyum profiller ile modern banyolar için tasarlanmıştır.",
-      "sizes": [
-        {
-          "label": "80x80 cm",
-          "price": 7500
-        },
-        {
-          "label": "90x90 cm",
-          "price": 7800
-        },
-        {
-          "label": "100x100 cm",
-          "price": 8200
-        }
-      ],
-      "glass": [
-        {
-          "label": "Şeffaf Cam",
-          "extra": 0
-        },
-        {
-          "label": "Kumlamalı (Buzlu) Cam",
-          "extra": 400
-        },
-        {
-          "label": "Füme Cam",
-          "extra": 500
-        }
-      ],
-      "bazaPrice": 1000,
-      "showBaza": true
-    }
-  ],
+  "products": [],
   "seoTitle": "Akyol Duşakabin - Konya | Özel Ölçü Duşakabin, Karolajlı & Mika Duşakabin",
   "seoDescription": "Konya'da özel ölçü üretim duşakabin, karolajlı duşakabin ve mika duşakabin sistemleri. Selçuklu, Meram ve Karatay ücretsiz teslimat, temperli cam ve profesyonel montaj.",
   "seoKeywords": "Duşakabin Konya, karolajlı duşakabin, Mika duşakabin, Konya özel ölçü duşakabin, Selçuklu duşakabin, Meram duşakabin, Karatay duşakabin, 6 mm temperli cam duşakabin, Şişecam duşakabin, duşakabin montajı Konya",
