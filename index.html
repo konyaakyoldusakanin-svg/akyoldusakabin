@@ -214,7 +214,22 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 
 <div class="admin-card-preview-wrap">
 <div class="admin-card-preview-label"><span>🖼️ Vitrin Kartı Görünümü &amp; Canlı Fiyat/İndirim Önizleme</span><small style="color:#555;font-weight:600">Ana sayfa kart düzeni</small></div>
-<div id="admLiveCardPreview" class="admin-preview-card"></div>
+<div id="admLiveCardPreview" class="admin-preview-card"><div class="card" style="position:relative">
+    
+    <span class="shipping-badge">⏱️ 3-5 İş Gününde Teslimat</span>
+    <div class="img-wrap"><div class="card-img">Örnek Duşakabin Modeli</div></div>
+    <div class="card-body">
+      <div class="card-title">Örnek Duşakabin Modeli</div>
+      <ul class="specs"><li>6 mm Şişecam Temperli Desenli Cam</li><li>Parlak Krom Saf Alüminyum Profil</li><li>Köşe Girişli Çift Sürgülü Sistem</li></ul>
+      <div class="price-box">
+        
+        <span class="current-price">8.000 TL</span>
+      </div>
+      <div class="form-group"><label>Ölçü Seçiniz:</label><select disabled=""><option>80x80 cm - 8.000 TL</option><option>90x90 cm - 8.500 TL</option><option>100x100 cm - 9.000 TL</option></select></div>
+      <div class="form-group"><label>Cam / Model Tipi:</label><select disabled=""><option>Kumlamalı Desen Cam</option><option>Şeffaf Cam</option><option>Füme Cam (+500 TL)</option></select></div>
+      <div class="montaj-box" style="margin-bottom:0;cursor:default"><span>Montaj Hizmeti İstiyorum (+1.000 TL)</span></div>
+    </div>
+  </div></div>
 </div>
 
 <div class="two-col">
@@ -248,14 +263,14 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <div style="margin-bottom:9px">
 <span class="detail-link" style="margin:0" onclick="toggleExtraFields()">Teknik Özellikler, Garanti &amp; Teslimat Süresi Düzenle</span>
 </div>
-<div class="extra-box" id="extraProdFields">
+<div class="extra-box" id="extraProdFields" style="display: none;">
 <div class="form-group"><label>Ek Kısa Özellikler (Virgülle ayırın):</label><input type="text" id="newSpecsExtraInput" placeholder="Örn: Su Sızdırmaz Conta, Paslanmaz Rulman" oninput="document.getElementById('newSpecsExtra').value=this.value;refreshAdminLivePreview()"></div>
 <div class="form-group"><label>Detaylı Teknik Açıklama:</label><textarea id="newDesc" rows="3">1. sınıf Şişecam temperli güvenlik camı ve paslanmaz alüminyum profillerden Konya tesislerimizde ölçünüze özel üretilmektedir.</textarea></div>
 </div>
 
 <div class="price-triple-row">
 <div class="form-group"><label>Net Satış Fiyatı (TL):</label><input type="text" id="newBasePrice" placeholder="10.000" oninput="onNetPriceInput()"></div>
-<div class="form-group"><label>İndirim Oranı (%1-%100):</label><select id="newDiscountRate" onchange="recalcOldPriceFromNetAndRate()"></select></div>
+<div class="form-group"><label>İndirim Oranı (%1-%100):</label><select id="newDiscountRate" onchange="recalcOldPriceFromNetAndRate()"><option value="0">İndirim Yok (%0)</option><option value="1">%1 İndirim</option><option value="2">%2 İndirim</option><option value="3">%3 İndirim</option><option value="4">%4 İndirim</option><option value="5">%5 İndirim</option><option value="6">%6 İndirim</option><option value="7">%7 İndirim</option><option value="8">%8 İndirim</option><option value="9">%9 İndirim</option><option value="10">%10 İndirim</option><option value="11">%11 İndirim</option><option value="12">%12 İndirim</option><option value="13">%13 İndirim</option><option value="14">%14 İndirim</option><option value="15">%15 İndirim</option><option value="16">%16 İndirim</option><option value="17">%17 İndirim</option><option value="18">%18 İndirim</option><option value="19">%19 İndirim</option><option value="20">%20 İndirim</option><option value="21">%21 İndirim</option><option value="22">%22 İndirim</option><option value="23">%23 İndirim</option><option value="24">%24 İndirim</option><option value="25">%25 İndirim</option><option value="26">%26 İndirim</option><option value="27">%27 İndirim</option><option value="28">%28 İndirim</option><option value="29">%29 İndirim</option><option value="30">%30 İndirim</option><option value="31">%31 İndirim</option><option value="32">%32 İndirim</option><option value="33">%33 İndirim</option><option value="34">%34 İndirim</option><option value="35">%35 İndirim</option><option value="36">%36 İndirim</option><option value="37">%37 İndirim</option><option value="38">%38 İndirim</option><option value="39">%39 İndirim</option><option value="40">%40 İndirim</option><option value="41">%41 İndirim</option><option value="42">%42 İndirim</option><option value="43">%43 İndirim</option><option value="44">%44 İndirim</option><option value="45">%45 İndirim</option><option value="46">%46 İndirim</option><option value="47">%47 İndirim</option><option value="48">%48 İndirim</option><option value="49">%49 İndirim</option><option value="50">%50 İndirim</option><option value="51">%51 İndirim</option><option value="52">%52 İndirim</option><option value="53">%53 İndirim</option><option value="54">%54 İndirim</option><option value="55">%55 İndirim</option><option value="56">%56 İndirim</option><option value="57">%57 İndirim</option><option value="58">%58 İndirim</option><option value="59">%59 İndirim</option><option value="60">%60 İndirim</option><option value="61">%61 İndirim</option><option value="62">%62 İndirim</option><option value="63">%63 İndirim</option><option value="64">%64 İndirim</option><option value="65">%65 İndirim</option><option value="66">%66 İndirim</option><option value="67">%67 İndirim</option><option value="68">%68 İndirim</option><option value="69">%69 İndirim</option><option value="70">%70 İndirim</option><option value="71">%71 İndirim</option><option value="72">%72 İndirim</option><option value="73">%73 İndirim</option><option value="74">%74 İndirim</option><option value="75">%75 İndirim</option><option value="76">%76 İndirim</option><option value="77">%77 İndirim</option><option value="78">%78 İndirim</option><option value="79">%79 İndirim</option><option value="80">%80 İndirim</option><option value="81">%81 İndirim</option><option value="82">%82 İndirim</option><option value="83">%83 İndirim</option><option value="84">%84 İndirim</option><option value="85">%85 İndirim</option><option value="86">%86 İndirim</option><option value="87">%87 İndirim</option><option value="88">%88 İndirim</option><option value="89">%89 İndirim</option><option value="90">%90 İndirim</option><option value="91">%91 İndirim</option><option value="92">%92 İndirim</option><option value="93">%93 İndirim</option><option value="94">%94 İndirim</option><option value="95">%95 İndirim</option><option value="96">%96 İndirim</option><option value="97">%97 İndirim</option><option value="98">%98 İndirim</option><option value="99">%99 İndirim</option><option value="100">%100 İndirim</option></select></div>
 <button type="button" class="calc-reset-btn" onclick="recalcOldPriceFromNetAndRate()">⚡ Hesapla / Sıfırla</button>
 </div>
 
@@ -294,13 +309,13 @@ Füme Cam=500</textarea></div>
 <button type="button" class="btn-sm btn-danger" id="cancelEditBtn" style="display:none" onclick="resetProdForm()">İptal</button>
 </div>
 </div>
-<div class="admin-section"><h3>4. Mevcut Ürünler</h3><div id="adminProductList"><div class="list-item"><span><strong>Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin</strong> (8000 TL)</span><div class="btn-group"><button class="btn-sm btn-warn" onclick="editProduct(1)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(1)">Sil</button></div></div><div class="list-item"><span><strong>Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</strong> (9200 TL)</span><div class="btn-group"><button class="btn-sm btn-warn" onclick="editProduct(2)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(2)">Sil</button></div></div><div class="list-item"><span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (7500 TL)</span><div class="btn-group"><button class="btn-sm btn-warn" onclick="editProduct(3)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(3)">Sil</button></div></div></div></div>
+<div class="admin-section"><h3>4. Mevcut Ürünler</h3><div id="adminProductList"><div class="list-item"><span><strong>Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin</strong> (8.000 TL | Montaj: 1.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(1)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(1)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(1)">Sil</button></div></div><div class="list-item"><span><strong>Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</strong> (9.200 TL | Montaj: 1.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(2)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(2)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(2)">Sil</button></div></div><div class="list-item"><span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (7.500 TL | Montaj: 1.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(3)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(3)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(3)">Sil</button></div></div></div></div>
 
 <div class="admin-section">
 <h3>5. Tek Tuşla Canlı Yayınla (Dosya İndirmeden Kaydet)</h3>
 <div class="form-group"><label>GitHub Yayın Anahtarı (Bir kez girmeniz yeterlidir):</label><input type="password" id="ghToken" placeholder="ghp_... ile başlayan anahtarı yapıştırın"></div>
 <button type="button" class="btn-success" id="publishBtn" onclick="publishToGitHub()">🚀 Değişiklikleri Canlı Siteye Kaydet</button>
-<div id="publishStatus" style="margin-top:10px;font-weight:700;font-size:13px;text-align:center"></div>
+<div id="publishStatus" style="margin-top: 10px; font-weight: 700; font-size: 13px; text-align: center; color: rgb(51, 51, 51);"></div>
 </div>
 
 </div></div>
@@ -951,5 +966,7 @@ async function publishToGitHub(){const st=document.getElementById('publishStatus
 populateDiscountRateOptions();
 renderSite();
 </script>
-</body>
-</html>
+
+
+
+</body></html>
