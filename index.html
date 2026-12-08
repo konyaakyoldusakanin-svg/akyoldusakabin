@@ -102,6 +102,15 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 .inline-check{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#444;cursor:pointer}
 .inline-check input{width:16px;height:16px;accent-color:var(--primary)}
 @media(max-width:480px){.two-col{grid-template-columns:1fr}}
+
+.price-triple-row{display:grid;grid-template-columns:1.25fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px;background:#fff;padding:10px;border-radius:8px;border:1px solid #dfe4ea}
+.price-triple-row .form-group{margin-bottom:0}
+.calc-reset-btn{padding:9px 11px;border:none;border-radius:6px;background:#1a252f;color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;height:36px}
+.admin-card-preview-wrap{background:#eef2f6;padding:12px;border-radius:10px;border:1px solid #d5dce3;margin-bottom:12px}
+.admin-card-preview-label{font-size:12px;font-weight:700;color:#1a252f;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.admin-preview-card{max-width:340px;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.custom-calc-hint{margin-top:6px;font-size:12px;font-weight:600;color:#1a252f;background:#fff8e1;border:1px solid #f0d78c;padding:7px 9px;border-radius:6px;display:none}
+
 </style>
 </head>
 <body>
@@ -122,7 +131,7 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <div class="grid" id="productGrid"></div>
 <div class="trust-grid"><div class="trust-item">📐 Özel Ölçü İmalat</div><div class="trust-item">⏱️ 3-5 İş Gününde Teslimat</div><div class="trust-item">🛡️ 2 Yıl Cam Garantisi</div><div class="trust-item">🚚 Konya Merkez Ücretsiz Teslimat</div></div>
 </div>
-<footer><p><strong id="footerTitleText">Akyol Duşakabin</strong></p><p id="footerSubText">Özel Ölçü Üretim Duşakabin Online Sipariş Sistemi</p><span class="admin-trigger" onclick="openAdmin()">Yönetici Paneli</span></footer>
+<footer><p><strong id="footerTitleText">Akyol Duşakabin - Konya</strong></p><p id="footerSubText">Özel Ölçü Üretim Duşakabin Online Sipariş Sistemi</p><span class="admin-trigger" onclick="openAdmin()">Yönetici Paneli</span></footer>
 
 <button class="float-wa" onclick="askGeneralWhatsApp()">💬 WhatsApp Bilgi / Sor</button>
 
@@ -178,7 +187,7 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <div class="form-group"><label>Alt Kısım (Footer) Firma Adı:</label><input type="text" id="admFooterTitle"></div>
 <div class="form-group"><label>Alt Kısım (Footer) Alt Yazı:</label><input type="text" id="admFooterSub"></div>
 <div class="form-group"><label>Genel Montaj Hizmet Bedeli (TL):</label><input type="number" id="admMontaj"></div>
-<div class="form-group"><label>Konya İlçe &amp; Nakliye Ücretleri (Her satıra: İlçe=ÜcretTL):</label><textarea id="admDistrictFees" rows="6" style="width: 303px; height: 37px;"></textarea></div>
+<div class="form-group"><label>Konya İlçe &amp; Nakliye Ücretleri (Her satıra: İlçe=ÜcretTL):</label><textarea id="admDistrictFees" rows="6"></textarea></div>
 <div class="form-group"><label>Banka Adı:</label><input type="text" id="admBank" placeholder="Örn: Ziraat Bankası"></div>
 <div class="form-group"><label>IBAN Alıcı Adı Soyadı / Ünvanı:</label><input type="text" id="admIbanName" placeholder="Örn: Akyol Duşakabin"></div>
 <div class="form-group"><label>IBAN Numarası:</label><input type="text" id="admIbanNo" placeholder="TR00 0000 0000 0000 0000 0000 00"></div>
@@ -201,15 +210,35 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <h3 id="formModeTitle">3. Yeni Ürün Ekle</h3>
 <input type="hidden" id="editProdId" value="">
 
+<div class="admin-card-preview-wrap">
+<div class="admin-card-preview-label"><span>🖼️ Vitrin Kartı Görünümü &amp; Canlı Fiyat/İndirim Önizleme</span><small style="color:#555;font-weight:600">Ana sayfa kart düzeni</small></div>
+<div id="admLiveCardPreview" class="admin-preview-card"><div class="card" style="position:relative">
+    
+    <span class="shipping-badge">⏱️ 3-5 İş Gününde Teslimat</span>
+    <div class="img-wrap"><div class="card-img">Örnek Duşakabin Modeli</div></div>
+    <div class="card-body">
+      <div class="card-title">Örnek Duşakabin Modeli</div>
+      <ul class="specs"><li>6 mm Şişecam Temperli Desenli Cam</li><li>Parlak Krom Saf Alüminyum Profil</li><li>Köşe Girişli Çift Sürgülü Sistem</li></ul>
+      <div class="price-box">
+        
+        <span class="current-price">8.000 TL</span>
+      </div>
+      <div class="form-group"><label>Ölçü Seçiniz:</label><select disabled=""><option>80x80 cm - 8.000 TL</option><option>90x90 cm - 8.500 TL</option><option>100x100 cm - 9.000 TL</option></select></div>
+      <div class="form-group"><label>Cam / Model Tipi:</label><select disabled=""><option>Kumlamalı Desen Cam</option><option>Şeffaf Cam</option><option>Füme Cam (+500 TL)</option></select></div>
+      <div class="montaj-box" style="margin-bottom:0;cursor:default"><span>Montaj Hizmeti İstiyorum (+1.000 TL)</span></div>
+    </div>
+  </div></div>
+</div>
+
 <div class="two-col">
-<div class="form-group"><label>İndirim Etiketi:</label><input type="text" id="newDiscount" class="badge-input-red" placeholder="-%30 İndirim"></div>
-<div class="form-group"><label>Teslimat Rozeti:</label><input type="text" id="newDeliveryBadge" class="badge-input-green" placeholder="3-5 İş Gününde Teslimat"></div>
+<div class="form-group"><label>İndirim Etiketi (Otomatik Senkron):</label><input type="text" id="newDiscount" class="badge-input-red" placeholder="-%30 İndirim" oninput="syncDiscountFromBadgeText()"></div>
+<div class="form-group"><label>Teslimat Rozeti:</label><input type="text" id="newDeliveryBadge" class="badge-input-green" placeholder="3-5 İş Gününde Teslimat" oninput="refreshAdminLivePreview()"></div>
 </div>
 
 <div class="form-group">
 <label>Ürün Fotoğrafı Seç / Değiştir:</label>
 <div class="photo-picker-row">
-<img id="formPhotoThumb" class="photo-mini-thumb" src="" alt="" style="display:none">
+<img id="formPhotoThumb" class="photo-mini-thumb" src="" alt="" style="display: none;">
 <div style="flex:1">
 <input type="file" id="newImgFiles" accept="image/*" multiple="" onchange="encodeMultipleImages(this)">
 <div id="imgPreviewCount" style="font-size:12px;color:#27ae60;margin-top:4px;font-weight:600"></div>
@@ -217,15 +246,15 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 </div>
 </div>
 
-<div class="form-group"><label>Kategori Seçin:</label><select id="newCat"><option value="luks">Lüks Serisi (6 mm)</option><option value="gold">Gold &amp; Bronz</option><option value="siyah">Siyah Duş Kabinleri</option><option value="krom">Krom Duş Kabinleri</option><option value="katlanir">Katlanır Sistemler</option></select></div>
+<div class="form-group"><label>Kategori Seçin:</label><select id="newCat" onchange="refreshAdminLivePreview()"><option value="luks">Lüks Serisi (6 mm)</option><option value="gold">Gold &amp; Bronz</option><option value="siyah">Siyah Duş Kabinleri</option><option value="krom">Krom Duş Kabinleri</option><option value="katlanir">Katlanır Sistemler</option></select></div>
 
-<div class="form-group"><label>Ürün Adı / Başlığı:</label><input type="text" id="newTitle" placeholder="Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin"></div>
+<div class="form-group"><label>Ürün Adı / Başlığı:</label><input type="text" id="newTitle" placeholder="Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin" oninput="refreshAdminLivePreview()"></div>
 
 <div class="form-group spec-stack">
 <label>Kısa Özellikler (Alt alta):</label>
-<input type="text" id="newSpec1" value="6 mm Şişecam Temperli Desenli Cam" placeholder="1. özellik">
-<input type="text" id="newSpec2" value="Parlak Krom Saf Alüminyum Profil" placeholder="2. özellik">
-<input type="text" id="newSpec3" value="Köşe Girişli Çift Sürgülü Sistem" placeholder="3. özellik">
+<input type="text" id="newSpec1" value="6 mm Şişecam Temperli Desenli Cam" placeholder="1. özellik" oninput="refreshAdminLivePreview()">
+<input type="text" id="newSpec2" value="Parlak Krom Saf Alüminyum Profil" placeholder="2. özellik" oninput="refreshAdminLivePreview()">
+<input type="text" id="newSpec3" value="Köşe Girişli Çift Sürgülü Sistem" placeholder="3. özellik" oninput="refreshAdminLivePreview()">
 <input type="hidden" id="newSpecsExtra" value="">
 </div>
 
@@ -233,13 +262,19 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <span class="detail-link" style="margin:0" onclick="toggleExtraFields()">Teknik Özellikler, Garanti &amp; Teslimat Süresi Düzenle</span>
 </div>
 <div class="extra-box" id="extraProdFields" style="display: none;">
-<div class="form-group"><label>Ek Kısa Özellikler (Virgülle ayırın):</label><input type="text" id="newSpecsExtraInput" placeholder="Örn: Su Sızdırmaz Conta, Paslanmaz Rulman" oninput="document.getElementById('newSpecsExtra').value=this.value"></div>
+<div class="form-group"><label>Ek Kısa Özellikler (Virgülle ayırın):</label><input type="text" id="newSpecsExtraInput" placeholder="Örn: Su Sızdırmaz Conta, Paslanmaz Rulman" oninput="document.getElementById('newSpecsExtra').value=this.value;refreshAdminLivePreview()"></div>
 <div class="form-group"><label>Detaylı Teknik Açıklama:</label><textarea id="newDesc" rows="3">1. sınıf Şişecam temperli güvenlik camı ve paslanmaz alüminyum profillerden Konya tesislerimizde ölçünüze özel üretilmektedir.</textarea></div>
 </div>
 
+<div class="price-triple-row">
+<div class="form-group"><label>Net Satış Fiyatı (TL):</label><input type="text" id="newBasePrice" placeholder="10.000" oninput="onNetPriceInput()"></div>
+<div class="form-group"><label>İndirim Oranı (%1-%100):</label><select id="newDiscountRate" onchange="recalcOldPriceFromNetAndRate()"><option value="0">İndirim Yok (%0)</option><option value="1">%1 İndirim</option><option value="2">%2 İndirim</option><option value="3">%3 İndirim</option><option value="4">%4 İndirim</option><option value="5">%5 İndirim</option><option value="6">%6 İndirim</option><option value="7">%7 İndirim</option><option value="8">%8 İndirim</option><option value="9">%9 İndirim</option><option value="10">%10 İndirim</option><option value="11">%11 İndirim</option><option value="12">%12 İndirim</option><option value="13">%13 İndirim</option><option value="14">%14 İndirim</option><option value="15">%15 İndirim</option><option value="16">%16 İndirim</option><option value="17">%17 İndirim</option><option value="18">%18 İndirim</option><option value="19">%19 İndirim</option><option value="20">%20 İndirim</option><option value="21">%21 İndirim</option><option value="22">%22 İndirim</option><option value="23">%23 İndirim</option><option value="24">%24 İndirim</option><option value="25">%25 İndirim</option><option value="26">%26 İndirim</option><option value="27">%27 İndirim</option><option value="28">%28 İndirim</option><option value="29">%29 İndirim</option><option value="30">%30 İndirim</option><option value="31">%31 İndirim</option><option value="32">%32 İndirim</option><option value="33">%33 İndirim</option><option value="34">%34 İndirim</option><option value="35">%35 İndirim</option><option value="36">%36 İndirim</option><option value="37">%37 İndirim</option><option value="38">%38 İndirim</option><option value="39">%39 İndirim</option><option value="40">%40 İndirim</option><option value="41">%41 İndirim</option><option value="42">%42 İndirim</option><option value="43">%43 İndirim</option><option value="44">%44 İndirim</option><option value="45">%45 İndirim</option><option value="46">%46 İndirim</option><option value="47">%47 İndirim</option><option value="48">%48 İndirim</option><option value="49">%49 İndirim</option><option value="50">%50 İndirim</option><option value="51">%51 İndirim</option><option value="52">%52 İndirim</option><option value="53">%53 İndirim</option><option value="54">%54 İndirim</option><option value="55">%55 İndirim</option><option value="56">%56 İndirim</option><option value="57">%57 İndirim</option><option value="58">%58 İndirim</option><option value="59">%59 İndirim</option><option value="60">%60 İndirim</option><option value="61">%61 İndirim</option><option value="62">%62 İndirim</option><option value="63">%63 İndirim</option><option value="64">%64 İndirim</option><option value="65">%65 İndirim</option><option value="66">%66 İndirim</option><option value="67">%67 İndirim</option><option value="68">%68 İndirim</option><option value="69">%69 İndirim</option><option value="70">%70 İndirim</option><option value="71">%71 İndirim</option><option value="72">%72 İndirim</option><option value="73">%73 İndirim</option><option value="74">%74 İndirim</option><option value="75">%75 İndirim</option><option value="76">%76 İndirim</option><option value="77">%77 İndirim</option><option value="78">%78 İndirim</option><option value="79">%79 İndirim</option><option value="80">%80 İndirim</option><option value="81">%81 İndirim</option><option value="82">%82 İndirim</option><option value="83">%83 İndirim</option><option value="84">%84 İndirim</option><option value="85">%85 İndirim</option><option value="86">%86 İndirim</option><option value="87">%87 İndirim</option><option value="88">%88 İndirim</option><option value="89">%89 İndirim</option><option value="90">%90 İndirim</option><option value="91">%91 İndirim</option><option value="92">%92 İndirim</option><option value="93">%93 İndirim</option><option value="94">%94 İndirim</option><option value="95">%95 İndirim</option><option value="96">%96 İndirim</option><option value="97">%97 İndirim</option><option value="98">%98 İndirim</option><option value="99">%99 İndirim</option><option value="100">%100 İndirim</option></select></div>
+<button type="button" class="calc-reset-btn" onclick="recalcOldPriceFromNetAndRate()">⚡ Hesapla / Sıfırla</button>
+</div>
+
 <div class="two-col">
-<div class="form-group"><label>Eski Fiyat (TL):</label><input type="number" id="newOldPrice" placeholder="11500"></div>
-<div class="form-group"><label>Güncel / Başlangıç Fiyatı (TL):</label><input type="number" id="newBasePrice" placeholder="8000" oninput="syncFirstSizePriceFromBase()"></div>
+<div class="form-group"><label>Eski / İndirimsiz Fiyat (Otomatik):</label><input type="text" id="newOldPrice" placeholder="14.286" oninput="formatPriceFieldOnBlur(this);refreshAdminLivePreview()"></div>
+<div class="form-group"><label>Özel Ölçü Baz Fiyatı (TL):</label><input type="text" id="newCustomSizePrice" placeholder="Örn: 9.500" oninput="refreshAdminLivePreview()"></div>
 </div>
 
 <div class="form-group">
@@ -247,14 +282,12 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:#777}
 <label style="margin:0">Ölçü ve Fiyat Seçenekleri (Her satıra Ölçü=Fiyat):</label>
 <button type="button" class="btn-sm btn-warn" onclick="fillSizeTemplate()">📐 Hazır Ölçü Şablonu</button>
 </div>
-<textarea id="newSizes" rows="3" oninput="syncBasePriceFromFirstSize()">80x80 cm=8000
-90x90 cm=8500
-100x100 cm=9000</textarea>
+<textarea id="newSizes" rows="3" oninput="syncBasePriceFromFirstSize();refreshAdminLivePreview()" style="width: 301px; height: 344px;">80x80 cm=8.000
+90x90 cm=8.500
+100x100 cm=9.000</textarea>
 </div>
 
-<div class="form-group"><label>Özel Ölçü Fiyatı (TL) (Boş bırakılırsa başlangıç fiyatı kullanılır):</label><input type="number" id="newCustomSizePrice" placeholder="Örn: 9500"></div>
-
-<div class="form-group"><label>Cam / Model Tipleri &amp; Ek Fark (Seçenek=Fark):</label><textarea id="newGlass" rows="3">Kumlamalı Desen Cam=0
+<div class="form-group"><label>Cam / Model Tipleri &amp; Ek Fark (Seçenek=Fark):</label><textarea id="newGlass" rows="3" oninput="refreshAdminLivePreview()">Kumlamalı Desen Cam=0
 Şeffaf Cam=0
 Füme Cam=500</textarea></div>
 
@@ -264,8 +297,8 @@ Füme Cam=500</textarea></div>
 <button type="button" class="btn-sm btn-primary" onclick="useGeneralMontaj()">🔧 Genel Montajı Aktar</button>
 </div>
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-<input type="number" id="newMontajPrice" placeholder="1000" style="flex:1;min-width:130px">
-<label class="inline-check"><input type="checkbox" id="newMontajShow" checked=""><span>Müşteriye Göster</span></label>
+<input type="text" id="newMontajPrice" placeholder="1.000" style="flex:1;min-width:130px" oninput="refreshAdminLivePreview()">
+<label class="inline-check"><input type="checkbox" id="newMontajShow" checked="" onchange="refreshAdminLivePreview()"><span>Müşteriye Göster</span></label>
 </div>
 </div>
 
@@ -274,7 +307,7 @@ Füme Cam=500</textarea></div>
 <button type="button" class="btn-sm btn-danger" id="cancelEditBtn" style="display:none" onclick="resetProdForm()">İptal</button>
 </div>
 </div>
-<div class="admin-section"><h3>4. Mevcut Ürünler</h3><div id="adminProductList"><div class="list-item"><span><strong>Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin</strong> (8.000 TL | Montaj: 1.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(1)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(1)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(1)">Sil</button></div></div><div class="list-item"><span><strong>Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</strong> (9.200 TL | Montaj: 1.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(2)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(2)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(2)">Sil</button></div></div><div class="list-item"><span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (7.500 TL | Montaj: 1.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(3)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(3)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(3)">Sil</button></div></div></div></div>
+<div class="admin-section"><h3>4. Mevcut Ürünler</h3><div id="adminProductList"><div class="list-item"><span><strong>Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin</strong> (8.000 TL | Montaj: 1.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(1)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(1)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(1)">Sil</button></div></div><div class="list-item"><span><strong>Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</strong> (9.200 TL | Montaj: 1.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(2)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(2)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(2)">Sil</button></div></div><div class="list-item"><span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (7.500 TL | Montaj: 1.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(3)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(3)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(3)">Sil</button></div></div><div class="list-item"><span><strong>Lüks Serisi 6mm. Temperli cam duşakabin</strong> (8.000 TL | Montaj: 2.000 TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(1796726003869)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(1796726003869)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(1796726003869)">Sil</button></div></div></div></div>
 
 <div class="admin-section">
 <h3>5. Tek Tuşla Canlı Yayınla (Dosya İndirmeden Kaydet)</h3>
@@ -295,7 +328,7 @@ Füme Cam=500</textarea></div>
   "deliveryBadge": "⏱️ 3-5 İş Gününde Teslimat",
   "warrantyText": "• Tüm duşakabin ve cam sistemlerimiz üretim ve temper hatalarına karşı 2 YIL Akyol Duşakabin garantisi altındadır.\n• 1. sınıf Şişecam temperli güvenlik camı kullanılmaktadır.",
   "deliveryTabText": "• Tahmini Teslimat Süresi: Sipariş onayından itibaren 3-5 iş günü içinde ölçünüze özel üretilip teslim edilir.\n• Konya Merkez ilçeleri (Selçuklu, Meram, Karatay) için teslimat ÜCRETSİZDİR.\n• Montaj hizmeti seçildiğinde uzman ekibimiz teslimat günü kurulumu tamamlar.",
-  "footerTitle": "Akyol Duşakabin",
+  "footerTitle": "Akyol Duşakabin - Konya",
   "footerSub": "Özel Ölçü Üretim Duşakabin Online Sipariş Sistemi",
   "montajUcreti": 1000,
   "districtFees": "Selçuklu=0\nMeram=0\nKaratay=0\nAhırlı=600\nAkören=500\nAkşehir=800\nAltınekin=450\nBeyşehir=600\nBozkır=700\nCihanbeyli=650\nÇeltik=850\nÇumra=400\nDerbent=500\nDerebucak=750\nDoğanhisar=700\nEmirgazi=750\nEreğli=850\nGüneysınır=550\nHadim=750\nHalkapınar=900\nHüyük=650\nIlgın=600\nKadınhanı=450\nKarapınar=650\nKulu=800\nSarayönü=400\nSeydişehir=650\nTaşkent=800\nTuzlukçu=850\nYalıhüyük=700\nYunak=850",
@@ -460,21 +493,287 @@ Füme Cam=500</textarea></div>
           "extra": 500
         }
       ]
+    },
+    {
+      "id": 1796726003869,
+      "category": "luks",
+      "title": "Lüks Serisi 6mm. Temperli cam duşakabin",
+      "discount": "-%10 İndirim",
+      "deliveryBadge": "⏱️ 3-5 İş Gününde Teslimat",
+      "customSizePrice": 0,
+      "montajPrice": 2000,
+      "showMontaj": true,
+      "oldPrice": 8889,
+      "images": [
+        "data:image/jpeg;base64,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"
+      ],
+      "specs": [
+        "6 mm Şişecam Temperli Desenli Cam",
+        "Parlak Krom Saf Alüminyum Profil",
+        "Çift Sürgülü Sistem"
+      ],
+      "desc": "1. sınıf Şişecam temperli güvenlik camı ve paslanmaz alüminyum profillerden Konya tesislerimizde ölçünüze özel üretilmektedir.",
+      "sizes": [
+        {
+          "label": "80x80 cm",
+          "price": 8000
+        },
+        {
+          "label": "90x90 cm",
+          "price": 8500
+        },
+        {
+          "label": "100x100 cm",
+          "price": 9000
+        }
+      ],
+      "glass": [
+        {
+          "label": "Kumlamalı Desen Cam",
+          "extra": 0
+        },
+        {
+          "label": "Şeffaf Cam",
+          "extra": 0
+        },
+        {
+          "label": "Füme Cam",
+          "extra": 500
+        }
+      ]
     }
   ]
 }</script>
 <script>
 let siteData=JSON.parse(document.getElementById('site-data').textContent),currentFilter='all',cart=new Array(),tempImages=new Array(),activeDetailProd=null;
-function getProdMontajFee(prod){const custom=Number(prod?.montajPrice);if(!isNaN(custom)&&custom>0)return custom;return Number(siteData.montajUcreti)||0}
-function getProdCustomSizeBase(prod){const custom=Number(prod?.customSizePrice);if(!isNaN(custom)&&custom>0)return custom;return Number(prod?.sizes?.[0]?.price)||0}
+
+function parseTL(val){
+  if(typeof val==='number')return isFinite(val)?val:0;
+  if(!val)return 0;
+  let s=String(val).replace(/TL/gi,'').replace(/\s+/g,'').trim();
+  if(!s)return 0;
+  if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  else if(s.includes('.')&&s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(s.includes('.')&&!/,\d+$/.test(s)){
+    const parts=s.split('.');
+    if(parts.length>1&&parts.slice(1).every(p=>p.length===3))s=parts.join('');
+  }
+  s=s.replace(',','.');
+  const n=Number(s);
+  return isFinite(n)?n:0;
+}
+function formatTL(num){
+  const n=Math.round(parseTL(num));
+  return n.toLocaleString('tr-TR')+' TL';
+}
+function formatNumberDot(num){
+  const n=Math.round(parseTL(num));
+  return n.toLocaleString('tr-TR');
+}
+function formatPriceFieldOnBlur(inp){
+  if(!inp)return;
+  const raw=inp.value.trim();
+  if(!raw)return;
+  inp.value=formatNumberDot(parseTL(raw));
+}
+function populateDiscountRateOptions(){
+  const sel=document.getElementById('newDiscountRate');
+  if(!sel)return;
+  let opts='<option value="0">İndirim Yok (%0)</option>';
+  for(let r=1;r<=100;r++){
+    opts+=`<option value="${r}">%${r} İndirim</option>`;
+  }
+  sel.innerHTML=opts;
+}
+function computeOldPriceFromNet(netPrice,rate){
+  const net=parseTL(netPrice);
+  const r=Number(rate)||0;
+  if(net<=0)return 0;
+  if(r<=0)return 0;
+  if(r>=100)return Math.round(net*2);
+  return Math.round(net/(1-(r/100)));
+}
+function detectDiscountRateFromPrices(netPrice,oldPrice,badgeText){
+  const net=parseTL(netPrice);
+  const oldP=parseTL(oldPrice);
+  if(net>0&&oldP>net){
+    const pct=Math.round(((oldP-net)/oldP)*100);
+    if(pct>=1&&pct<=100)return pct;
+  }
+  if(badgeText){
+    const m=String(badgeText).match(/%\s*(\d{1,3})/);
+    if(m){
+      const v=Number(m[1]);
+      if(v>=1&&v<=100)return v;
+    }
+  }
+  return 0;
+}
+function recalcOldPriceFromNetAndRate(){
+  const rateSel=document.getElementById('newDiscountRate');
+  const netEl=document.getElementById('newBasePrice');
+  const oldEl=document.getElementById('newOldPrice');
+  const discEl=document.getElementById('newDiscount');
+  if(!rateSel||!netEl||!oldEl)return;
+  const rate=Number(rateSel.value)||0;
+  const net=parseTL(netEl.value);
+  if(rate>0){
+    const calcOld=computeOldPriceFromNet(net,rate);
+    oldEl.value=calcOld>0?formatNumberDot(calcOld):'';
+    if(discEl)discEl.value='-%'+rate+' İndirim';
+  }else{
+    oldEl.value='';
+    if(discEl&&/^-%\d+\s*İndirim$/i.test(discEl.value.trim()))discEl.value='';
+  }
+  refreshAdminLivePreview();
+}
+function onNetPriceInput(){
+  syncFirstSizePriceFromBase();
+  const rate=Number(document.getElementById('newDiscountRate')?.value||0);
+  if(rate>0)recalcOldPriceFromNetAndRate();
+  else refreshAdminLivePreview();
+}
+function syncDiscountFromBadgeText(){
+  const discEl=document.getElementById('newDiscount');
+  const rateSel=document.getElementById('newDiscountRate');
+  if(!discEl||!rateSel)return;
+  const m=discEl.value.match(/%\s*(\d{1,3})/);
+  if(m){
+    const v=Math.min(100,Math.max(1,Number(m[1])));
+    rateSel.value=String(v);
+    recalcOldPriceFromNetAndRate();
+    return;
+  }
+  refreshAdminLivePreview();
+}
+
+function getProdMontajFee(prod){const custom=parseTL(prod?.montajPrice);if(custom>0)return custom;return parseTL(siteData.montajUcreti)||0}
+function getProdCustomSizeBase(prod){const custom=parseTL(prod?.customSizePrice);if(custom>0)return custom;return parseTL(prod?.sizes?.[0]?.price)||0}
+
+function extractSizeNumbers(label){
+  const matches=(String(label||'').match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>Number(x.replace(',','.'))).filter(n=>isFinite(n)&&n>0);
+  return matches;
+}
+function evaluateCustomMeasurement(prod,rawInput){
+  const sizesArr=Array.isArray(prod.sizes)&&prod.sizes.length?prod.sizes:[{label:'Standart Ölçü',price:0}];
+  const fallbackBase=getProdCustomSizeBase(prod);
+  const txt=String(rawInput||'').trim();
+  const nums=(txt.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>Number(x.replace(',','.'))).filter(n=>isFinite(n)&&n>0);
+  if(!nums.length){
+    return{price:fallbackBase,matchedLabel:'Özel Ölçü',note:'Ölçü girildiğinde üst kademeye göre otomatik hesaplanır.'};
+  }
+  let targetValue=0;
+  let isTwoDim=false;
+  if(nums.length>=2){
+    isTwoDim=true;
+    targetValue=(nums[0]+nums[1])/2;
+  }else{
+    targetValue=nums[0];
+  }
+
+  const parsedTiers=sizesArr.map((sz,idx)=>{
+    const sNums=extractSizeNumbers(sz.label);
+    const p=parseTL(sz.price);
+    let minV=0,maxV=0,repV=0;
+    if(sNums.length>=2){
+      const isRange=/[-–—]/.test(String(sz.label))&&sNums[1]>sNums[0];
+      if(isRange){
+        minV=sNums[0];
+        maxV=sNums[1];
+        repV=sNums[1];
+      }else{
+        repV=(sNums[0]+sNums[1])/2;
+        minV=repV;
+        maxV=repV;
+      }
+    }else if(sNums.length===1){
+      repV=sNums[0];
+      minV=repV;
+      maxV=repV;
+    }else{
+      repV=(idx+1)*100;
+      minV=repV;
+      maxV=repV;
+    }
+    return{index:idx,label:sz.label,price:p,minV:minV,maxV:maxV,repV:repV,sNums:sNums};
+  });
+
+  const sorted=[...parsedTiers].sort((a,b)=>(a.maxV||a.repV)-(b.maxV||b.repV));
+
+  if(!isTwoDim){
+    for(const t of sorted){
+      if(t.sNums.length>=2 && /[-–—]/.test(String(t.label))){
+        if(targetValue>=t.minV && targetValue<=t.maxV){
+          return{
+            price:t.price,
+            matchedLabel:t.label,
+            note:`Girilen ${txt} → ${t.label} kademesinden ${formatTL(t.price)} olarak hesaplandı.`
+          };
+        }
+      }
+    }
+  }
+
+  for(let i=0;i<sorted.length;i++){
+    const t=sorted[i];
+    const upper=t.maxV||t.repV;
+    if(upper>=targetValue){
+      return{
+        price:t.price,
+        matchedLabel:t.label,
+        note:isTwoDim
+          ?`Ortalama (${nums[0]}+${nums[1]})/2 = ${targetValue.toString().replace('.',',')} → Üst kademe ${t.label} (${formatTL(t.price)})`
+          :`Girilen ${targetValue.toString().replace('.',',')} → Üst kademe ${t.label} (${formatTL(t.price)})`
+      };
+    }
+  }
+
+  const highest=sorted[sorted.length-1];
+  let stepPrice=0;
+  if(sorted.length>=2){
+    const prev=sorted[sorted.length-2];
+    const diff=Math.max(0,highest.price-prev.price);
+    stepPrice=highest.price+(diff>0?diff:500);
+  }else{
+    stepPrice=Math.max(highest.price+(fallbackBase>highest.price?(fallbackBase-highest.price):500),highest.price+500);
+  }
+  const stepDiff=Math.max(100,Math.round((highest.maxV||highest.repV)-(sorted[sorted.length-2]?.maxV||sorted[sorted.length-2]?.repV||20)));
+  const nextMeasure=Math.round((highest.maxV||highest.repV)+stepDiff);
+  const nextLabel=isTwoDim?`${nextMeasure}x${nextMeasure} cm (Üst Kademe)`:`${nextMeasure} cm (Üst Kademe)`;
+  return{
+    price:stepPrice,
+    matchedLabel:nextLabel,
+    note:`Üst ölçü kademesi aşıldı → Otomatik bir üst kademe (${nextLabel}): ${formatTL(stepPrice)}`
+  };
+}
+
+function getCardBaseMeasurePrice(card,prod){
+  const sz=card.querySelector('.size-select');
+  if(!sz)return 0;
+  if(sz.value==='Özel Ölçü'){
+    const customInp=card.querySelector('.custom-size-input');
+    const evalRes=evaluateCustomMeasurement(prod,customInp?customInp.value:'');
+    const hint=card.querySelector('.custom-calc-hint');
+    if(hint){
+      hint.style.display='block';
+      hint.textContent='📐 '+evalRes.note;
+    }
+    return evalRes.price;
+  }else{
+    const hint=card.querySelector('.custom-calc-hint');
+    if(hint)hint.style.display='none';
+    return parseTL(sz.options[sz.selectedIndex]?.dataset?.price)||0;
+  }
+}
+
 function renderCategories(){const bar=document.getElementById('categoryBar');let html=`<button class="cat-btn ${currentFilter==='all'?'active':''}" onclick="filterProducts('all')">Tümü</button>`;siteData.categories.forEach(c=>{html+=`<button class="cat-btn ${currentFilter===c.id?'active':''}" onclick="filterProducts('${c.id}')">${c.name}</button>`});bar.innerHTML=html}
 function renderSite(){
 renderCategories();document.getElementById('logoMainText').textContent=siteData.logoMain||'AKYOL';document.getElementById('logoSubText').textContent=siteData.logoSub||'DUŞAKABİN';document.getElementById('topBarText').textContent=siteData.topBar;document.getElementById('heroTitleText').textContent=siteData.heroTitle||'';document.getElementById('heroSubText').textContent=siteData.heroSub||'';document.getElementById('deliveryBoxText').textContent=siteData.deliveryBox||'';document.getElementById('footerTitleText').textContent=siteData.footerTitle||'';document.getElementById('footerSubText').textContent=siteData.footerSub||'';
 document.getElementById('cartIbanText').innerHTML='<strong>Banka:</strong> '+(siteData.bankName||'')+'<br><strong>Alıcı:</strong> '+(siteData.ibanName||'')+'<br><strong>IBAN:</strong> '+(siteData.ibanNo||'')+'<br><small>Açıklamaya Ad Soyad yazınız.</small>';
 const q=(document.getElementById('searchInput').value||'').toLowerCase().trim(),sort=document.getElementById('sortSelect').value;
 let list=siteData.products.filter(p=>(currentFilter==='all'||p.category===currentFilter)&&(!q||p.title.toLowerCase().includes(q)||(p.specs||[]).join(' ').toLowerCase().includes(q)));
-if(sort==='price-asc')list.sort((a,b)=>(a.sizes?.[0]?.price||0)-(b.sizes?.[0]?.price||0));
-if(sort==='price-desc')list.sort((a,b)=>(b.sizes?.[0]?.price||0)-(a.sizes?.[0]?.price||0));
+if(sort==='price-asc')list.sort((a,b)=>parseTL(a.sizes?.[0]?.price||0)-parseTL(b.sizes?.[0]?.price||0));
+if(sort==='price-desc')list.sort((a,b)=>parseTL(b.sizes?.[0]?.price||0)-parseTL(a.sizes?.[0]?.price||0));
 const grid=document.getElementById('productGrid');grid.innerHTML='';
 if(!list.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:30px;color:#777">Ürün bulunamadı.</p>';return}
 list.forEach(prod=>{
@@ -483,67 +782,234 @@ const customBase=getProdCustomSizeBase(prod);
 const prodMontaj=getProdMontajFee(prod);
 const showMontaj=prod.showMontaj!==false;
 const badgeText=prod.deliveryBadge||siteData.deliveryBadge||'⏱️ 3-5 İş Gününde Teslimat';
-const firstPrice=Number(sizesArr[0]?.price||0)+Number(prod.glass?.[0]?.extra||0);
+const firstPrice=parseTL(sizesArr[0]?.price||0)+parseTL(prod.glass?.[0]?.extra||0);
+const rateVal=detectDiscountRateFromPrices(sizesArr[0]?.price||0,prod.oldPrice||0,prod.discount||'');
+const effectiveOldPrice=rateVal>0?computeOldPriceFromNet(sizesArr[0]?.price||0,rateVal):parseTL(prod.oldPrice||0);
+const effectiveDiscount=rateVal>0?('-%'+rateVal+' İndirim'):(prod.discount||'');
 const imgs=prod.images||new Array();
 const imgHtml=imgs.length?`<div class="img-wrap" onclick="openDetail(${prod.id})"><img src="${imgs[0]}" class="card-img"><span class="zoom-hint">🔍 İncele</span></div>`:`<div class="img-wrap" onclick="openDetail(${prod.id})"><div class="card-img">${prod.title}</div><span class="zoom-hint">🔍 Detayları Gör</span></div>`;
 const specsHtml=(prod.specs||[]).map(s=>`<li>${s}</li>`).join('');
-const sizesHtml=sizesArr.map(sz=>`<option value="${sz.label}" data-price="${Number(sz.price)||0}">${sz.label} - ${Number(sz.price||0).toLocaleString('tr-TR')} TL</option>`).join('')+`<option value="Özel Ölçü" data-price="${customBase}">Özel Ölçü Yazacağım (${customBase.toLocaleString('tr-TR')} TL)</option>`;
+const sizesHtml=sizesArr.map(sz=>`<option value="${sz.label}" data-price="${parseTL(sz.price)}">${sz.label} - ${formatTL(sz.price)}</option>`).join('')+`<option value="Özel Ölçü" data-price="${customBase}">Özel Ölçü Yazacağım (${formatTL(customBase)})</option>`;
 const glassList=prod.glass&&prod.glass.length?prod.glass:[{label:'Standart Cam',extra:0}];
-const glassHtml=glassList.map(g=>`<option value="${g.label}" data-extra="${Number(g.extra)||0}">${g.label}${Number(g.extra)>0?' (+'+Number(g.extra).toLocaleString('tr-TR')+' TL)':''}</option>`).join('');
-const montajHtml=showMontaj?`<label class="montaj-box"><input type="checkbox" class="montaj-check" onchange="updatePrice(this)"><span>Montaj Hizmeti İstiyorum (+${prodMontaj.toLocaleString('tr-TR')} TL)</span></label>`:`<input type="checkbox" class="montaj-check" style="display:none">`;
-const card=document.createElement('div');card.className='card';card.dataset.montaj=prodMontaj;
-card.innerHTML=`${prod.discount?`<span class="discount-badge">${prod.discount}</span>`:''}<span class="shipping-badge">${badgeText}</span>${imgHtml}<div class="card-body"><div class="card-title" onclick="openDetail(${prod.id})">${prod.title}</div><ul class="specs">${specsHtml}</ul><span class="detail-link" onclick="openDetail(${prod.id})">Teknik Özellikler, Garanti & Teslimat Süresi</span><div class="price-box">${prod.oldPrice?`<span class="old-price">${Number(prod.oldPrice).toLocaleString('tr-TR')} TL</span>`:''}<span class="current-price">${firstPrice.toLocaleString('tr-TR')} TL</span></div><div class="form-group"><label>Ölçü Seçiniz:</label><select class="size-select" onchange="onSizeChange(this)">${sizesHtml}</select><input type="text" class="custom-size-input" placeholder="Özel ölçünüzü yazın (Örn: 85x115 cm)" style="display:none;margin-top:6px"></div><div class="form-group"><label>Cam / Model Tipi:</label><select class="glass-select" onchange="updatePrice(this)">${glassHtml}</select></div>${montajHtml}<div class="card-actions"><button class="add-cart-btn" onclick="addToCart(this,${prod.id})">🛒 Sepete Ekle</button><button class="ask-prod-btn" onclick="askProductWhatsApp(${prod.id})">💬 Sor</button></div></div>`;
+const glassHtml=glassList.map(g=>`<option value="${g.label}" data-extra="${parseTL(g.extra)}">${g.label}${parseTL(g.extra)>0?' (+'+formatTL(g.extra)+')':''}</option>`).join('');
+const montajHtml=showMontaj?`<label class="montaj-box"><input type="checkbox" class="montaj-check" onchange="updatePrice(this)"><span>Montaj Hizmeti İstiyorum (+${formatTL(prodMontaj)})</span></label>`:`<input type="checkbox" class="montaj-check" style="display:none">`;
+const card=document.createElement('div');card.className='card';card.dataset.montaj=prodMontaj;card.dataset.prodId=prod.id;
+card.innerHTML=`${effectiveDiscount?`<span class="discount-badge">${effectiveDiscount}</span>`:''}<span class="shipping-badge">${badgeText}</span>${imgHtml}<div class="card-body"><div class="card-title" onclick="openDetail(${prod.id})">${prod.title}</div><ul class="specs">${specsHtml}</ul><span class="detail-link" onclick="openDetail(${prod.id})">Teknik Özellikler, Garanti & Teslimat Süresi</span><div class="price-box">${effectiveOldPrice>firstPrice?`<span class="old-price">${formatTL(effectiveOldPrice)}</span>`:''}<span class="current-price">${formatTL(firstPrice)}</span></div><div class="form-group"><label>Ölçü Seçiniz:</label><select class="size-select" onchange="onSizeChange(this)">${sizesHtml}</select><input type="text" class="custom-size-input" placeholder="Özel ölçünüzü yazın (Örn: 85x100 veya 155)" style="display:none;margin-top:6px" oninput="updatePrice(this)"><div class="custom-calc-hint"></div></div><div class="form-group"><label>Cam / Model Tipi:</label><select class="glass-select" onchange="updatePrice(this)">${glassHtml}</select></div>${montajHtml}<div class="card-actions"><button class="add-cart-btn" onclick="addToCart(this,${prod.id})">🛒 Sepete Ekle</button><button class="ask-prod-btn" onclick="askProductWhatsApp(${prod.id})">💬 Sor</button></div></div>`;
 grid.appendChild(card);
 });
 }
 function filterProducts(cat){currentFilter=cat;renderSite()}
 function onSizeChange(el){const card=el.closest('.card'),inp=card.querySelector('.custom-size-input');inp.style.display=el.value==='Özel Ölçü'?'block':'none';updatePrice(el)}
-function updatePrice(el){const card=el.closest('.card'),sz=card.querySelector('.size-select'),gl=card.querySelector('.glass-select'),mj=card.querySelector('.montaj-check'),pr=card.querySelector('.current-price');const mjFee=Number(card.dataset.montaj||siteData.montajUcreti||0);let total=(parseInt(sz.options[sz.selectedIndex].dataset.price,10)||0)+(parseInt(gl.options[gl.selectedIndex].dataset.extra,10)||0);if(mj&&mj.checked)total+=mjFee;pr.textContent=total.toLocaleString('tr-TR')+' TL'}
+function updatePrice(el){
+  const card=el.closest('.card');
+  const prodId=Number(card?.dataset?.prodId);
+  const prod=siteData.products.find(x=>x.id===prodId)||{};
+  const sz=card.querySelector('.size-select');
+  const gl=card.querySelector('.glass-select');
+  const mj=card.querySelector('.montaj-check');
+  const pr=card.querySelector('.current-price');
+  const oldEl=card.querySelector('.old-price');
+  const mjFee=parseTL(card.dataset.montaj||siteData.montajUcreti||0);
+  const measureBase=getCardBaseMeasurePrice(card,prod);
+  const glassExtra=parseTL(gl.options[gl.selectedIndex]?.dataset?.extra)||0;
+  let total=measureBase+glassExtra;
+  if(mj&&mj.checked)total+=mjFee;
+  pr.textContent=formatTL(total);
+  const rateVal=detectDiscountRateFromPrices(prod.sizes?.[0]?.price||0,prod.oldPrice||0,prod.discount||'');
+  if(oldEl&&rateVal>0){
+    const calcOld=computeOldPriceFromNet(total,rateVal);
+    if(calcOld>total)oldEl.textContent=formatTL(calcOld);
+  }
+}
 function openWhatsApp(text){window.open(['https:/','wa.me','90532'+'6532803'].join('/')+'?text='+encodeURIComponent(text))}
 function askGeneralWhatsApp(){openWhatsApp('Merhaba Akyol Duşakabin, duşakabin modelleri ve özel ölçü fiyatları hakkında bilgi almak istiyorum.')}
 function askProductWhatsApp(id){const p=siteData.products.find(x=>x.id===id);if(!p)return;openWhatsApp('Merhaba Akyol Duşakabin, "'+p.title+'" ürünü hakkında bilgi almak istiyorum.')}
-function shareProductWhatsApp(){if(!activeDetailProd)return;openWhatsApp('Akyol Duşakabin Konya ürünü incele:\n*'+activeDetailProd.title+'*\nBaşlangıç Fiyatı: '+(activeDetailProd.sizes?.[0]?.price||0).toLocaleString('tr-TR')+' TL\nSite: https://konyadusakabin.online')}
+function shareProductWhatsApp(){if(!activeDetailProd)return;openWhatsApp('Akyol Duşakabin Konya ürünü incele:\n*'+activeDetailProd.title+'*\nBaşlangıç Fiyatı: '+formatTL(activeDetailProd.sizes?.[0]?.price||0)+'\nSite: https://konyadusakabin.online')}
 function openDetail(id){const p=siteData.products.find(x=>x.id===id);if(!p)return;activeDetailProd=p;document.getElementById('detTitle').textContent=p.title;const imgs=p.images||new Array(),mainImg=document.getElementById('detMainImg');if(imgs.length){mainImg.style.display='block';mainImg.src=imgs[0]}else{mainImg.style.display='none'}document.getElementById('detThumbs').innerHTML=imgs.map((src,i)=>`<img src="${src}" class="${i===0?'active':''}" onclick="selectThumb(this,'${src}')">`).join('');document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0));switchTab('desc');document.getElementById('detailModal').style.display='block'}
 function selectThumb(el,src){document.getElementById('detMainImg').src=src;document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active'));el.classList.add('active')}
 function switchTab(tab,btn){if(btn){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}const body=document.getElementById('detTabBody');if(tab==='desc')body.textContent=(activeDetailProd.desc||'')+'\n\nÖne Çıkan Özellikler:\n• '+(activeDetailProd.specs||[]).join('\n• ');if(tab==='warranty')body.textContent=siteData.warrantyText||'';if(tab==='delivery')body.textContent=siteData.deliveryTabText||''}
 function closeDetail(){document.getElementById('detailModal').style.display='none'}
-function addToCart(btn,id){const p=siteData.products.find(x=>x.id===id);if(!p)return;const card=btn.closest('.card'),sz=card.querySelector('.size-select'),customInp=card.querySelector('.custom-size-input'),gl=card.querySelector('.glass-select'),mj=card.querySelector('.montaj-check').checked;let sizeVal=sz.value;if(sizeVal==='Özel Ölçü'){const cVal=customInp.value.trim();if(!cVal)return alert('Lütfen özel ölçünüzü yazınız (Örn: 85x115 cm).');sizeVal='Özel Ölçü: '+cVal}const mjFee=Number(card.dataset.montaj||getProdMontajFee(p)||0);let unitPrice=(parseInt(sz.options[sz.selectedIndex].dataset.price,10)||0)+(parseInt(gl.options[gl.selectedIndex].dataset.extra,10)||0);if(mj)unitPrice+=mjFee;cart.push({id:Date.now(),title:p.title,size:sizeVal,glass:gl.value,hasMontaj:mj,montaj:mj?'Evet (+'+mjFee.toLocaleString('tr-TR')+' TL)':'Hayır',unitPrice:unitPrice,qty:1});updateCartCount();alert('Ürün sepete eklendi!')}
+function addToCart(btn,id){
+  const p=siteData.products.find(x=>x.id===id);if(!p)return;
+  const card=btn.closest('.card'),sz=card.querySelector('.size-select'),customInp=card.querySelector('.custom-size-input'),gl=card.querySelector('.glass-select'),mj=card.querySelector('.montaj-check').checked;
+  let sizeVal=sz.value;
+  let measureBase=parseTL(sz.options[sz.selectedIndex].dataset.price)||0;
+  if(sizeVal==='Özel Ölçü'){
+    const cVal=customInp.value.trim();
+    if(!cVal)return alert('Lütfen özel ölçünüzü yazınız (Örn: 85x100 veya 155).');
+    const evalRes=evaluateCustomMeasurement(p,cVal);
+    measureBase=evalRes.price;
+    sizeVal=`Özel Ölçü: ${cVal} → ${evalRes.matchedLabel}`;
+  }
+  const mjFee=parseTL(card.dataset.montaj||getProdMontajFee(p)||0);
+  const glassExtra=parseTL(gl.options[gl.selectedIndex].dataset.extra)||0;
+  let unitPrice=measureBase+glassExtra;
+  if(mj)unitPrice+=mjFee;
+  cart.push({id:Date.now(),title:p.title,size:sizeVal,glass:gl.value,hasMontaj:mj,montaj:mj?'Evet (+'+formatTL(mjFee)+')':'Hayır',unitPrice:unitPrice,qty:1});
+  updateCartCount();
+  alert('Ürün sepete eklendi!');
+}
 function updateCartCount(){document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0)}
 function changeQty(id,delta){const item=cart.find(i=>i.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(i=>i.id!==id);updateCartCount();updateDistrictOptions();renderCart()}
-function getDistrictMap(){const map={};(siteData.districtFees||'Selçuklu=0\nMeram=0\nKaratay=0').trim().split('\n').forEach(l=>{const[d,f]=l.split('=');if(d&&d.trim())map[d.trim()]=Number((f||'0').trim())||0});return map}
-function updateDistrictOptions(){const sel=document.getElementById('custDistrict'),map=getDistrictMap(),keys=Object.keys(map),prev=keys.includes(sel.value)?sel.value:keys[0],hasMontaj=cart.some(i=>i.hasMontaj);sel.innerHTML=keys.map(d=>{const fee=map[d];if(fee===0)return`<option value="${d}">${d} (${hasMontaj?'Montajlı Teslimat':'Ücretsiz Teslimat - 0 TL'})</option>`;return`<option value="${d}">${d} (${hasMontaj?'Montajlı':'Ücretli Teslimat'} + ${fee.toLocaleString('tr-TR')} TL Nakliye)</option>`}).join('');sel.value=prev}
+function getDistrictMap(){const map={};(siteData.districtFees||'Selçuklu=0\nMeram=0\nKaratay=0').trim().split('\n').forEach(l=>{const[d,f]=l.split('=');if(d&&d.trim())map[d.trim()]=parseTL(f||'0')||0});return map}
+function updateDistrictOptions(){const sel=document.getElementById('custDistrict'),map=getDistrictMap(),keys=Object.keys(map),prev=keys.includes(sel.value)?sel.value:keys[0],hasMontaj=cart.some(i=>i.hasMontaj);sel.innerHTML=keys.map(d=>{const fee=map[d];if(fee===0)return`<option value="${d}">${d} (${hasMontaj?'Montajlı Teslimat':'Ücretsiz Teslimat - 0 TL'})</option>`;return`<option value="${d}">${d} (${hasMontaj?'Montajlı':'Ücretli Teslimat'} + ${formatTL(fee)} Nakliye)</option>`}).join('');sel.value=prev}
 function openCart(){updateDistrictOptions();renderCart();document.getElementById('cartModal').style.display='block'}
 function closeCart(){document.getElementById('cartModal').style.display='none'}
 function removeFromCart(id){cart=cart.filter(i=>i.id!==id);updateCartCount();updateDistrictOptions();renderCart()}
-function renderCart(){const list=document.getElementById('cartItemsList'),feeInfo=document.getElementById('cartFeeInfo'),totEl=document.getElementById('cartTotalText');if(!cart.length){list.innerHTML='<p style="text-align:center;padding:15px;color:#777">Sepetiniz boş.</p>';feeInfo.textContent='';totEl.textContent='Toplam: 0 TL';return}let subTotal=0;list.innerHTML=cart.map((item,idx)=>{const lineTot=item.unitPrice*item.qty;subTotal+=lineTot;return`<div class="list-item"><div><strong>${idx+1}. ${item.title}</strong><br><small>Ölçü: ${item.size} | Cam: ${item.glass} | Montaj: ${item.montaj} | <b>${lineTot.toLocaleString('tr-TR')} TL</b></small><div class="qty-box"><button type="button" class="qty-btn" onclick="changeQty(${item.id},-1)">-</button><span><b>${item.qty}</b> Adet</span><button type="button" class="qty-btn" onclick="changeQty(${item.id},1)">+</button></div></div><button class="btn-sm btn-danger" onclick="removeFromCart(${item.id})">Sil</button></div>`}).join('');const dist=document.getElementById('custDistrict').value,hasMontaj=cart.some(i=>i.hasMontaj),extraFee=getDistrictMap()[dist]||0;if(extraFee>0){feeInfo.textContent=dist+' Nakliye Ücreti: +'+extraFee.toLocaleString('tr-TR')+' TL'}else{feeInfo.textContent=hasMontaj?'Teslimat Durumu: Montajlı Teslimat':'Teslimat Durumu: Ücretsiz Teslimat (0 TL)'}totEl.textContent='Genel Toplam: '+(subTotal+extraFee).toLocaleString('tr-TR')+' TL'}
+function renderCart(){const list=document.getElementById('cartItemsList'),feeInfo=document.getElementById('cartFeeInfo'),totEl=document.getElementById('cartTotalText');if(!cart.length){list.innerHTML='<p style="text-align:center;padding:15px;color:#777">Sepetiniz boş.</p>';feeInfo.textContent='';totEl.textContent='Toplam: 0 TL';return}let subTotal=0;list.innerHTML=cart.map((item,idx)=>{const lineTot=item.unitPrice*item.qty;subTotal+=lineTot;return`<div class="list-item"><div><strong>${idx+1}. ${item.title}</strong><br><small>Ölçü: ${item.size} | Cam: ${item.glass} | Montaj: ${item.montaj} | <b>${formatTL(lineTot)}</b></small><div class="qty-box"><button type="button" class="qty-btn" onclick="changeQty(${item.id},-1)">-</button><span><b>${item.qty}</b> Adet</span><button type="button" class="qty-btn" onclick="changeQty(${item.id},1)">+</button></div></div><button class="btn-sm btn-danger" onclick="removeFromCart(${item.id})">Sil</button></div>`}).join('');const dist=document.getElementById('custDistrict').value,hasMontaj=cart.some(i=>i.hasMontaj),extraFee=getDistrictMap()[dist]||0;if(extraFee>0){feeInfo.textContent=dist+' Nakliye Ücreti: +'+formatTL(extraFee)}else{feeInfo.textContent=hasMontaj?'Teslimat Durumu: Montajlı Teslimat':'Teslimat Durumu: Ücretsiz Teslimat (0 TL)'}totEl.textContent='Genel Toplam: '+formatTL(subTotal+extraFee)}
 function toggleCartIban(){document.getElementById('cartIbanBox').style.display=document.getElementById('custPayment').value.includes('Havale')?'block':'none'}
 function copyText(field){const val=siteData[field]||'';navigator.clipboard.writeText(val).then(()=>alert((field==='ibanName'?'Alıcı Adı':'IBAN Numarası')+' kopyalandı:\n'+val))}
 function sendTelegramAlert(text){if(!siteData.tgToken||!siteData.tgChat)return;const tgUrl=['https:/','api.'+'telegram.org','bot'+siteData.tgToken,'sendMessage'].join('/');fetch(tgUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:siteData.tgChat,text:text})}).catch(()=>{})}
-function checkoutWhatsApp(){if(!cart.length)return alert('Sepetiniz boş.');const name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),sel=document.getElementById('custDistrict'),distText=sel.options[sel.selectedIndex].text,address=document.getElementById('custAddress').value.trim(),payment=document.getElementById('custPayment').value;if(!name||!phone||!address)return alert('Lütfen Ad Soyad, Telefon Numarası ve Açık Adres giriniz.');let subTotal=0,itemsText='';cart.forEach((item,idx)=>{const lineTot=item.unitPrice*item.qty;subTotal+=lineTot;itemsText+=`\n${idx+1}) *${item.title}* (${item.qty} Adet)\n   Ölçü: ${item.size} | Cam: ${item.glass} | Montaj: ${item.montaj} | Tutar: ${lineTot.toLocaleString('tr-TR')} TL`});const extraFee=getDistrictMap()[sel.value]||0,grandTotal=subTotal+extraFee;let msg='Merhaba *Akyol Duşakabin*, web siteniz üzerinden sepet siparişi vermek istiyorum:\n\n*--- SEPETTEKİ ÜRÜNLER ---*'+itemsText+(extraFee>0?'\n• *'+sel.value+' Nakliye:* +'+extraFee.toLocaleString('tr-TR')+' TL':'')+'\n\n*Genel Toplam:* '+grandTotal.toLocaleString('tr-TR')+' TL\n\n*--- TESLİMAT BİLGİLERİ ---*\n• *Ad Soyad:* '+name+'\n• *Müşteri Telefon:* '+phone+'\n• *Bölge & Durum:* '+distText+'\n• *Açık Adres:* '+address+'\n• *Ödeme Yöntemi:* '+payment;if(payment.includes('Kredi Kartı'))msg+='\n\n💳 *Kredi kartı ile ödeme yapmak istiyorum. Lütfen ödeme linki gönderir misiniz?*';sendTelegramAlert('🔔 YENİ SİPARİŞ GELDİ!\n\n'+msg.replace(/\*/g,''));openWhatsApp(msg);cart=new Array();updateCartCount();renderCart();closeCart()}
-function openAdmin(){const pass=prompt("Yönetici Şifresini Giriniz:");if(pass!==siteData.password){if(pass!==null)alert("Hatalı şifre!");return}document.getElementById('admLogoMain').value=siteData.logoMain||'AKYOL';document.getElementById('admLogoSub').value=siteData.logoSub||'DUŞAKABİN';document.getElementById('admTopBar').value=siteData.topBar;document.getElementById('admHeroTitle').value=siteData.heroTitle||'';document.getElementById('admHeroSub').value=siteData.heroSub||'';document.getElementById('admDeliveryBox').value=siteData.deliveryBox||'';document.getElementById('admDeliveryBadge').value=siteData.deliveryBadge||'';document.getElementById('admWarrantyText').value=siteData.warrantyText||'';document.getElementById('admDeliveryTabText').value=siteData.deliveryTabText||'';document.getElementById('admFooterTitle').value=siteData.footerTitle||'';document.getElementById('admFooterSub').value=siteData.footerSub||'';document.getElementById('admMontaj').value=siteData.montajUcreti;document.getElementById('admDistrictFees').value=siteData.districtFees||'';document.getElementById('admBank').value=siteData.bankName||'';document.getElementById('admIbanName').value=siteData.ibanName||'';document.getElementById('admIbanNo').value=siteData.ibanNo||'';document.getElementById('admTgToken').value=siteData.tgToken||'';document.getElementById('admTgChat').value=siteData.tgChat||'';document.getElementById('admPass').value=siteData.password;document.getElementById('ghToken').value=localStorage.getItem('akyol_gh_token')||'';const pubBtn=document.getElementById('publishBtn');pubBtn.disabled=false;pubBtn.textContent='🚀 Değişiklikleri Canlı Siteye Kaydet';document.getElementById('publishStatus').textContent='';renderAdminCategories();resetProdForm();renderAdminList();document.getElementById('adminModal').style.display='block'}
+function checkoutWhatsApp(){if(!cart.length)return alert('Sepetiniz boş.');const name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),sel=document.getElementById('custDistrict'),distText=sel.options[sel.selectedIndex].text,address=document.getElementById('custAddress').value.trim(),payment=document.getElementById('custPayment').value;if(!name||!phone||!address)return alert('Lütfen Ad Soyad, Telefon Numarası ve Açık Adres giriniz.');let subTotal=0,itemsText='';cart.forEach((item,idx)=>{const lineTot=item.unitPrice*item.qty;subTotal+=lineTot;itemsText+=`\n${idx+1}) *${item.title}* (${item.qty} Adet)\n   Ölçü: ${item.size} | Cam: ${item.glass} | Montaj: ${item.montaj} | Tutar: ${formatTL(lineTot)}`});const extraFee=getDistrictMap()[sel.value]||0,grandTotal=subTotal+extraFee;let msg='Merhaba *Akyol Duşakabin*, web siteniz üzerinden sepet siparişi vermek istiyorum:\n\n*--- SEPETTEKİ ÜRÜNLER ---*'+itemsText+(extraFee>0?'\n• *'+sel.value+' Nakliye:* +'+formatTL(extraFee):'')+'\n\n*Genel Toplam:* '+formatTL(grandTotal)+'\n\n*--- TESLİMAT BİLGİLERİ ---*\n• *Ad Soyad:* '+name+'\n• *Müşteri Telefon:* '+phone+'\n• *Bölge & Durum:* '+distText+'\n• *Açık Adres:* '+address+'\n• *Ödeme Yöntemi:* '+payment;if(payment.includes('Kredi Kartı'))msg+='\n\n💳 *Kredi kartı ile ödeme yapmak istiyorum. Lütfen ödeme linki gönderir misiniz?*';sendTelegramAlert('🔔 YENİ SİPARİŞ GELDİ!\n\n'+msg.replace(/\*/g,''));openWhatsApp(msg);cart=new Array();updateCartCount();renderCart();closeCart()}
+
+function refreshAdminLivePreview(){
+  const box=document.getElementById('admLiveCardPreview');
+  if(!box)return;
+  const title=document.getElementById('newTitle')?.value.trim()||'Örnek Duşakabin Modeli';
+  const badgeText=document.getElementById('newDeliveryBadge')?.value.trim()||siteData.deliveryBadge||'⏱️ 3-5 İş Gününde Teslimat';
+  const netVal=parseTL(document.getElementById('newBasePrice')?.value||'0');
+  const rateVal=Number(document.getElementById('newDiscountRate')?.value||0);
+  const oldVal=parseTL(document.getElementById('newOldPrice')?.value||'0');
+  const effectiveOld=rateVal>0?computeOldPriceFromNet(netVal,rateVal):oldVal;
+  const discText=rateVal>0?('-%'+rateVal+' İndirim'):(document.getElementById('newDiscount')?.value.trim()||'');
+  const specs=collectSpecsFromForm();
+  const sizes=parseKeyValueLines(document.getElementById('newSizes')?.value,'price',{label:'80x80 cm',price:netVal||8000});
+  const glass=parseKeyValueLines(document.getElementById('newGlass')?.value,'extra',{label:'Şeffaf Cam',extra:0});
+  const mjVal=parseTL(document.getElementById('newMontajPrice')?.value||siteData.montajUcreti||0);
+  const showMj=document.getElementById('newMontajShow')?.checked!==false;
+  const imgSrc=tempImages.length?tempImages[0]:'';
+
+  box.innerHTML=`<div class="card" style="position:relative">
+    ${discText?`<span class="discount-badge">${discText}</span>`:''}
+    <span class="shipping-badge">${badgeText}</span>
+    ${imgSrc?`<div class="img-wrap"><img src="${imgSrc}" class="card-img"></div>`:`<div class="img-wrap"><div class="card-img">${title}</div></div>`}
+    <div class="card-body">
+      <div class="card-title">${title}</div>
+      <ul class="specs">${specs.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="price-box">
+        ${effectiveOld>netVal?`<span class="old-price">${formatTL(effectiveOld)}</span>`:''}
+        <span class="current-price">${formatTL(netVal)}</span>
+      </div>
+      <div class="form-group"><label>Ölçü Seçiniz:</label><select disabled>${sizes.map(s=>`<option>${s.label} - ${formatTL(s.price)}</option>`).join('')}</select></div>
+      <div class="form-group"><label>Cam / Model Tipi:</label><select disabled>${glass.map(g=>`<option>${g.label}${parseTL(g.extra)>0?' (+'+formatTL(g.extra)+')':''}</option>`).join('')}</select></div>
+      ${showMj?`<div class="montaj-box" style="margin-bottom:0;cursor:default"><span>Montaj Hizmeti İstiyorum (+${formatTL(mjVal)})</span></div>`:''}
+    </div>
+  </div>`;
+}
+
+function openAdmin(){const pass=prompt("Yönetici Şifresini Giriniz:");if(pass!==siteData.password){if(pass!==null)alert("Hatalı şifre!");return}populateDiscountRateOptions();document.getElementById('admLogoMain').value=siteData.logoMain||'AKYOL';document.getElementById('admLogoSub').value=siteData.logoSub||'DUŞAKABİN';document.getElementById('admTopBar').value=siteData.topBar;document.getElementById('admHeroTitle').value=siteData.heroTitle||'';document.getElementById('admHeroSub').value=siteData.heroSub||'';document.getElementById('admDeliveryBox').value=siteData.deliveryBox||'';document.getElementById('admDeliveryBadge').value=siteData.deliveryBadge||'';document.getElementById('admWarrantyText').value=siteData.warrantyText||'';document.getElementById('admDeliveryTabText').value=siteData.deliveryTabText||'';document.getElementById('admFooterTitle').value=siteData.footerTitle||'';document.getElementById('admFooterSub').value=siteData.footerSub||'';document.getElementById('admMontaj').value=siteData.montajUcreti;document.getElementById('admDistrictFees').value=siteData.districtFees||'';document.getElementById('admBank').value=siteData.bankName||'';document.getElementById('admIbanName').value=siteData.ibanName||'';document.getElementById('admIbanNo').value=siteData.ibanNo||'';document.getElementById('admTgToken').value=siteData.tgToken||'';document.getElementById('admTgChat').value=siteData.tgChat||'';document.getElementById('admPass').value=siteData.password;document.getElementById('ghToken').value=localStorage.getItem('akyol_gh_token')||'';const pubBtn=document.getElementById('publishBtn');pubBtn.disabled=false;pubBtn.textContent='🚀 Değişiklikleri Canlı Siteye Kaydet';document.getElementById('publishStatus').textContent='';renderAdminCategories();resetProdForm();renderAdminList();document.getElementById('adminModal').style.display='block';refreshAdminLivePreview()}
 function closeAdmin(){document.getElementById('adminModal').style.display='none'}
-function saveSettings(){siteData.logoMain=document.getElementById('admLogoMain').value.trim();siteData.logoSub=document.getElementById('admLogoSub').value.trim();siteData.topBar=document.getElementById('admTopBar').value;siteData.heroTitle=document.getElementById('admHeroTitle').value.trim();siteData.heroSub=document.getElementById('admHeroSub').value.trim();siteData.deliveryBox=document.getElementById('admDeliveryBox').value.trim();siteData.deliveryBadge=document.getElementById('admDeliveryBadge').value.trim();siteData.warrantyText=document.getElementById('admWarrantyText').value.trim();siteData.deliveryTabText=document.getElementById('admDeliveryTabText').value.trim();siteData.footerTitle=document.getElementById('admFooterTitle').value.trim();siteData.footerSub=document.getElementById('admFooterSub').value.trim();siteData.montajUcreti=Number(document.getElementById('admMontaj').value)||0;siteData.districtFees=document.getElementById('admDistrictFees').value.trim();siteData.bankName=document.getElementById('admBank').value.trim();siteData.ibanName=document.getElementById('admIbanName').value.trim();siteData.ibanNo=document.getElementById('admIbanNo').value.trim();siteData.tgToken=document.getElementById('admTgToken').value.trim();siteData.tgChat=document.getElementById('admTgChat').value.trim();siteData.password=document.getElementById('admPass').value;renderSite();showToast("✓ Ayarlar uygulandı!",false)}
+function saveSettings(){siteData.logoMain=document.getElementById('admLogoMain').value.trim();siteData.logoSub=document.getElementById('admLogoSub').value.trim();siteData.topBar=document.getElementById('admTopBar').value;siteData.heroTitle=document.getElementById('admHeroTitle').value.trim();siteData.heroSub=document.getElementById('admHeroSub').value.trim();siteData.deliveryBox=document.getElementById('admDeliveryBox').value.trim();siteData.deliveryBadge=document.getElementById('admDeliveryBadge').value.trim();siteData.warrantyText=document.getElementById('admWarrantyText').value.trim();siteData.deliveryTabText=document.getElementById('admDeliveryTabText').value.trim();siteData.footerTitle=document.getElementById('admFooterTitle').value.trim();siteData.footerSub=document.getElementById('admFooterSub').value.trim();siteData.montajUcreti=parseTL(document.getElementById('admMontaj').value)||0;siteData.districtFees=document.getElementById('admDistrictFees').value.trim();siteData.bankName=document.getElementById('admBank').value.trim();siteData.ibanName=document.getElementById('admIbanName').value.trim();siteData.ibanNo=document.getElementById('admIbanNo').value.trim();siteData.tgToken=document.getElementById('admTgToken').value.trim();siteData.tgChat=document.getElementById('admTgChat').value.trim();siteData.password=document.getElementById('admPass').value;renderSite();refreshAdminLivePreview();showToast("✓ Ayarlar uygulandı!",false)}
 function renderAdminCategories(){document.getElementById('adminCatList').innerHTML=siteData.categories.map(c=>`<div class="list-item"><span>${c.name}</span><button class="btn-sm btn-danger" onclick="deleteCategory('${c.id}')">Sil</button></div>`).join('');document.getElementById('newCat').innerHTML=siteData.categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}
 function addCategory(){const name=document.getElementById('newCatName').value.trim();if(!name)return;siteData.categories.push({id:'cat_'+Date.now(),name:name});document.getElementById('newCatName').value='';renderAdminCategories();renderSite()}
 function deleteCategory(id){if(!confirm("Silmek istediğinize emin misiniz?"))return;siteData.categories=siteData.categories.filter(c=>c.id!==id);renderAdminCategories();renderSite()}
 function showToast(msg,isErr){let t=document.getElementById('customToast');if(!t){t=document.createElement('div');t.id='customToast';t.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;padding:14px 20px;border-radius:8px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,.3);max-width:90%;text-align:center';document.body.appendChild(t)}t.style.background=isErr?'#e74c3c':'#27ae60';t.textContent=msg;t.style.display='block';clearTimeout(t._tm);t._tm=setTimeout(()=>t.style.display='none',4500)}
 function toggleExtraFields(){const box=document.getElementById('extraProdFields');box.style.display=box.style.display==='block'?'none':'block'}
-function fillSizeTemplate(){document.getElementById('newSizes').value='80x80 cm=8000\n90x90 cm=8500\n100x100 cm=9000\n120 cm=9500';syncBasePriceFromFirstSize();showToast("✓ Standart ölçü şablonu dolduruldu.",false)}
-function useGeneralMontaj(){const genVal=Number(document.getElementById('admMontaj')?.value||siteData.montajUcreti||0);document.getElementById('newMontajPrice').value=genVal;showToast("✓ Genel montaj bedeli ("+genVal+" TL) aktarıldı.",false)}
-function syncBasePriceFromFirstSize(){const firstRow=(document.getElementById('newSizes').value||'').split('\n').map(l=>l.trim()).find(Boolean);if(!firstRow)return;const idx=firstRow.indexOf('=');if(idx===-1)return;const num=Number(firstRow.slice(idx+1).trim().replace(',','.'));if(!isNaN(num))document.getElementById('newBasePrice').value=num}
-function syncFirstSizePriceFromBase(){const baseVal=Number(document.getElementById('newBasePrice').value);if(isNaN(baseVal)||document.getElementById('newBasePrice').value.trim()==='')return;const lines=(document.getElementById('newSizes').value||'').split('\n');if(!lines.length)return;const idx=lines[0].indexOf('=');if(idx!==-1){lines[0]=lines[0].slice(0,idx+1)+baseVal;document.getElementById('newSizes').value=lines.join('\n')}}
+function fillSizeTemplate(){document.getElementById('newSizes').value='80x80 cm=8.000\n90x90 cm=8.500\n100x100 cm=9.000\n120 cm=9.500';syncBasePriceFromFirstSize();refreshAdminLivePreview();showToast("✓ Standart ölçü şablonu dolduruldu.",false)}
+function useGeneralMontaj(){const genVal=parseTL(document.getElementById('admMontaj')?.value||siteData.montajUcreti||0);document.getElementById('newMontajPrice').value=formatNumberDot(genVal);refreshAdminLivePreview();showToast("✓ Genel montaj bedeli ("+formatTL(genVal)+") aktarıldı.",false)}
+function syncBasePriceFromFirstSize(){const firstRow=(document.getElementById('newSizes').value||'').split('\n').map(l=>l.trim()).find(Boolean);if(!firstRow)return;const idx=firstRow.indexOf('=');if(idx===-1)return;const num=parseTL(firstRow.slice(idx+1).trim());if(num>0)document.getElementById('newBasePrice').value=formatNumberDot(num)}
+function syncFirstSizePriceFromBase(){const rawStr=(document.getElementById('newBasePrice').value||'').trim();if(!rawStr)return;const baseVal=parseTL(rawStr);const lines=(document.getElementById('newSizes').value||'').split('\n');if(!lines.length)return;const idx=lines[0].indexOf('=');if(idx!==-1){lines[0]=lines[0].slice(0,idx+1)+formatNumberDot(baseVal);document.getElementById('newSizes').value=lines.join('\n')}}
 function updateFormPhotoThumb(){const thumb=document.getElementById('formPhotoThumb');if(!thumb)return;if(tempImages.length){thumb.src=tempImages[0];thumb.style.display='block'}else{thumb.src='';thumb.style.display='none'}}
 function collectSpecsFromForm(){const s1=document.getElementById('newSpec1').value.trim();const s2=document.getElementById('newSpec2').value.trim();const s3=document.getElementById('newSpec3').value.trim();const extra=document.getElementById('newSpecsExtra').value.split(',').map(s=>s.trim()).filter(Boolean);return[s1,s2,s3,...extra].filter(Boolean)}
-function compressImageFile(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=e=>{const img=new Image();img.onerror=reject;img.onload=()=>{const maxW=560,scale=img.width>maxW?maxW/img.width:1;const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.7))};img.src=e.target.result};reader.readAsDataURL(file)})}
-async function encodeMultipleImages(input){const files=Array.from(input.files||[]);if(!files.length)return;tempImages=new Array();updateFormPhotoThumb();document.getElementById('imgPreviewCount').textContent='⏳ '+files.length+' fotoğraf hazırlanıyor...';for(let i=0;i<files.length;i++){try{const dataUrl=await compressImageFile(files[i]);tempImages.push(dataUrl);updateFormPhotoThumb();document.getElementById('imgPreviewCount').textContent=(i+1)+'/'+files.length+' fotoğraf hazırlandı.'}catch(_){}}showToast("✓ "+tempImages.length+" fotoğraf hazırlandı.",false)}
-function parseKeyValueLines(raw,keyName,defaultItem){const rows=(raw||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const idx=l.indexOf('=');if(idx===-1)return null;const label=l.slice(0,idx).trim();const num=Number(l.slice(idx+1).trim().replace(',','.'));if(!label)return null;const obj={label:label};obj[keyName]=isNaN(num)?0:num;return obj}).filter(Boolean);return rows.length?rows:[defaultItem]}
-function editProduct(id){const p=siteData.products.find(x=>x.id===id);if(!p)return;document.getElementById('editProdId').value=p.id;document.getElementById('newDiscount').value=p.discount||'';document.getElementById('newDeliveryBadge').value=p.deliveryBadge||siteData.deliveryBadge||'⏱️ 3-5 İş Gününde Teslimat';document.getElementById('newTitle').value=p.title;document.getElementById('newCat').value=p.category;tempImages=(p.images||new Array()).slice();updateFormPhotoThumb();document.getElementById('imgPreviewCount').textContent=tempImages.length?tempImages.length+' fotoğraf yüklü':'';const sp=p.specs||[];document.getElementById('newSpec1').value=sp[0]||'';document.getElementById('newSpec2').value=sp[1]||'';document.getElementById('newSpec3').value=sp[2]||'';const extraStr=sp.slice(3).join(', ');document.getElementById('newSpecsExtra').value=extraStr;document.getElementById('newSpecsExtraInput').value=extraStr;document.getElementById('newOldPrice').value=p.oldPrice||'';document.getElementById('newBasePrice').value=p.sizes?.[0]?.price||'';document.getElementById('newCustomSizePrice').value=p.customSizePrice||'';document.getElementById('newSizes').value=(p.sizes||[]).map(s=>s.label+'='+s.price).join('\n');document.getElementById('newGlass').value=(p.glass||[{label:'Standart Cam',extra:0}]).map(g=>g.label+'='+g.extra).join('\n');document.getElementById('newMontajPrice').value=p.montajPrice!==undefined?p.montajPrice:(siteData.montajUcreti||'');document.getElementById('newMontajShow').checked=p.showMontaj!==false;document.getElementById('newDesc').value=p.desc||'';if(extraStr||p.desc)document.getElementById('extraProdFields').style.display='block';document.getElementById('formModeTitle').textContent='3. Ürünü Düzenle';document.getElementById('saveProdBtn').textContent='✓ Değişiklikleri Kaydet';document.getElementById('cancelEditBtn').style.display='inline-block';document.getElementById('productFormBox').scrollIntoView({behavior:'smooth'})}
-function resetProdForm(){document.getElementById('editProdId').value='';document.getElementById('newDiscount').value='';document.getElementById('newDeliveryBadge').value=siteData.deliveryBadge||'⏱️ 3-5 İş Gününde Teslimat';document.getElementById('newTitle').value='';document.getElementById('newImgFiles').value='';tempImages=new Array();updateFormPhotoThumb();document.getElementById('imgPreviewCount').textContent='';document.getElementById('newSpec1').value='6 mm Şişecam Temperli Desenli Cam';document.getElementById('newSpec2').value='Parlak Krom Saf Alüminyum Profil';document.getElementById('newSpec3').value='Köşe Girişli Çift Sürgülü Sistem';document.getElementById('newSpecsExtra').value='';document.getElementById('newSpecsExtraInput').value='';document.getElementById('newOldPrice').value='';document.getElementById('newBasePrice').value='8000';document.getElementById('newCustomSizePrice').value='';document.getElementById('newSizes').value='80x80 cm=8000\n90x90 cm=8500\n100x100 cm=9000';document.getElementById('newGlass').value='Kumlamalı Desen Cam=0\nŞeffaf Cam=0\nFüme Cam=500';document.getElementById('newMontajPrice').value='';document.getElementById('newMontajShow').checked=true;document.getElementById('newDesc').value='1. sınıf Şişecam temperli güvenlik camı ve paslanmaz alüminyum profillerden Konya tesislerimizde ölçünüze özel üretilmektedir.';document.getElementById('extraProdFields').style.display='none';document.getElementById('formModeTitle').textContent='3. Yeni Ürün Ekle';document.getElementById('saveProdBtn').textContent='+ Ürünü Listeye Ekle';document.getElementById('cancelEditBtn').style.display='none'}
-function saveProduct(){const title=document.getElementById('newTitle').value.trim();if(!title)return showToast("Ürün adı girin.",true);const editId=Number(document.getElementById('editProdId').value);const sizes=parseKeyValueLines(document.getElementById('newSizes').value,'price',{label:'80x80 cm',price:8000});const baseInput=document.getElementById('newBasePrice').value.trim();if(baseInput!==''&&!isNaN(Number(baseInput))&&sizes.length){sizes[0].price=Number(baseInput)}const glass=parseKeyValueLines(document.getElementById('newGlass').value,'extra',{label:'Kumlamalı Desen Cam',extra:0});const customSizePrice=Number(document.getElementById('newCustomSizePrice').value)||0;const rawMontaj=document.getElementById('newMontajPrice').value.trim();const montajPrice=rawMontaj!==''?(Number(rawMontaj)||0):Number(siteData.montajUcreti||0);const prodObj={id:editId||Date.now(),category:document.getElementById('newCat').value,title:title,discount:document.getElementById('newDiscount').value.trim(),deliveryBadge:document.getElementById('newDeliveryBadge').value.trim()||siteData.deliveryBadge||'⏱️ 3-5 İş Gününde Teslimat',customSizePrice:customSizePrice,montajPrice:montajPrice,showMontaj:document.getElementById('newMontajShow').checked,oldPrice:Number(document.getElementById('newOldPrice').value)||0,images:tempImages.slice(),specs:collectSpecsFromForm(),desc:document.getElementById('newDesc').value.trim(),sizes:sizes,glass:glass};if(editId){const idx=siteData.products.findIndex(x=>x.id===editId);if(idx>-1)siteData.products[idx]=prodObj;showToast("✓ Ürün güncellendi!",false)}else{siteData.products.push(prodObj);showToast("✓ Ürün listeye eklendi!",false)}resetProdForm();renderSite();renderAdminList()}
+function compressImageFile(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=e=>{const img=new Image();img.onerror=reject;img.onload=()=>{const maxW=520,scale=img.width>maxW?maxW/img.width:1;const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.68))};img.src=e.target.result};reader.readAsDataURL(file)})}
+async function encodeMultipleImages(input){const files=Array.from(input.files||[]);if(!files.length)return;tempImages=new Array();updateFormPhotoThumb();const statusEl=document.getElementById('imgPreviewCount');statusEl.textContent='⏳ '+files.length+' fotoğraf hazırlanıyor...';await new Promise(r=>setTimeout(r,15));for(let i=0;i<files.length;i++){try{const dataUrl=await compressImageFile(files[i]);tempImages.push(dataUrl);updateFormPhotoThumb();statusEl.textContent=(i+1)+'/'+files.length+' fotoğraf hazırlandı.';refreshAdminLivePreview();await new Promise(r=>setTimeout(r,10))}catch(_){}}showToast("✓ "+tempImages.length+" fotoğraf hazırlandı.",false)}
+function parseKeyValueLines(raw,keyName,defaultItem){const rows=(raw||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const idx=l.indexOf('=');if(idx===-1)return null;const label=l.slice(0,idx).trim();const num=parseTL(l.slice(idx+1).trim());if(!label)return null;const obj={label:label};obj[keyName]=num;return obj}).filter(Boolean);return rows.length?rows:[defaultItem]}
+
+function editProduct(id){
+  populateDiscountRateOptions();
+  const p=siteData.products.find(x=>x.id===id);if(!p)return;
+  document.getElementById('editProdId').value=p.id;
+  document.getElementById('newDeliveryBadge').value=p.deliveryBadge||siteData.deliveryBadge||'⏱️ 3-5 İş Gününde Teslimat';
+  document.getElementById('newTitle').value=p.title;
+  document.getElementById('newCat').value=p.category;
+  tempImages=(p.images||new Array()).slice();updateFormPhotoThumb();
+  document.getElementById('imgPreviewCount').textContent=tempImages.length?tempImages.length+' fotoğraf yüklü':'';
+  const sp=p.specs||[];
+  document.getElementById('newSpec1').value=sp[0]||'';
+  document.getElementById('newSpec2').value=sp[1]||'';
+  document.getElementById('newSpec3').value=sp[2]||'';
+  const extraStr=sp.slice(3).join(', ');
+  document.getElementById('newSpecsExtra').value=extraStr;
+  document.getElementById('newSpecsExtraInput').value=extraStr;
+  const firstPrice=parseTL(p.sizes?.[0]?.price||0);
+  document.getElementById('newBasePrice').value=firstPrice?formatNumberDot(firstPrice):'';
+  const detectedRate=detectDiscountRateFromPrices(firstPrice,p.oldPrice||0,p.discount||'');
+  document.getElementById('newDiscountRate').value=String(detectedRate);
+  const calcOld=detectedRate>0?computeOldPriceFromNet(firstPrice,detectedRate):parseTL(p.oldPrice||0);
+  document.getElementById('newOldPrice').value=calcOld>0?formatNumberDot(calcOld):'';
+  document.getElementById('newDiscount').value=detectedRate>0?('-%'+detectedRate+' İndirim'):(p.discount||'');
+  const customSz=parseTL(p.customSizePrice||0);
+  document.getElementById('newCustomSizePrice').value=customSz>0?formatNumberDot(customSz):'';
+  document.getElementById('newSizes').value=(p.sizes||[]).map(s=>s.label+'='+formatNumberDot(s.price)).join('\n');
+  document.getElementById('newGlass').value=(p.glass||[{label:'Standart Cam',extra:0}]).map(g=>g.label+'='+formatNumberDot(g.extra)).join('\n');
+  const mjVal=p.montajPrice!==undefined?parseTL(p.montajPrice):(parseTL(siteData.montajUcreti)||0);
+  document.getElementById('newMontajPrice').value=formatNumberDot(mjVal);
+  document.getElementById('newMontajShow').checked=p.showMontaj!==false;
+  document.getElementById('newDesc').value=p.desc||'';
+  if(extraStr||p.desc)document.getElementById('extraProdFields').style.display='block';
+  document.getElementById('formModeTitle').textContent='3. Ürünü Düzenle';
+  document.getElementById('saveProdBtn').textContent='✓ Değişiklikleri Kaydet';
+  document.getElementById('cancelEditBtn').style.display='inline-block';
+  refreshAdminLivePreview();
+  document.getElementById('productFormBox').scrollIntoView({behavior:'smooth'});
+}
+
+function resetProdForm(){
+  populateDiscountRateOptions();
+  document.getElementById('editProdId').value='';
+  document.getElementById('newDiscount').value='';
+  document.getElementById('newDiscountRate').value='0';
+  document.getElementById('newDeliveryBadge').value=siteData.deliveryBadge||'⏱️ 3-5 İş Gününde Teslimat';
+  document.getElementById('newTitle').value='';
+  document.getElementById('newImgFiles').value='';
+  tempImages=new Array();updateFormPhotoThumb();
+  document.getElementById('imgPreviewCount').textContent='';
+  document.getElementById('newSpec1').value='6 mm Şişecam Temperli Desenli Cam';
+  document.getElementById('newSpec2').value='Parlak Krom Saf Alüminyum Profil';
+  document.getElementById('newSpec3').value='Köşe Girişli Çift Sürgülü Sistem';
+  document.getElementById('newSpecsExtra').value='';
+  document.getElementById('newSpecsExtraInput').value='';
+  document.getElementById('newOldPrice').value='';
+  document.getElementById('newBasePrice').value='8.000';
+  document.getElementById('newCustomSizePrice').value='';
+  document.getElementById('newSizes').value='80x80 cm=8.000\n90x90 cm=8.500\n100x100 cm=9.000';
+  document.getElementById('newGlass').value='Kumlamalı Desen Cam=0\nŞeffaf Cam=0\nFüme Cam=500';
+  document.getElementById('newMontajPrice').value='';
+  document.getElementById('newMontajShow').checked=true;
+  document.getElementById('newDesc').value='1. sınıf Şişecam temperli güvenlik camı ve paslanmaz alüminyum profillerden Konya tesislerimizde ölçünüze özel üretilmektedir.';
+  document.getElementById('extraProdFields').style.display='none';
+  document.getElementById('formModeTitle').textContent='3. Yeni Ürün Ekle';
+  document.getElementById('saveProdBtn').textContent='+ Ürünü Listeye Ekle';
+  document.getElementById('cancelEditBtn').style.display='none';
+  refreshAdminLivePreview();
+}
+
+function saveProduct(){
+  const title=document.getElementById('newTitle').value.trim();
+  if(!title)return showToast("Ürün adı girin.",true);
+  const editId=Number(document.getElementById('editProdId').value);
+  const sizes=parseKeyValueLines(document.getElementById('newSizes').value,'price',{label:'80x80 cm',price:8000});
+  const baseInput=document.getElementById('newBasePrice').value.trim();
+  if(baseInput!==''&&sizes.length){sizes[0].price=parseTL(baseInput)}
+  const netRef=parseTL(sizes[0]?.price||0);
+  const rateVal=Number(document.getElementById('newDiscountRate')?.value||0);
+  let oldPriceVal=parseTL(document.getElementById('newOldPrice').value);
+  if(rateVal>0){oldPriceVal=computeOldPriceFromNet(netRef,rateVal)}
+  const discountStr=rateVal>0?('-%'+rateVal+' İndirim'):document.getElementById('newDiscount').value.trim();
+  const glass=parseKeyValueLines(document.getElementById('newGlass').value,'extra',{label:'Kumlamalı Desen Cam',extra:0});
+  const customSizePrice=parseTL(document.getElementById('newCustomSizePrice').value)||0;
+  const rawMontaj=document.getElementById('newMontajPrice').value.trim();
+  const montajPrice=rawMontaj!==''?parseTL(rawMontaj):(parseTL(siteData.montajUcreti)||0);
+  const prodObj={id:editId||Date.now(),category:document.getElementById('newCat').value,title:title,discount:discountStr,deliveryBadge:document.getElementById('newDeliveryBadge').value.trim()||siteData.deliveryBadge||'⏱️ 3-5 İş Gününde Teslimat',customSizePrice:customSizePrice,montajPrice:montajPrice,showMontaj:document.getElementById('newMontajShow').checked,oldPrice:oldPriceVal,images:tempImages.slice(),specs:collectSpecsFromForm(),desc:document.getElementById('newDesc').value.trim(),sizes:sizes,glass:glass};
+  if(editId){const idx=siteData.products.findIndex(x=>x.id===editId);if(idx>-1)siteData.products[idx]=prodObj;showToast("✓ Ürün güncellendi!",false)}
+  else{siteData.products.push(prodObj);showToast("✓ Ürün listeye eklendi!",false)}
+  resetProdForm();renderSite();renderAdminList();
+}
 function deleteProduct(id){siteData.products=siteData.products.filter(p=>p.id!==id);renderSite();renderAdminList();showToast("Ürün silindi.",false)}
 function cloneProduct(id){const p=siteData.products.find(x=>x.id===id);if(!p)return;const copy=JSON.parse(JSON.stringify(p));copy.id=Date.now();copy.title=p.title+' (Kopya)';siteData.products.push(copy);renderSite();renderAdminList();editProduct(copy.id);showToast("✓ Ürün kopyalandı, düzenleyebilirsiniz.",false)}
-function renderAdminList(){document.getElementById('adminProductList').innerHTML=siteData.products.map(p=>`<div class="list-item"><span><strong>${p.title}</strong> (${Number(p.sizes?.[0]?.price||0).toLocaleString('tr-TR')} TL | Montaj: ${getProdMontajFee(p).toLocaleString('tr-TR')} TL)</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(${p.id})">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(${p.id})">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(${p.id})">Sil</button></div></div>`).join('')}
+function renderAdminList(){document.getElementById('adminProductList').innerHTML=siteData.products.map(p=>`<div class="list-item"><span><strong>${p.title}</strong> (${formatTL(p.sizes?.[0]?.price||0)} | Montaj: ${formatTL(getProdMontajFee(p))})</span><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(${p.id})">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(${p.id})">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(${p.id})">Sil</button></div></div>`).join('')}
 async function publishToGitHub(){const st=document.getElementById('publishStatus'),token=document.getElementById('ghToken').value.trim();if(!token){st.style.color='#e74c3c';st.textContent='❌ Lütfen GitHub Yayın Anahtarını (ghp_...) giriniz.';showToast("Lütfen GitHub Yayın Anahtarını girin.",true);return}localStorage.setItem('akyol_gh_token',token);const btn=document.getElementById('publishBtn');btn.disabled=true;btn.textContent='⏳ Canlı Siteye Kaydediliyor...';st.style.color='#333';st.textContent='⏳ GitHub sunucusuna bağlanılıyor...';try{document.getElementById('site-data').textContent=JSON.stringify(siteData,null,2);const clone=document.documentElement.cloneNode(true);clone.querySelector('#productGrid').innerHTML='';clone.querySelector('#adminModal').style.display='none';clone.querySelector('#cartModal').style.display='none';clone.querySelector('#detailModal').style.display='none';const clonePubBtn=clone.querySelector('#publishBtn');if(clonePubBtn){clonePubBtn.disabled=false;clonePubBtn.textContent='🚀 Değişiklikleri Canlı Siteye Kaydet'}const clonePubSt=clone.querySelector('#publishStatus');if(clonePubSt)clonePubSt.textContent='';const toastEl=clone.querySelector('#customToast');if(toastEl)toastEl.remove();clone.querySelectorAll('script[src]').forEach(s=>s.remove());const fullHtml='<!DOCTYPE html>\n'+clone.outerHTML;const h='api.'+'github'+'.com',u='konyaakyoldusakanin-svg',r='akyoldusakabin',f='index.html';const api='https://'+h+'/repos/'+u+'/'+r+'/contents/'+f;const getRes=await fetch(api,{headers:{'Authorization':'token '+token}});if(!getRes.ok)throw new Error('Anahtar hatası ('+getRes.status+')');const fileData=await getRes.json();const bytes=new TextEncoder().encode(fullHtml);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));const encoded=btoa(bin);const putRes=await fetch(api,{method:'PUT',headers:{'Authorization':'token '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Site guncellendi',content:encoded,sha:fileData.sha})});if(putRes.ok){st.style.color='#27ae60';st.textContent='✅ BAŞARILI! Kaydedildi, canlı siteye yayınlandı (30 sn içinde güncellenecektir).';showToast("✓ Başarıyla kaydedildi! Canlı siteye yayınlandı.",false)}else{const err=await putRes.json();st.style.color='#e74c3c';st.textContent='❌ Kayıt Hatası: '+(err.message||putRes.status);showToast("Kayıt hatası: "+(err.message||putRes.status),true)}}catch(e){st.style.color='#e74c3c';st.textContent='❌ Bağlantı Hatası: '+e.message;showToast("Bağlantı hatası: "+e.message,true)}finally{btn.disabled=false;btn.textContent='🚀 Değişiklikleri Canlı Siteye Kaydet'}}
+populateDiscountRateOptions();
 renderSite();
 </script>
 
