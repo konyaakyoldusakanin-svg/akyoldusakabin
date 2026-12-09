@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="tr"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Akyol Duşakabin - Konya | Özel Ölçü Duşakabin, Karolajlı &amp; Mika Duşakabin</title>
-  <meta name="description" content="Konya'da özel ölçü üretim duşakabin, karolajlı duşakabin ve mika duşakabin sistemleri. Selçuklu, Meram ve Karatay ücretsiz teslimat, temperli cam ve profesyonel montaj.">
-  <meta name="keywords" content="Duşakabin Konya, karolajlı duşakabin, Mika duşakabin, Konya özel ölçü duşakabin, Selçuklu duşakabin, Meram duşakabin, Karatay duşakabin, 6 mm temperli cam duşakabin, Şişecam duşakabin, duşakabin montajı Konya">
-  <meta name="robots" content="index, follow">
-  <meta property="og:title" content="Akyol Duşakabin - Konya | Özel Ölçü Duşakabin, Karolajlı &amp; Mika Duşakabin">
-  <meta property="og:description" content="Konya geneli özel ölçü üretim duşakabin, karolajlı duşakabin, mika duşakabin, 2 yıl cam garantisi ve 3-5 iş gününde teslimat.">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Konya'da özel ölçü üretim duşakabin, karolajlı duşakabin ve mika duşakabin sistemleri. Selçuklu, Meram ve Karatay ücretsiz teslimat, temperli cam ve profesyonel montaj." />
+  <meta name="keywords" content="Duşakabin Konya, karolajlı duşakabin, Mika duşakabin, Konya özel ölçü duşakabin, Selçuklu duşakabin, Meram duşakabin, Karatay duşakabin, 6 mm temperli cam duşakabin, Şişecam duşakabin, duşakabin montajı Konya" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Akyol Duşakabin - Konya | Özel Ölçü Duşakabin, Karolajlı &amp; Mika Duşakabin" />
+  <meta property="og:description" content="Konya geneli özel ölçü üretim duşakabin, karolajlı duşakabin, mika duşakabin, 2 yıl cam garantisi ve 3-5 iş gününde teslimat." />
+  <meta property="og:type" content="website" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -168,11 +169,18 @@
       <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
     </select>
   </div>
-  <div class="categories" id="categoryBar"><button class="cat-btn active" onclick="filterProducts('all')">Tümü</button><button class="cat-btn " onclick="filterProducts('luks')">Lüks Serisi (6 mm)</button><button class="cat-btn " onclick="filterProducts('gold')">Gold &amp; Bronz</button><button class="cat-btn " onclick="filterProducts('siyah')">Siyah Duş Kabinleri</button><button class="cat-btn " onclick="filterProducts('krom')">Krom Duş Kabinleri</button><button class="cat-btn " onclick="filterProducts('katlanir')">Katlanır Sistemler</button></div>
+  <div class="categories" id="categoryBar">
+    <button class="cat-btn active" onclick="filterProducts('all')">Tümü</button>
+    <button class="cat-btn" onclick="filterProducts('luks')">Lüks Serisi (6 mm)</button>
+    <button class="cat-btn" onclick="filterProducts('gold')">Gold &amp; Bronz</button>
+    <button class="cat-btn" onclick="filterProducts('siyah')">Siyah Duş Kabinleri</button>
+    <button class="cat-btn" onclick="filterProducts('krom')">Krom Duş Kabinleri</button>
+    <button class="cat-btn" onclick="filterProducts('katlanir')">Katlanır Sistemler</button>
+  </div>
   <div class="container">
     <div class="delivery-notice" id="deliveryBoxText">📍 Teslimat &amp; Üretim Bilgisi: Tüm ürünlerimiz banyonuza özel ölçüde üretilir ve 3-5 iş günü içinde teslim edilir. Konya Merkez (Selçuklu, Meram, Karatay) teslimatı ÜCRETSİZDİR.</div>
     <div class="grid" id="productGrid"></div>
-    <div class="trust-grid" id="trustGrid"><div class="trust-item">📐 Özel Ölçü İmalat</div><div class="trust-item">⏱️ 3-5 İş Gününde Teslimat</div><div class="trust-item">🛡️ 2 Yıl Cam Garantisi</div><div class="trust-item">🚚 Konya Merkez Ücretsiz Teslimat</div></div>
+    <div class="trust-grid" id="trustGrid"></div>
   </div>
   <footer>
     <p><strong id="footerTitleText">Akyol Duşakabin - Konya</strong></p>
@@ -210,8 +218,8 @@
       </div>
       <div class="admin-section">
         <div class="form-group">
-          <label>Sipariş Numaranız, Telefon Numaranız veya Adınız Soyadınız (Örn: SIP-20261209-1234, 05XX XXX XX XX veya Ahmet Akyol):</label>
-          <input type="text" id="trackOrderInput" placeholder="Sipariş kodu, telefon veya ad soyad yazınız...">
+          <label id="trackOrderLabel">Sorgulamak için isim soyisim veya telefon veya sipariş numarası birini yazınız.</label>
+          <input type="text" id="trackOrderInput" placeholder="İsim soyisim, telefon veya sipariş numarası...">
         </div>
         <button type="button" class="btn-sm btn-primary" style="width:100%;padding:10px" onclick="searchOrderStatus()">🔍 Sipariş Durumunu Sorgula</button>
         <div id="trackOrderResult" style="margin-top:12px"></div>
@@ -285,6 +293,7 @@
         <div class="form-group"><label>Ana Vitrin Alt Açıklaması:</label><textarea id="admHeroSub" rows="2"></textarea><button type="button" class="field-copy-btn" onclick="copyFieldVal('admHeroSub',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Teslimat &amp; Üretim Bilgi Kutusu:</label><textarea id="admDeliveryBox" rows="2"></textarea><button type="button" class="field-copy-btn" onclick="copyFieldVal('admDeliveryBox',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Ürün Kartı Teslimat Süresi Rozeti:</label><input type="text" id="admDeliveryBadge"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admDeliveryBadge',this)">📋 Kopyala</button></div>
+        <div class="form-group"><label>Sipariş Sorgulama Metni:</label><input type="text" id="admTrackPrompt"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admTrackPrompt',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Alt Bilgi Kutusu 1 (Özel Ölçü):</label><input type="text" id="admTrust1"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admTrust1',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Alt Bilgi Kutusu 2 (Teslimat Süresi):</label><input type="text" id="admTrust2"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admTrust2',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Alt Bilgi Kutusu 3 (Garanti):</label><input type="text" id="admTrust3"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admTrust3',this)">📋 Kopyala</button></div>
@@ -317,16 +326,16 @@
           <button class="btn-sm btn-primary" onclick="addCategory()">+ Ekle</button>
         </div>
         <button type="button" class="field-copy-btn" style="margin-bottom:8px" onclick="copyFieldVal('newCatName',this)">📋 Kategori Kutusunu Kopyala</button>
-        <div id="adminCatList"><div class="list-item"><span>Lüks Serisi (6 mm)</span><button class="btn-sm btn-danger" onclick="deleteCategory('luks')">Sil</button></div><div class="list-item"><span>Gold &amp; Bronz</span><button class="btn-sm btn-danger" onclick="deleteCategory('gold')">Sil</button></div><div class="list-item"><span>Siyah Duş Kabinleri</span><button class="btn-sm btn-danger" onclick="deleteCategory('siyah')">Sil</button></div><div class="list-item"><span>Krom Duş Kabinleri</span><button class="btn-sm btn-danger" onclick="deleteCategory('krom')">Sil</button></div><div class="list-item"><span>Katlanır Sistemler</span><button class="btn-sm btn-danger" onclick="deleteCategory('katlanir')">Sil</button></div></div>
+        <div id="adminCatList"></div>
       </div>
 
       <div class="admin-section" id="productFormBox">
         <h3 id="formModeTitle">3. Yeni Ürün Ekle</h3>
-        <div id="editModeBanner" class="edit-mode-banner" style="display: none;">✏️ Şu an mevcut bir ürünü düzenliyorsunuz. Vazgeçip yeni ürün eklemek için "İptal" butonuna basın.</div>
+        <div id="editModeBanner" class="edit-mode-banner">✏️ Şu an mevcut bir ürünü düzenliyorsunuz. Vazgeçip yeni ürün eklemek için "İptal" butonuna basın.</div>
         <input type="hidden" id="editProdId" value="">
         <div class="admin-card-preview-wrap">
           <div class="admin-card-preview-label"><span>🖼️ Vitrin Kartı Görünümü &amp; Canlı Fiyat/İndirim Önizleme</span><small style="color:#555;font-weight:600">Ana sayfa kart düzeni</small></div>
-          <div id="admLiveCardPreview" class="admin-preview-card"><div class="card" style="position:relative"><span class="shipping-badge">⏱️ 3-5 İş Gününde Teslimat</span><div class="img-wrap"><div class="card-img">Örnek Duşakabin Modeli</div></div><div class="card-body"><div class="card-title">Örnek Duşakabin Modeli</div><ul class="specs"><li>6 mm Şişecam Temperli Desenli Cam</li><li>Parlak Krom Saf Alüminyum Profil</li><li>Köşe Girişli Çift Sürgülü Sistem</li></ul><div class="price-box"><span class="current-price">8.000 TL</span></div><div class="form-group"><label>Ölçü Seçiniz:</label><select disabled=""><option>80x80 cm - 0 TL</option><option>90x90 cm - 0 TL</option><option>100x100 cm - 0 TL</option></select></div><div class="baza-box" style="margin-bottom:8px;cursor:default"><span>Baza Altı İstiyorum (+1.000 TL)</span></div><div class="montaj-box" style="margin-bottom:0;cursor:default"><span>Montaj Hizmeti İstiyorum (+1.000 TL)</span></div></div></div></div>
+          <div id="admLiveCardPreview" class="admin-preview-card"></div>
         </div>
         <div class="two-col">
           <div class="form-group"><label>İndirim Etiketi (Otomatik Senkron):</label><input type="text" id="newDiscount" class="badge-input-red" placeholder="-%30 İndirim" oninput="syncDiscountFromBadgeText()"><button type="button" class="field-copy-btn" onclick="copyFieldVal('newDiscount',this)">📋 Kopyala</button></div>
@@ -342,7 +351,7 @@
             </div>
           </div>
         </div>
-        <div class="form-group"><label>Kategori Seçin:</label><select id="newCat" onchange="refreshAdminLivePreview()"><option value="luks">Lüks Serisi (6 mm)</option><option value="gold">Gold &amp; Bronz</option><option value="siyah">Siyah Duş Kabinleri</option><option value="krom">Krom Duş Kabinleri</option><option value="katlanir">Katlanır Sistemler</option></select></div>
+        <div class="form-group"><label>Kategori Seçin:</label><select id="newCat" onchange="refreshAdminLivePreview()"></select></div>
         <div class="form-group">
           <label>Ürün Kodu (İsteğe Bağlı - Kendiniz Yazabilir veya Otomatik Üretebilirsiniz):</label>
           <div class="code-input-row">
@@ -366,13 +375,13 @@
         <div style="margin-bottom:9px">
           <span class="detail-link" style="margin:0" onclick="toggleExtraFields()">Teknik Özellikler, Garanti &amp; Teslimat Süresi Düzenle</span>
         </div>
-        <div class="extra-box" id="extraProdFields" style="display: none;">
+        <div class="extra-box" id="extraProdFields">
           <div class="form-group"><label>Ek Kısa Özellikler (Virgülle ayırın):</label><input type="text" id="newSpecsExtraInput" placeholder="Örn: Su Sızdırmaz Conta, Paslanmaz Rulman" oninput="document.getElementById('newSpecsExtra').value=this.value;refreshAdminLivePreview()"><button type="button" class="field-copy-btn" onclick="copyFieldVal('newSpecsExtraInput',this)">📋 Kopyala</button></div>
           <div class="form-group"><label>Detaylı Teknik Açıklama:</label><textarea id="newDesc" rows="3">1. sınıf Şişecam temperli güvenlik camı ve paslanmaz alüminyum profillerden Konya tesislerimizde ölçünüze özel üretilmektedir.</textarea><button type="button" class="field-copy-btn" onclick="copyFieldVal('newDesc',this)">📋 Kopyala</button></div>
         </div>
         <div class="price-triple-row">
           <div class="form-group"><label>Net Satış Fiyatı (TL):</label><input type="text" id="newBasePrice" placeholder="10.000" oninput="onNetPriceInput()"><button type="button" class="field-copy-btn" onclick="copyFieldVal('newBasePrice',this)">📋 Kopyala</button></div>
-          <div class="form-group"><label>İndirim Oranı (%1-%100):</label><select id="newDiscountRate" onchange="recalcOldPriceFromNetAndRate()"><option value="0">İndirim Yok (%0)</option><option value="1">%1 İndirim</option><option value="2">%2 İndirim</option><option value="3">%3 İndirim</option><option value="4">%4 İndirim</option><option value="5">%5 İndirim</option><option value="6">%6 İndirim</option><option value="7">%7 İndirim</option><option value="8">%8 İndirim</option><option value="9">%9 İndirim</option><option value="10">%10 İndirim</option><option value="11">%11 İndirim</option><option value="12">%12 İndirim</option><option value="13">%13 İndirim</option><option value="14">%14 İndirim</option><option value="15">%15 İndirim</option><option value="16">%16 İndirim</option><option value="17">%17 İndirim</option><option value="18">%18 İndirim</option><option value="19">%19 İndirim</option><option value="20">%20 İndirim</option><option value="21">%21 İndirim</option><option value="22">%22 İndirim</option><option value="23">%23 İndirim</option><option value="24">%24 İndirim</option><option value="25">%25 İndirim</option><option value="26">%26 İndirim</option><option value="27">%27 İndirim</option><option value="28">%28 İndirim</option><option value="29">%29 İndirim</option><option value="30">%30 İndirim</option><option value="31">%31 İndirim</option><option value="32">%32 İndirim</option><option value="33">%33 İndirim</option><option value="34">%34 İndirim</option><option value="35">%35 İndirim</option><option value="36">%36 İndirim</option><option value="37">%37 İndirim</option><option value="38">%38 İndirim</option><option value="39">%39 İndirim</option><option value="40">%40 İndirim</option><option value="41">%41 İndirim</option><option value="42">%42 İndirim</option><option value="43">%43 İndirim</option><option value="44">%44 İndirim</option><option value="45">%45 İndirim</option><option value="46">%46 İndirim</option><option value="47">%47 İndirim</option><option value="48">%48 İndirim</option><option value="49">%49 İndirim</option><option value="50">%50 İndirim</option><option value="51">%51 İndirim</option><option value="52">%52 İndirim</option><option value="53">%53 İndirim</option><option value="54">%54 İndirim</option><option value="55">%55 İndirim</option><option value="56">%56 İndirim</option><option value="57">%57 İndirim</option><option value="58">%58 İndirim</option><option value="59">%59 İndirim</option><option value="60">%60 İndirim</option><option value="61">%61 İndirim</option><option value="62">%62 İndirim</option><option value="63">%63 İndirim</option><option value="64">%64 İndirim</option><option value="65">%65 İndirim</option><option value="66">%66 İndirim</option><option value="67">%67 İndirim</option><option value="68">%68 İndirim</option><option value="69">%69 İndirim</option><option value="70">%70 İndirim</option><option value="71">%71 İndirim</option><option value="72">%72 İndirim</option><option value="73">%73 İndirim</option><option value="74">%74 İndirim</option><option value="75">%75 İndirim</option><option value="76">%76 İndirim</option><option value="77">%77 İndirim</option><option value="78">%78 İndirim</option><option value="79">%79 İndirim</option><option value="80">%80 İndirim</option><option value="81">%81 İndirim</option><option value="82">%82 İndirim</option><option value="83">%83 İndirim</option><option value="84">%84 İndirim</option><option value="85">%85 İndirim</option><option value="86">%86 İndirim</option><option value="87">%87 İndirim</option><option value="88">%88 İndirim</option><option value="89">%89 İndirim</option><option value="90">%90 İndirim</option><option value="91">%91 İndirim</option><option value="92">%92 İndirim</option><option value="93">%93 İndirim</option><option value="94">%94 İndirim</option><option value="95">%95 İndirim</option><option value="96">%96 İndirim</option><option value="97">%97 İndirim</option><option value="98">%98 İndirim</option><option value="99">%99 İndirim</option><option value="100">%100 İndirim</option></select></div>
+          <div class="form-group"><label>İndirim Oranı (%1-%100):</label><select id="newDiscountRate" onchange="recalcOldPriceFromNetAndRate()"></select></div>
           <button type="button" class="calc-reset-btn" onclick="recalcOldPriceFromNetAndRate()">⚡ Hesapla / Sıfırla</button>
         </div>
         <div class="two-col">
@@ -432,7 +441,7 @@
           <h3 style="margin:0">4. Mevcut Ürünler</h3>
           <button type="button" class="btn-sm btn-warn" onclick="assignMissingCodesToAll()">🏷️ Kodu Olmayanlara Otomatik Kod Ver</button>
         </div>
-        <div id="adminProductList"><div class="list-item"><div class="prod-row-left"><div class="prod-row-noimg">GÖRSEL</div><span><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:800;margin-right:5px">AKY-101</span><strong>Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin</strong> (8.000 TL | Baza: 1.000 TL | Montaj: 1.000 TL)</span></div><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(1)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(1)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(1)">Sil</button></div></div><div class="list-item"><div class="prod-row-left"><div class="prod-row-noimg">GÖRSEL</div><span><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:800;margin-right:5px">AKY-102</span><strong>Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</strong> (9.200 TL | Baza: 1.000 TL | Montaj: 1.000 TL)</span></div><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(2)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(2)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(2)">Sil</button></div></div><div class="list-item"><div class="prod-row-left"><div class="prod-row-noimg">GÖRSEL</div><span><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:800;margin-right:5px">AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (7.500 TL | Baza: 1.000 TL | Montaj: 1.000 TL)</span></div><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(3)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(3)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(3)">Sil</button></div></div></div>
+        <div id="adminProductList"></div>
       </div>
 
       <div class="admin-section">
@@ -441,42 +450,22 @@
           <button type="button" class="btn-sm btn-primary" onclick="syncOrdersFromBackend(true)">🔄 Canlı Durumları Çek</button>
         </div>
         <div style="font-size:12px;color:#555;margin-bottom:8px">Siparişler <b>Ödeme Bekleniyor</b>, <b>Üretimde</b>, <b>Yola Çıktı</b> ve <b>Teslim Edildi</b> durumlarıyla yönetilir. Durum değiştiğinde Google Apps Script ile senkronize edilir ve alttaki <b>"Değişiklikleri Canlı Siteye Kaydet"</b> butonuna basabilirsiniz.</div>
-        <div id="adminOrdersList"><div class="order-card">
-          <div class="order-card-head">
-            <div><strong>SIP-20261209-8806</strong> • Ahmet Akyol (05326532803) <span class="status-pill">Teslim Edildi</span><br><small>09.12.2026 23:28:39 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>7.500 TL</b></small></div>
-            <button type="button" class="btn-sm btn-danger" onclick="deleteAdminOrder(0)">Sil</button>
-          </div>
-          <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> Konya</div>
-          <div class="order-item-row"><div class="order-noimg">GÖRSEL YOK</div><div><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-weight:800;margin-right:4px">Kod: AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (1 Adet)<br><small>Ölçü: 80x80 cm | Cam: Şeffaf Cam | Tutar: 7.500 TL</small></div></div>
-          <div class="two-col" style="margin-top:8px">
-            <select onchange="updateAdminOrderStatus(0, this.value)"><option value="Ödeme Bekleniyor">Ödeme Bekleniyor</option><option value="Üretimde">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi" selected="">Teslim Edildi</option></select>
-            <input type="text" value="" placeholder="Müşteriye takip notu ekle..." onchange="updateAdminOrderNote(0, this.value)">
-          </div>
-        </div><div class="order-card">
-          <div class="order-card-head">
-            <div><strong>SIP-20261209-8627</strong> • Ahmet akyol (05326532803) <span class="status-pill">Teslim Edildi</span><br><small>09.12.2026 22:39:28 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>7.500 TL</b></small></div>
-            <button type="button" class="btn-sm btn-danger" onclick="deleteAdminOrder(1)">Sil</button>
-          </div>
-          <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> konya</div>
-          <div class="order-item-row"><div class="order-noimg">GÖRSEL YOK</div><div><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-weight:800;margin-right:4px">Kod: AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (1 Adet)<br><small>Ölçü: 80x80 cm | Cam: Şeffaf Cam | Tutar: 7.500 TL</small></div></div>
-          <div class="two-col" style="margin-top:8px">
-            <select onchange="updateAdminOrderStatus(1, this.value)"><option value="Ödeme Bekleniyor">Ödeme Bekleniyor</option><option value="Üretimde">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi" selected="">Teslim Edildi</option></select>
-            <input type="text" value="" placeholder="Müşteriye takip notu ekle..." onchange="updateAdminOrderNote(1, this.value)">
-          </div>
-        </div></div>
+        <div id="adminOrdersList"></div>
       </div>
 
       <div class="admin-section">
         <h3>6. Tek Tuşla Canlı Yayınla (GitHub Sitesine Girmeden Kaydet)</h3>
-        <div id="publishSummaryBox" class="publish-summary-box">📊 Kontrol Özeti: <strong>3</strong> kayıtlı ürün • <strong>5</strong> kategori • <strong>2</strong> sipariş<br>Durum: Yeni Ekleme / Liste Hazır</div>
+        <div id="publishSummaryBox" class="publish-summary-box"></div>
         <div class="form-group"><label>GitHub Yayın Anahtarı (Bir kez girmeniz yeterlidir):</label><input type="password" id="ghToken" placeholder="ghp_... ile başlayan anahtarı yapıştırın"><button type="button" class="field-copy-btn" onclick="copyFieldVal('ghToken',this)">📋 Kopyala</button></div>
         <button type="button" class="btn-success" id="publishBtn" onclick="publishToGitHub()">🚀 Değişiklikleri Canlı Siteye Kaydet</button>
-        <div id="publishStatus" style="margin-top: 10px; font-weight: 700; font-size: 13px; text-align: center; color: rgb(51, 51, 51);"></div>
+        <div id="publishStatus" style="margin-top:10px;font-weight:700;font-size:13px;text-align:center"></div>
       </div>
     </div>
   </div>
 
-  <script id="site-data" type="application/json">{
+  <script id="site-data" type="application/json">
+    
+{
   "password": "Aky258080-",
   "logoMain": "AKYOL",
   "logoSub": "DUŞAKABİN",
@@ -485,6 +474,7 @@
   "heroSub": "Selçuklu, Meram ve Karatay ilçelerine ÜCRETSİZ teslimat! Banyonuzun ölçüsüne özel imalat ve 3-5 iş günü içinde profesyonel montaj.",
   "deliveryBox": "📍 Teslimat & Üretim Bilgisi: Tüm ürünlerimiz banyonuza özel ölçüde üretilir ve 3-5 iş günü içinde teslim edilir. Konya Merkez (Selçuklu, Meram, Karatay) teslimatı ÜCRETSİZDİR.",
   "deliveryBadge": "⏱️ 3-5 İş Gününde Teslimat",
+  "trackPrompt": "Sorgulamak için isim soyisim veya telefon veya sipariş numarası birini yazınız.",
   "warrantyText": "• Tüm duşakabin ve cam sistemlerimiz üretim ve temper hatalarına karşı 2 YIL Akyol Duşakabin garantisi altındadır.\n• 1. sınıf Şişecam temperli güvenlik camı kullanılmaktadır.",
   "deliveryTabText": "• Tahmini Teslimat Süresi: Sipariş onayından itibaren 3-5 iş günü içinde ölçünüze özel üretilip teslim edilir.\n• Konya Merkez ilçeleri (Selçuklu, Meram, Karatay) için teslimat ÜCRETSİZDİR.\n• Montaj hizmeti seçildiğinde uzman ekibimiz teslimat günü kurulumu tamamlar.",
   "footerTitle": "Akyol Duşakabin - Konya",
@@ -664,64 +654,7 @@
       "showBaza": true
     }
   ],
-  "orders": [
-    {
-      "orderNo": "SIP-20261209-8806",
-      "date": "09.12.2026 23:28:39",
-      "customerName": "Ahmet Akyol",
-      "customerPhone": "05326532803",
-      "district": "Selçuklu",
-      "address": "Konya",
-      "productSummary": "[Kod: AKY-103] Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190 (80x80 cm | Cam: Şeffaf Cam, 1 Adet)",
-      "payment": "Kredi Kartı (Link ile Ödeme)",
-      "total": 7500,
-      "status": "Teslim Edildi",
-      "note": "",
-      "items": [
-        {
-          "code": "AKY-103",
-          "title": "Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190",
-          "image": "",
-          "size": "80x80 cm",
-          "glass": "Şeffaf Cam",
-          "baza": "Hayır (Bazasız)",
-          "montaj": "Hayır",
-          "qty": 1,
-          "lineTotal": 7500
-        }
-      ],
-      "siparisNo": "SIP-20261209-8806",
-      "durum": "Teslim Edildi"
-    },
-    {
-      "orderNo": "SIP-20261209-8627",
-      "date": "09.12.2026 22:39:28",
-      "customerName": "Ahmet akyol",
-      "customerPhone": "05326532803",
-      "district": "Selçuklu",
-      "address": "konya",
-      "productSummary": "[Kod: AKY-103] Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190 (80x80 cm | Cam: Şeffaf Cam, 1 Adet)",
-      "payment": "Kredi Kartı (Link ile Ödeme)",
-      "total": 7500,
-      "status": "Teslim Edildi",
-      "note": "",
-      "items": [
-        {
-          "code": "AKY-103",
-          "title": "Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190",
-          "image": "",
-          "size": "80x80 cm",
-          "glass": "Şeffaf Cam",
-          "baza": "Hayır (Bazasız)",
-          "montaj": "Hayır",
-          "qty": 1,
-          "lineTotal": 7500
-        }
-      ],
-      "siparisNo": "SIP-20261209-8627",
-      "durum": "Teslim Edildi"
-    }
-  ],
+  "orders": [],
   "seoTitle": "Akyol Duşakabin - Konya | Özel Ölçü Duşakabin, Karolajlı & Mika Duşakabin",
   "seoDescription": "Konya'da özel ölçü üretim duşakabin, karolajlı duşakabin ve mika duşakabin sistemleri. Selçuklu, Meram ve Karatay ücretsiz teslimat, temperli cam ve profesyonel montaj.",
   "seoKeywords": "Duşakabin Konya, karolajlı duşakabin, Mika duşakabin, Konya özel ölçü duşakabin, Selçuklu duşakabin, Meram duşakabin, Karatay duşakabin, 6 mm temperli cam duşakabin, Şişecam duşakabin, duşakabin montajı Konya",
@@ -733,7 +666,9 @@
     "🛡️ 2 Yıl Cam Garantisi",
     "🚚 Konya Merkez Ücretsiz Teslimat"
   ]
-}</script>
+}
+  
+  </script>
 
   <script>
     const APPS_SCRIPT_URL = "https://snowy-unit-9ccd.konyaakyoldusakanin.workers.dev";
@@ -1316,6 +1251,8 @@
       document.getElementById('heroTitleText').textContent = siteData.heroTitle || '';
       document.getElementById('heroSubText').textContent = siteData.heroSub || '';
       document.getElementById('deliveryBoxText').textContent = siteData.deliveryBox || '';
+      const trackLbl = document.getElementById('trackOrderLabel');
+      if (trackLbl) trackLbl.textContent = (siteData.trackPrompt && String(siteData.trackPrompt).trim()) || 'Sorgulamak için isim soyisim veya telefon veya sipariş numarası birini yazınız.';
       document.getElementById('footerTitleText').textContent = siteData.footerTitle || '';
       document.getElementById('footerSubText').textContent = siteData.footerSub || '';
 
@@ -1916,6 +1853,8 @@
     }
 
     function openTrackModal() {
+      const trackLbl = document.getElementById('trackOrderLabel');
+      if (trackLbl) trackLbl.textContent = (siteData.trackPrompt && String(siteData.trackPrompt).trim()) || 'Sorgulamak için isim soyisim veya telefon veya sipariş numarası birini yazınız.';
       document.getElementById('trackOrderInput').value = '';
       document.getElementById('trackOrderResult').innerHTML = '';
       document.getElementById('trackModal').style.display = 'block';
@@ -1945,7 +1884,8 @@
       const q = (document.getElementById('trackOrderInput').value || '').trim();
       const resBox = document.getElementById('trackOrderResult');
       if (!q) {
-        resBox.innerHTML = '<div style="color:#e74c3c;font-weight:700;font-size:13px">Lütfen sipariş numaranızı, telefon numaranızı veya adınızı soyadınızı yazınız.</div>';
+        const emptyMsg = (siteData.trackPrompt && String(siteData.trackPrompt).trim()) || 'Sorgulamak için isim soyisim veya telefon veya sipariş numarası birini yazınız.';
+        resBox.innerHTML = '<div style="color:#e74c3c;font-weight:700;font-size:13px">' + emptyMsg.replace(/</g, '&lt;') + '</div>';
         return;
       }
       resBox.innerHTML = '<div style="font-size:12px;color:#555;padding:6px 0">⏳ Canlı sipariş durumu sunucudan sorgulanıyor...</div>';
@@ -2087,6 +2027,7 @@
       document.getElementById('admHeroSub').value = siteData.heroSub || '';
       document.getElementById('admDeliveryBox').value = siteData.deliveryBox || '';
       document.getElementById('admDeliveryBadge').value = siteData.deliveryBadge || '';
+      document.getElementById('admTrackPrompt').value = (siteData.trackPrompt && String(siteData.trackPrompt).trim()) || 'Sorgulamak için isim soyisim veya telefon veya sipariş numarası birini yazınız.';
       const tArr = Array.isArray(siteData.trustItems) ? siteData.trustItems : [];
       document.getElementById('admTrust1').value = tArr[0] || '📐 Özel Ölçü İmalat';
       document.getElementById('admTrust2').value = tArr[1] || '⏱️ 3-5 İş Gününde Teslimat';
@@ -2143,6 +2084,7 @@
       siteData.heroSub = document.getElementById('admHeroSub').value.trim();
       siteData.deliveryBox = document.getElementById('admDeliveryBox').value.trim();
       siteData.deliveryBadge = document.getElementById('admDeliveryBadge').value.trim();
+      siteData.trackPrompt = (document.getElementById('admTrackPrompt')?.value || '').trim() || 'Sorgulamak için isim soyisim veya telefon veya sipariş numarası birini yazınız.';
       siteData.trustItems = [
         (document.getElementById('admTrust1')?.value || '').trim() || '📐 Özel Ölçü İmalat',
         (document.getElementById('admTrust2')?.value || '').trim() || '⏱️ 3-5 İş Gününde Teslimat',
@@ -2725,7 +2667,5 @@
     renderSite();
     syncOrdersFromBackend(false);
   </script>
-
-
-
-</body></html>
+</body>
+</html>
