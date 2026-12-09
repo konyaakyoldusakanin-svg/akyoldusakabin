@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="tr"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Akyol Duşakabin - Konya | Özel Ölçü Duşakabin, Karolajlı &amp; Mika Duşakabin</title>
-  <meta name="description" content="Konya'da özel ölçü üretim duşakabin, karolajlı duşakabin ve mika duşakabin sistemleri. Selçuklu, Meram ve Karatay ücretsiz teslimat, temperli cam ve profesyonel montaj.">
-  <meta name="keywords" content="Duşakabin Konya, karolajlı duşakabin, Mika duşakabin, Konya özel ölçü duşakabin, Selçuklu duşakabin, Meram duşakabin, Karatay duşakabin, 6 mm temperli cam duşakabin, Şişecam duşakabin, duşakabin montajı Konya">
-  <meta name="robots" content="index, follow">
-  <meta property="og:title" content="Akyol Duşakabin - Konya | Özel Ölçü Duşakabin, Karolajlı &amp; Mika Duşakabin">
-  <meta property="og:description" content="Konya geneli özel ölçü üretim duşakabin, karolajlı duşakabin, mika duşakabin, 2 yıl cam garantisi ve 3-5 iş gününde teslimat.">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Konya'da özel ölçü üretim duşakabin, karolajlı duşakabin ve mika duşakabin sistemleri. Selçuklu, Meram ve Karatay ücretsiz teslimat, temperli cam ve profesyonel montaj." />
+  <meta name="keywords" content="Duşakabin Konya, karolajlı duşakabin, Mika duşakabin, Konya özel ölçü duşakabin, Selçuklu duşakabin, Meram duşakabin, Karatay duşakabin, 6 mm temperli cam duşakabin, Şişecam duşakabin, duşakabin montajı Konya" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Akyol Duşakabin - Konya | Özel Ölçü Duşakabin, Karolajlı &amp; Mika Duşakabin" />
+  <meta property="og:description" content="Konya geneli özel ölçü üretim duşakabin, karolajlı duşakabin, mika duşakabin, 2 yıl cam garantisi ve 3-5 iş gününde teslimat." />
+  <meta property="og:type" content="website" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -168,11 +169,18 @@
       <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
     </select>
   </div>
-  <div class="categories" id="categoryBar"><button class="cat-btn active" onclick="filterProducts('all')">Tümü</button><button class="cat-btn " onclick="filterProducts('luks')">Lüks Serisi (6 mm)</button><button class="cat-btn " onclick="filterProducts('gold')">Gold &amp; Bronz</button><button class="cat-btn " onclick="filterProducts('siyah')">Siyah Duş Kabinleri</button><button class="cat-btn " onclick="filterProducts('krom')">Krom Duş Kabinleri</button><button class="cat-btn " onclick="filterProducts('katlanir')">Katlanır Sistemler</button></div>
+  <div class="categories" id="categoryBar">
+    <button class="cat-btn active" onclick="filterProducts('all')">Tümü</button>
+    <button class="cat-btn" onclick="filterProducts('luks')">Lüks Serisi (6 mm)</button>
+    <button class="cat-btn" onclick="filterProducts('gold')">Gold &amp; Bronz</button>
+    <button class="cat-btn" onclick="filterProducts('siyah')">Siyah Duş Kabinleri</button>
+    <button class="cat-btn" onclick="filterProducts('krom')">Krom Duş Kabinleri</button>
+    <button class="cat-btn" onclick="filterProducts('katlanir')">Katlanır Sistemler</button>
+  </div>
   <div class="container">
     <div class="delivery-notice" id="deliveryBoxText">📍 Teslimat &amp; Üretim Bilgisi: Tüm ürünlerimiz banyonuza özel ölçüde üretilir ve 3-5 iş günü içinde teslim edilir. Konya Merkez (Selçuklu, Meram, Karatay) teslimatı ÜCRETSİZDİR.</div>
     <div class="grid" id="productGrid"></div>
-    <div class="trust-grid" id="trustGrid"><div class="trust-item">📐 Özel Ölçü İmalat</div><div class="trust-item">⏱️ 3-5 İş Gününde Teslimat</div><div class="trust-item">🛡️ 2 Yıl Cam Garantisi</div><div class="trust-item">🚚 Konya Merkez Ücretsiz Teslimat</div></div>
+    <div class="trust-grid" id="trustGrid"></div>
   </div>
   <footer>
     <p><strong id="footerTitleText">Akyol Duşakabin - Konya</strong></p>
@@ -214,7 +222,7 @@
           <input type="text" id="trackOrderInput" placeholder="Sipariş kodu veya telefon numaranızı yazınız...">
         </div>
         <button type="button" class="btn-sm btn-primary" style="width:100%;padding:10px" onclick="searchOrderStatus()">🔍 Sipariş Durumunu Sorgula</button>
-        <div id="trackOrderResult" style="margin-top:12px"><div style="background:#fff3cd;border:1px solid #ffc107;padding:10px;border-radius:6px;font-size:13px;color:#664d03">Bu sipariş kodu veya telefon numarasına ait aktif kayıt bulunamadı. Siparişinizi yeni verdiyseniz WhatsApp üzerinden bilgi alabilirsiniz.</div></div>
+        <div id="trackOrderResult" style="margin-top:12px"></div>
       </div>
     </div>
   </div>
@@ -302,7 +310,7 @@
         <div class="form-group"><label>IBAN Numarası:</label><input type="text" id="admIbanNo" placeholder="TR00 0000 0000 0000 0000 0000 00"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admIbanNo',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Telegram Bot Token:</label><input type="text" id="admTgToken"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admTgToken',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Telegram Chat ID:</label><input type="text" id="admTgChat"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admTgChat',this)">📋 Kopyala</button></div>
-        <div class="form-group"><label>Apps Script Web App URL:</label><input type="text" id="admAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admAppsScriptUrl',this)" data-orig-text="📋 Kopyala">📋 Kopyala</button></div>
+        <div class="form-group"><label>Apps Script Web App URL:</label><input type="text" id="admAppsScriptUrl" placeholder="https://snowy-unit-9ccd.konyaakyoldusakanin.workers.dev"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admAppsScriptUrl',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Yönetici Şifresi:</label><input type="text" id="admPass"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admPass',this)">📋 Kopyala</button></div>
         <div class="btn-group">
           <button class="btn-sm btn-primary" onclick="saveSettings()">Ayarları Uygula</button>
@@ -317,16 +325,16 @@
           <button class="btn-sm btn-primary" onclick="addCategory()">+ Ekle</button>
         </div>
         <button type="button" class="field-copy-btn" style="margin-bottom:8px" onclick="copyFieldVal('newCatName',this)">📋 Kategori Kutusunu Kopyala</button>
-        <div id="adminCatList"><div class="list-item"><span>Lüks Serisi (6 mm)</span><button class="btn-sm btn-danger" onclick="deleteCategory('luks')">Sil</button></div><div class="list-item"><span>Gold &amp; Bronz</span><button class="btn-sm btn-danger" onclick="deleteCategory('gold')">Sil</button></div><div class="list-item"><span>Siyah Duş Kabinleri</span><button class="btn-sm btn-danger" onclick="deleteCategory('siyah')">Sil</button></div><div class="list-item"><span>Krom Duş Kabinleri</span><button class="btn-sm btn-danger" onclick="deleteCategory('krom')">Sil</button></div><div class="list-item"><span>Katlanır Sistemler</span><button class="btn-sm btn-danger" onclick="deleteCategory('katlanir')">Sil</button></div></div>
+        <div id="adminCatList"></div>
       </div>
 
       <div class="admin-section" id="productFormBox">
         <h3 id="formModeTitle">3. Yeni Ürün Ekle</h3>
-        <div id="editModeBanner" class="edit-mode-banner" style="display: none;">✏️ Şu an mevcut bir ürünü düzenliyorsunuz. Vazgeçip yeni ürün eklemek için "İptal" butonuna basın.</div>
+        <div id="editModeBanner" class="edit-mode-banner">✏️ Şu an mevcut bir ürünü düzenliyorsunuz. Vazgeçip yeni ürün eklemek için "İptal" butonuna basın.</div>
         <input type="hidden" id="editProdId" value="">
         <div class="admin-card-preview-wrap">
           <div class="admin-card-preview-label"><span>🖼️ Vitrin Kartı Görünümü &amp; Canlı Fiyat/İndirim Önizleme</span><small style="color:#555;font-weight:600">Ana sayfa kart düzeni</small></div>
-          <div id="admLiveCardPreview" class="admin-preview-card"><div class="card" style="position:relative"><span class="shipping-badge">⏱️ 3-5 İş Gününde Teslimat</span><div class="img-wrap"><div class="card-img">Örnek Duşakabin Modeli</div></div><div class="card-body"><div class="card-title">Örnek Duşakabin Modeli</div><ul class="specs"><li>6 mm Şişecam Temperli Desenli Cam</li><li>Parlak Krom Saf Alüminyum Profil</li><li>Köşe Girişli Çift Sürgülü Sistem</li></ul><div class="price-box"><span class="current-price">8.000 TL</span></div><div class="form-group"><label>Ölçü Seçiniz:</label><select disabled=""><option>80x80 cm - 0 TL</option><option>90x90 cm - 0 TL</option><option>100x100 cm - 0 TL</option></select></div><div class="baza-box" style="margin-bottom:8px;cursor:default"><span>Baza Altı İstiyorum (+1.000 TL)</span></div><div class="montaj-box" style="margin-bottom:0;cursor:default"><span>Montaj Hizmeti İstiyorum (+1.000 TL)</span></div></div></div></div>
+          <div id="admLiveCardPreview" class="admin-preview-card"></div>
         </div>
         <div class="two-col">
           <div class="form-group"><label>İndirim Etiketi (Otomatik Senkron):</label><input type="text" id="newDiscount" class="badge-input-red" placeholder="-%30 İndirim" oninput="syncDiscountFromBadgeText()"><button type="button" class="field-copy-btn" onclick="copyFieldVal('newDiscount',this)">📋 Kopyala</button></div>
@@ -342,7 +350,7 @@
             </div>
           </div>
         </div>
-        <div class="form-group"><label>Kategori Seçin:</label><select id="newCat" onchange="refreshAdminLivePreview()"><option value="luks">Lüks Serisi (6 mm)</option><option value="gold">Gold &amp; Bronz</option><option value="siyah">Siyah Duş Kabinleri</option><option value="krom">Krom Duş Kabinleri</option><option value="katlanir">Katlanır Sistemler</option></select></div>
+        <div class="form-group"><label>Kategori Seçin:</label><select id="newCat" onchange="refreshAdminLivePreview()"></select></div>
         <div class="form-group">
           <label>Ürün Kodu (İsteğe Bağlı - Kendiniz Yazabilir veya Otomatik Üretebilirsiniz):</label>
           <div class="code-input-row">
@@ -366,13 +374,13 @@
         <div style="margin-bottom:9px">
           <span class="detail-link" style="margin:0" onclick="toggleExtraFields()">Teknik Özellikler, Garanti &amp; Teslimat Süresi Düzenle</span>
         </div>
-        <div class="extra-box" id="extraProdFields" style="display: none;">
+        <div class="extra-box" id="extraProdFields">
           <div class="form-group"><label>Ek Kısa Özellikler (Virgülle ayırın):</label><input type="text" id="newSpecsExtraInput" placeholder="Örn: Su Sızdırmaz Conta, Paslanmaz Rulman" oninput="document.getElementById('newSpecsExtra').value=this.value;refreshAdminLivePreview()"><button type="button" class="field-copy-btn" onclick="copyFieldVal('newSpecsExtraInput',this)">📋 Kopyala</button></div>
           <div class="form-group"><label>Detaylı Teknik Açıklama:</label><textarea id="newDesc" rows="3">1. sınıf Şişecam temperli güvenlik camı ve paslanmaz alüminyum profillerden Konya tesislerimizde ölçünüze özel üretilmektedir.</textarea><button type="button" class="field-copy-btn" onclick="copyFieldVal('newDesc',this)">📋 Kopyala</button></div>
         </div>
         <div class="price-triple-row">
           <div class="form-group"><label>Net Satış Fiyatı (TL):</label><input type="text" id="newBasePrice" placeholder="10.000" oninput="onNetPriceInput()"><button type="button" class="field-copy-btn" onclick="copyFieldVal('newBasePrice',this)">📋 Kopyala</button></div>
-          <div class="form-group"><label>İndirim Oranı (%1-%100):</label><select id="newDiscountRate" onchange="recalcOldPriceFromNetAndRate()"><option value="0">İndirim Yok (%0)</option><option value="1">%1 İndirim</option><option value="2">%2 İndirim</option><option value="3">%3 İndirim</option><option value="4">%4 İndirim</option><option value="5">%5 İndirim</option><option value="6">%6 İndirim</option><option value="7">%7 İndirim</option><option value="8">%8 İndirim</option><option value="9">%9 İndirim</option><option value="10">%10 İndirim</option><option value="11">%11 İndirim</option><option value="12">%12 İndirim</option><option value="13">%13 İndirim</option><option value="14">%14 İndirim</option><option value="15">%15 İndirim</option><option value="16">%16 İndirim</option><option value="17">%17 İndirim</option><option value="18">%18 İndirim</option><option value="19">%19 İndirim</option><option value="20">%20 İndirim</option><option value="21">%21 İndirim</option><option value="22">%22 İndirim</option><option value="23">%23 İndirim</option><option value="24">%24 İndirim</option><option value="25">%25 İndirim</option><option value="26">%26 İndirim</option><option value="27">%27 İndirim</option><option value="28">%28 İndirim</option><option value="29">%29 İndirim</option><option value="30">%30 İndirim</option><option value="31">%31 İndirim</option><option value="32">%32 İndirim</option><option value="33">%33 İndirim</option><option value="34">%34 İndirim</option><option value="35">%35 İndirim</option><option value="36">%36 İndirim</option><option value="37">%37 İndirim</option><option value="38">%38 İndirim</option><option value="39">%39 İndirim</option><option value="40">%40 İndirim</option><option value="41">%41 İndirim</option><option value="42">%42 İndirim</option><option value="43">%43 İndirim</option><option value="44">%44 İndirim</option><option value="45">%45 İndirim</option><option value="46">%46 İndirim</option><option value="47">%47 İndirim</option><option value="48">%48 İndirim</option><option value="49">%49 İndirim</option><option value="50">%50 İndirim</option><option value="51">%51 İndirim</option><option value="52">%52 İndirim</option><option value="53">%53 İndirim</option><option value="54">%54 İndirim</option><option value="55">%55 İndirim</option><option value="56">%56 İndirim</option><option value="57">%57 İndirim</option><option value="58">%58 İndirim</option><option value="59">%59 İndirim</option><option value="60">%60 İndirim</option><option value="61">%61 İndirim</option><option value="62">%62 İndirim</option><option value="63">%63 İndirim</option><option value="64">%64 İndirim</option><option value="65">%65 İndirim</option><option value="66">%66 İndirim</option><option value="67">%67 İndirim</option><option value="68">%68 İndirim</option><option value="69">%69 İndirim</option><option value="70">%70 İndirim</option><option value="71">%71 İndirim</option><option value="72">%72 İndirim</option><option value="73">%73 İndirim</option><option value="74">%74 İndirim</option><option value="75">%75 İndirim</option><option value="76">%76 İndirim</option><option value="77">%77 İndirim</option><option value="78">%78 İndirim</option><option value="79">%79 İndirim</option><option value="80">%80 İndirim</option><option value="81">%81 İndirim</option><option value="82">%82 İndirim</option><option value="83">%83 İndirim</option><option value="84">%84 İndirim</option><option value="85">%85 İndirim</option><option value="86">%86 İndirim</option><option value="87">%87 İndirim</option><option value="88">%88 İndirim</option><option value="89">%89 İndirim</option><option value="90">%90 İndirim</option><option value="91">%91 İndirim</option><option value="92">%92 İndirim</option><option value="93">%93 İndirim</option><option value="94">%94 İndirim</option><option value="95">%95 İndirim</option><option value="96">%96 İndirim</option><option value="97">%97 İndirim</option><option value="98">%98 İndirim</option><option value="99">%99 İndirim</option><option value="100">%100 İndirim</option></select></div>
+          <div class="form-group"><label>İndirim Oranı (%1-%100):</label><select id="newDiscountRate" onchange="recalcOldPriceFromNetAndRate()"></select></div>
           <button type="button" class="calc-reset-btn" onclick="recalcOldPriceFromNetAndRate()">⚡ Hesapla / Sıfırla</button>
         </div>
         <div class="two-col">
@@ -432,7 +440,7 @@
           <h3 style="margin:0">4. Mevcut Ürünler</h3>
           <button type="button" class="btn-sm btn-warn" onclick="assignMissingCodesToAll()">🏷️ Kodu Olmayanlara Otomatik Kod Ver</button>
         </div>
-        <div id="adminProductList"><div class="list-item"><div class="prod-row-left"><div class="prod-row-noimg">GÖRSEL</div><span><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:800;margin-right:5px">AKY-101</span><strong>Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin</strong> (8.000 TL | Baza: 1.000 TL | Montaj: 1.000 TL)</span></div><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(1)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(1)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(1)">Sil</button></div></div><div class="list-item"><div class="prod-row-left"><div class="prod-row-noimg">GÖRSEL</div><span><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:800;margin-right:5px">AKY-102</span><strong>Gold Profil | 6 mm Temperli Kumlamalı Desen Duşakabin</strong> (9.200 TL | Baza: 1.000 TL | Montaj: 1.000 TL)</span></div><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(2)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(2)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(2)">Sil</button></div></div><div class="list-item"><div class="prod-row-left"><div class="prod-row-noimg">GÖRSEL</div><span><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:800;margin-right:5px">AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (7.500 TL | Baza: 1.000 TL | Montaj: 1.000 TL)</span></div><div class="btn-group"><button class="btn-sm btn-primary" onclick="cloneProduct(3)">Çoğalt</button><button class="btn-sm btn-warn" onclick="editProduct(3)">Düzenle</button><button class="btn-sm btn-danger" onclick="deleteProduct(3)">Sil</button></div></div></div>
+        <div id="adminProductList"></div>
       </div>
 
       <div class="admin-section">
@@ -441,20 +449,22 @@
           <button type="button" class="btn-sm btn-primary" onclick="syncOrdersFromBackend(true)">🔄 Canlı Durumları Çek</button>
         </div>
         <div style="font-size:12px;color:#555;margin-bottom:8px">Siparişler <b>Ödeme Bekleniyor</b>, <b>Üretimde</b>, <b>Yola Çıktı</b> ve <b>Teslim Edildi</b> durumlarıyla yönetilir. Durum değiştiğinde Google Apps Script ile senkronize edilir ve alttaki <b>"Değişiklikleri Canlı Siteye Kaydet"</b> butonuna basabilirsiniz.</div>
-        <div id="adminOrdersList"><div style="font-size:12px;color:#777;padding:8px 0">Henüz kayıtlı sipariş yok.</div></div>
+        <div id="adminOrdersList"></div>
       </div>
 
       <div class="admin-section">
         <h3>6. Tek Tuşla Canlı Yayınla (GitHub Sitesine Girmeden Kaydet)</h3>
-        <div id="publishSummaryBox" class="publish-summary-box">📊 Kontrol Özeti: <strong>3</strong> kayıtlı ürün • <strong>5</strong> kategori • <strong>0</strong> sipariş<br>Durum: Yeni Ekleme / Liste Hazır</div>
+        <div id="publishSummaryBox" class="publish-summary-box"></div>
         <div class="form-group"><label>GitHub Yayın Anahtarı (Bir kez girmeniz yeterlidir):</label><input type="password" id="ghToken" placeholder="ghp_... ile başlayan anahtarı yapıştırın"><button type="button" class="field-copy-btn" onclick="copyFieldVal('ghToken',this)">📋 Kopyala</button></div>
         <button type="button" class="btn-success" id="publishBtn" onclick="publishToGitHub()">🚀 Değişiklikleri Canlı Siteye Kaydet</button>
-        <div id="publishStatus" style="margin-top: 10px; font-weight: 700; font-size: 13px; text-align: center; color: rgb(51, 51, 51);"></div>
+        <div id="publishStatus" style="margin-top:10px;font-weight:700;font-size:13px;text-align:center"></div>
       </div>
     </div>
   </div>
 
-  <script id="site-data" type="application/json">{
+  <script id="site-data" type="application/json">
+    
+{
   "password": "Aky258080-",
   "logoMain": "AKYOL",
   "logoSub": "DUŞAKABİN",
@@ -653,12 +663,13 @@
     "⏱️ 3-5 İş Gününde Teslimat",
     "🛡️ 2 Yıl Cam Garantisi",
     "🚚 Konya Merkez Ücretsiz Teslimat"
-  ],
-  "ghBranch": "main"
-}</script>
+  ]
+}
+  
+  </script>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyF9a9-6h1nkfgojFsQUHQ-lXDGK8V-ydYn35D3KyGPGXXiPEMrojxXH5vYmaPueMEx/exec";
+    const APPS_SCRIPT_URL = "https://snowy-unit-9ccd.konyaakyoldusakanin.workers.dev";
     const CART_STORAGE_KEY = "akyol_cart_items_v1";
     const ORDER_STATUSES = ["Ödeme Bekleniyor", "Üretimde", "Yola Çıktı", "Teslim Edildi"];
 
@@ -741,6 +752,9 @@
     }
 
     function normalizeOrderStatus(rawStatus) {
+      if (rawStatus && typeof rawStatus === 'object') {
+        rawStatus = rawStatus.status || rawStatus.durum || rawStatus.orderStatus || '';
+      }
       const s = String(rawStatus || '').trim().toLowerCase();
       if (s.includes('ödeme') || s.includes('odeme') || s.includes('bekliyor') || s.includes('alındı') || s.includes('alindi')) {
         return 'Ödeme Bekleniyor';
@@ -1627,11 +1641,16 @@
       return ord.customerPhone || ord.phone || ord.telefon || ord.tel || '';
     }
 
+    function getOrderNumberValue(ord) {
+      if (!ord || typeof ord !== 'object') return '';
+      return String(ord.orderNo || ord.siparisNo || ord.id || '').trim();
+    }
+
     function matchesOrderQuery(ord, rawQuery) {
       const q = String(rawQuery || '').trim();
       if (!q) return false;
       const qUpper = q.toUpperCase().replace(/\s+/g, '');
-      const ordNo = String(ord.orderNo || '').trim().toUpperCase().replace(/\s+/g, '');
+      const ordNo = getOrderNumberValue(ord).toUpperCase().replace(/\s+/g, '');
       if (ordNo && ordNo === qUpper) return true;
       const qDigits = extractLast10Digits(q);
       const ordDigits = extractLast10Digits(getOrderPhoneValue(ord));
@@ -1642,29 +1661,43 @@
     async function fetchOrdersFromAppsScript(queryFilter) {
       const url = getAppsScriptUrl();
       if (!url) return null;
-      const qParam = queryFilter ? `&q=${encodeURIComponent(queryFilter)}&orderNo=${encodeURIComponent(queryFilter)}` : '&action=syncAll';
+      const qParam = queryFilter
+        ? `&q=${encodeURIComponent(queryFilter)}&orderNo=${encodeURIComponent(queryFilter)}&siparisNo=${encodeURIComponent(queryFilter)}`
+        : '&action=syncAll';
       const sep = url.includes('?') ? '&' : '?';
-      const res = await fetch(`${url}${sep}t=${Date.now()}${qParam}`, { method: 'GET' });
+      const res = await fetch(`${url}${sep}t=${Date.now()}${qParam}`, {
+        method: 'GET',
+        cache: 'no-store'
+      });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json().catch(() => null);
       if (!data) return null;
       if (Array.isArray(data.orders)) return data.orders;
       if (Array.isArray(data)) return data;
       if (data.order && typeof data.order === 'object') return [data.order];
-      return null;
+      if (data.orderNo || data.siparisNo) return [data];
+      return [];
     }
 
     function mergeRemoteOrders(remoteList) {
       if (!Array.isArray(remoteList) || !remoteList.length) return;
       if (!Array.isArray(siteData.orders)) siteData.orders = [];
       remoteList.forEach(rem => {
-        if (!rem || !rem.orderNo) return;
-        const normStatus = normalizeOrderStatus(rem.status);
-        const idx = siteData.orders.findIndex(o => String(o.orderNo || '').toUpperCase() === String(rem.orderNo).toUpperCase());
+        const remNo = getOrderNumberValue(rem);
+        if (!remNo) return;
+        const normStatus = normalizeOrderStatus(rem.status || rem.durum);
+        const normalizedRem = Object.assign({}, rem, {
+          orderNo: remNo,
+          siparisNo: rem.siparisNo || remNo,
+          customerPhone: getOrderPhoneValue(rem),
+          status: normStatus,
+          durum: normStatus
+        });
+        const idx = siteData.orders.findIndex(o => getOrderNumberValue(o).toUpperCase() === remNo.toUpperCase());
         if (idx > -1) {
-          siteData.orders[idx] = Object.assign({}, siteData.orders[idx], rem, { status: normStatus });
+          siteData.orders[idx] = Object.assign({}, siteData.orders[idx], normalizedRem, { status: normStatus, durum: normStatus });
         } else {
-          siteData.orders.unshift(Object.assign({}, rem, { status: normStatus }));
+          siteData.orders.unshift(normalizedRem);
         }
       });
       persistDraftData();
@@ -1791,14 +1824,19 @@
     }
 
     function renderTrackedOrderCard(ord) {
-      const statusText = normalizeOrderStatus(ord.status);
+      const statusText = normalizeOrderStatus(ord.status || ord.durum);
+      const ordNo = getOrderNumberValue(ord) || '-';
+      const custPhone = getOrderPhoneValue(ord) || '-';
       const itemsHtml = (ord.items || []).map(it => {
         const thumb = it.image ? `<img src="${it.image}" class="order-thumb" alt="">` : `<div class="order-noimg">ÜRÜN</div>`;
         const codeTag = it.code ? `<span class="code-badge" style="margin-bottom:2px">Kod: ${it.code}</span><br>` : '';
         return `<div class="order-item-row">${thumb}<div>${codeTag}<strong>${it.title}</strong> (${it.qty} Adet)<br><small>Ölçü: ${it.size}${it.glass ? ' | Cam: ' + it.glass : ''}</small></div></div>`;
       }).join('');
-      const custLine = (ord.customerName || ord.customerPhone) ? `<div style="font-size:11px;color:#555;margin-bottom:4px"><b>Müşteri:</b> ${ord.customerName || '-'} (${ord.customerPhone || '-'})</div>` : '';
-      return `<div class="order-card"><div class="order-card-head"><strong>Sipariş No: ${ord.orderNo}</strong><span class="status-pill">${statusText}</span></div>${custLine}<div style="margin-bottom:6px"><b>Tarih:</b> ${ord.date || '-'} • <b>Toplam:</b> ${formatTL(ord.total || 0)}</div>${ord.note ? `<div style="background:#eef6fc;padding:7px 9px;border-radius:6px;margin-bottom:6px;color:#084298"><b>Not:</b> ${ord.note}</div>` : ''}${itemsHtml}</div>`;
+      const summaryFallback = (!itemsHtml && ord.productSummary)
+        ? `<div style="font-size:12px;color:#333;padding:4px 0"><b>Ürün:</b> ${ord.productSummary}</div>`
+        : '';
+      const custLine = (ord.customerName || custPhone !== '-') ? `<div style="font-size:11px;color:#555;margin-bottom:4px"><b>Müşteri:</b> ${ord.customerName || '-'} (${custPhone})</div>` : '';
+      return `<div class="order-card"><div class="order-card-head"><strong>Sipariş No: ${ordNo}</strong><span class="status-pill">${statusText}</span></div>${custLine}<div style="margin-bottom:6px"><b>Tarih:</b> ${ord.date || '-'} • <b>Toplam:</b> ${formatTL(ord.total || 0)}</div>${ord.note ? `<div style="background:#eef6fc;padding:7px 9px;border-radius:6px;margin-bottom:6px;color:#084298"><b>Not:</b> ${ord.note}</div>` : ''}${itemsHtml}${summaryFallback}</div>`;
     }
 
     async function searchOrderStatus() {
@@ -1808,28 +1846,38 @@
         resBox.innerHTML = '<div style="color:#e74c3c;font-weight:700;font-size:13px">Lütfen sipariş numaranızı veya telefon numaranızı yazınız.</div>';
         return;
       }
-      let matchedOrders = (siteData.orders || []).filter(o => matchesOrderQuery(o, q));
-      if (matchedOrders.length) {
-        resBox.innerHTML = matchedOrders.map(o => renderTrackedOrderCard(o)).join('');
-      } else {
-        resBox.innerHTML = '<div style="font-size:12px;color:#555;padding:6px 0">⏳ Sipariş durumu sorgulanıyor...</div>';
-      }
+      resBox.innerHTML = '<div style="font-size:12px;color:#555;padding:6px 0">⏳ Canlı sipariş durumu sunucudan sorgulanıyor...</div>';
 
+      let remoteError = null;
       try {
         const remoteList = await fetchOrdersFromAppsScript(q);
-        if (remoteList && remoteList.length) {
+        if (Array.isArray(remoteList) && remoteList.length) {
           mergeRemoteOrders(remoteList);
-          matchedOrders = (siteData.orders || []).filter(o => matchesOrderQuery(o, q));
-          if (matchedOrders.length) {
-            resBox.innerHTML = matchedOrders.map(o => renderTrackedOrderCard(o)).join('');
+          const remoteMatched = remoteList.filter(o => matchesOrderQuery(o, q));
+          if (remoteMatched.length) {
+            resBox.innerHTML = remoteMatched.map(o => renderTrackedOrderCard(o)).join('');
             return;
           }
         }
-      } catch (_) {}
-
-      if (!matchedOrders.length) {
-        resBox.innerHTML = '<div style="background:#fff3cd;border:1px solid #ffc107;padding:10px;border-radius:6px;font-size:13px;color:#664d03">Bu sipariş kodu veya telefon numarasına ait aktif kayıt bulunamadı. Siparişinizi yeni verdiyseniz WhatsApp üzerinden bilgi alabilirsiniz.</div>';
+      } catch (err) {
+        remoteError = err;
       }
+
+      const matchedOrders = (siteData.orders || []).filter(o => matchesOrderQuery(o, q));
+      if (matchedOrders.length) {
+        const warnBanner = remoteError
+          ? `<div style="background:#fff3cd;border:1px solid #ffc107;padding:7px 9px;border-radius:6px;font-size:11px;color:#664d03;margin-bottom:8px">⚠️ Sunucuya anlık ulaşılamadı (${remoteError.message}); cihazdaki son kayıt gösteriliyor.</div>`
+          : '';
+        resBox.innerHTML = warnBanner + matchedOrders.map(o => renderTrackedOrderCard(o)).join('');
+        return;
+      }
+
+      if (remoteError) {
+        resBox.innerHTML = `<div style="background:#f8d7da;border:1px solid #f5c2c7;padding:10px;border-radius:6px;font-size:13px;color:#842029">Sunucu bağlantısı kurulamadı (${remoteError.message}). Yönetici panelindeki API/Worker adresini ve CORS ayarlarını kontrol ediniz.</div>`;
+        return;
+      }
+
+      resBox.innerHTML = '<div style="background:#fff3cd;border:1px solid #ffc107;padding:10px;border-radius:6px;font-size:13px;color:#664d03">Bu sipariş kodu veya telefon numarasına ait aktif kayıt bulunamadı. Siparişinizi yeni verdiyseniz WhatsApp üzerinden bilgi alabilirsiniz.</div>';
     }
 
     function renderAdminOrders() {
@@ -1868,6 +1916,7 @@
       if (!siteData.orders[idx]) return;
       const norm = normalizeOrderStatus(val);
       siteData.orders[idx].status = norm;
+      siteData.orders[idx].durum = norm;
       persistDraftData();
       upsertOrderToAppsScript(siteData.orders[idx]);
       renderAdminOrders();
@@ -2574,8 +2623,5 @@
     renderSite();
     syncOrdersFromBackend(false);
   </script>
-
-
-
-
-</body></html>
+</body>
+</html>
