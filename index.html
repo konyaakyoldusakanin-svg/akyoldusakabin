@@ -444,32 +444,32 @@
         <div style="font-size:12px;color:#555;margin-bottom:8px">Siparişler <b>Ödeme Bekleniyor</b>, <b>Üretimde</b>, <b>Yola Çıktı</b> ve <b>Teslim Edildi</b> durumlarıyla yönetilir. Durum değiştiğinde Google Apps Script ile senkronize edilir ve alttaki <b>"Değişiklikleri Canlı Siteye Kaydet"</b> butonuna basabilirsiniz.</div>
         <div id="adminOrdersList"><div class="order-card">
           <div class="order-card-head">
-            <div><strong>SIP-20261210-9553</strong> • Ali Rıza (05334114816) <span class="status-pill">Ödeme Bekleniyor</span><br><small>10.12.2026 00:05:21 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>20.000 TL</b></small></div>
+            <div><strong>SIP-20261210-4292</strong> • Hasan Uzun (0555 555 55 55) <span class="status-pill">Üretimde</span><br><small>10.12.2026 02:01:39 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>8.000 TL</b></small></div>
             <button type="button" class="btn-sm btn-danger" onclick="deleteAdminOrder(0)">Sil</button>
           </div>
-          <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> Selçuklu Konya</div>
-          <div class="order-item-row"><div class="order-noimg">GÖRSEL YOK</div><div><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-weight:800;margin-right:4px">Kod: AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (2 Adet)<br><small>Ölçü: 80x80 cm | Cam: Füme Cam | Tutar: 20.000 TL</small></div></div>
+          <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> Konya</div>
+          <div class="order-item-row"><div class="order-noimg">GÖRSEL YOK</div><div><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-weight:800;margin-right:4px">Kod: AKY-101</span><strong>Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin</strong> (1 Adet)<br><small>Ölçü: 80x80 cm | Cam: Kumlamalı Desen Cam | Tutar: 8.000 TL</small></div></div>
           <div class="two-col" style="margin-top:8px">
-            <select onchange="updateAdminOrderStatus(0, this.value)"><option value="Ödeme Bekleniyor" selected="">Ödeme Bekleniyor</option><option value="Üretimde">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi">Teslim Edildi</option></select>
+            <select onchange="updateAdminOrderStatus(0, this.value)"><option value="Ödeme Bekleniyor">Ödeme Bekleniyor</option><option value="Üretimde" selected="">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi">Teslim Edildi</option></select>
             <input type="text" value="" placeholder="Müşteriye takip notu ekle..." onchange="updateAdminOrderNote(0, this.value)">
           </div>
         </div><div class="order-card">
           <div class="order-card-head">
-            <div><strong>SIP-20261209-8806</strong> • Ahmet Akyol (05326532803) <span class="status-pill">Teslim Edildi</span><br><small>09.12.2026 23:28:39 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>7.500 TL</b></small></div>
+            <div><strong>SIP-20261210-9553</strong> • Ali Rıza (05334114816) <span class="status-pill">Ödeme Bekleniyor</span><br><small>10.12.2026 00:05:21 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>20.000 TL</b></small></div>
             <button type="button" class="btn-sm btn-danger" onclick="deleteAdminOrder(1)">Sil</button>
           </div>
-          <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> Konya</div>
-          <div class="order-item-row"><div class="order-noimg">GÖRSEL YOK</div><div><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-weight:800;margin-right:4px">Kod: AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (1 Adet)<br><small>Ölçü: 80x80 cm | Cam: Şeffaf Cam | Tutar: 7.500 TL</small></div></div>
+          <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> Selçuklu Konya</div>
+          <div class="order-item-row"><div class="order-noimg">GÖRSEL YOK</div><div><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-weight:800;margin-right:4px">Kod: AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (2 Adet)<br><small>Ölçü: 80x80 cm | Cam: Füme Cam | Tutar: 20.000 TL</small></div></div>
           <div class="two-col" style="margin-top:8px">
-            <select onchange="updateAdminOrderStatus(1, this.value)"><option value="Ödeme Bekleniyor">Ödeme Bekleniyor</option><option value="Üretimde">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi" selected="">Teslim Edildi</option></select>
+            <select onchange="updateAdminOrderStatus(1, this.value)"><option value="Ödeme Bekleniyor" selected="">Ödeme Bekleniyor</option><option value="Üretimde">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi">Teslim Edildi</option></select>
             <input type="text" value="" placeholder="Müşteriye takip notu ekle..." onchange="updateAdminOrderNote(1, this.value)">
           </div>
         </div><div class="order-card">
           <div class="order-card-head">
-            <div><strong>SIP-20261209-8627</strong> • Ahmet akyol (05326532803) <span class="status-pill">Teslim Edildi</span><br><small>09.12.2026 22:39:28 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>7.500 TL</b></small></div>
+            <div><strong>SIP-20261209-8806</strong> • Ahmet Akyol (05326532803) <span class="status-pill">Teslim Edildi</span><br><small>09.12.2026 23:28:39 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>7.500 TL</b></small></div>
             <button type="button" class="btn-sm btn-danger" onclick="deleteAdminOrder(2)">Sil</button>
           </div>
-          <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> konya</div>
+          <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> Konya</div>
           <div class="order-item-row"><div class="order-noimg">GÖRSEL YOK</div><div><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-weight:800;margin-right:4px">Kod: AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (1 Adet)<br><small>Ölçü: 80x80 cm | Cam: Şeffaf Cam | Tutar: 7.500 TL</small></div></div>
           <div class="two-col" style="margin-top:8px">
             <select onchange="updateAdminOrderStatus(2, this.value)"><option value="Ödeme Bekleniyor">Ödeme Bekleniyor</option><option value="Üretimde">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi" selected="">Teslim Edildi</option></select>
@@ -477,21 +477,32 @@
           </div>
         </div><div class="order-card">
           <div class="order-card-head">
-            <div><strong>SIP-20261209-1651</strong> • Ali Atlı (05389588625) <span class="status-pill">Teslim Edildi</span><br><small>09.12.2026 23:54:25 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>95.000 TL</b></small></div>
+            <div><strong>SIP-20261209-8627</strong> • Ahmet akyol (05326532803) <span class="status-pill">Teslim Edildi</span><br><small>09.12.2026 22:39:28 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>7.500 TL</b></small></div>
             <button type="button" class="btn-sm btn-danger" onclick="deleteAdminOrder(3)">Sil</button>
+          </div>
+          <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> konya</div>
+          <div class="order-item-row"><div class="order-noimg">GÖRSEL YOK</div><div><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-weight:800;margin-right:4px">Kod: AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (1 Adet)<br><small>Ölçü: 80x80 cm | Cam: Şeffaf Cam | Tutar: 7.500 TL</small></div></div>
+          <div class="two-col" style="margin-top:8px">
+            <select onchange="updateAdminOrderStatus(3, this.value)"><option value="Ödeme Bekleniyor">Ödeme Bekleniyor</option><option value="Üretimde">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi" selected="">Teslim Edildi</option></select>
+            <input type="text" value="" placeholder="Müşteriye takip notu ekle..." onchange="updateAdminOrderNote(3, this.value)">
+          </div>
+        </div><div class="order-card">
+          <div class="order-card-head">
+            <div><strong>SIP-20261209-1651</strong> • Ali Atlı (05389588625) <span class="status-pill">Teslim Edildi</span><br><small>09.12.2026 23:54:25 | Selçuklu | Kredi Kartı (Link ile Ödeme) | <b>95.000 TL</b></small></div>
+            <button type="button" class="btn-sm btn-danger" onclick="deleteAdminOrder(4)">Sil</button>
           </div>
           <div style="font-size:11px;color:#444;margin-bottom:6px"><b>Adres:</b> Selçuklu Konya</div>
           <div class="order-item-row"><div class="order-noimg">GÖRSEL YOK</div><div><span style="background:#eef2f6;border:1px solid #cfd8e3;padding:1px 6px;border-radius:4px;font-weight:800;margin-right:4px">Kod: AKY-103</span><strong>Enzo Kare | Mat Siyah Şeffaf Duş Kabini H:190</strong> (10 Adet)<br><small>Ölçü: 80x80 cm | Cam: Şeffaf Cam | Tutar: 95.000 TL</small></div></div>
           <div class="two-col" style="margin-top:8px">
-            <select onchange="updateAdminOrderStatus(3, this.value)"><option value="Ödeme Bekleniyor">Ödeme Bekleniyor</option><option value="Üretimde">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi" selected="">Teslim Edildi</option></select>
-            <input type="text" value="" placeholder="Müşteriye takip notu ekle..." onchange="updateAdminOrderNote(3, this.value)">
+            <select onchange="updateAdminOrderStatus(4, this.value)"><option value="Ödeme Bekleniyor">Ödeme Bekleniyor</option><option value="Üretimde">Üretimde</option><option value="Yola Çıktı">Yola Çıktı</option><option value="Teslim Edildi" selected="">Teslim Edildi</option></select>
+            <input type="text" value="" placeholder="Müşteriye takip notu ekle..." onchange="updateAdminOrderNote(4, this.value)">
           </div>
         </div></div>
       </div>
 
       <div class="admin-section">
         <h3>6. Tek Tuşla Canlı Yayınla (GitHub Sitesine Girmeden Kaydet)</h3>
-        <div id="publishSummaryBox" class="publish-summary-box">📊 Kontrol Özeti: <strong>3</strong> kayıtlı ürün • <strong>5</strong> kategori • <strong>4</strong> sipariş<br>Durum: Yeni Ekleme / Liste Hazır</div>
+        <div id="publishSummaryBox" class="publish-summary-box">📊 Kontrol Özeti: <strong>3</strong> kayıtlı ürün • <strong>5</strong> kategori • <strong>5</strong> sipariş<br>Durum: Yeni Ekleme / Liste Hazır</div>
         <div class="form-group"><label>GitHub Yayın Anahtarı (Bir kez girmeniz yeterlidir):</label><input type="password" id="ghToken" placeholder="ghp_... ile başlayan anahtarı yapıştırın"><button type="button" class="field-copy-btn" onclick="copyFieldVal('ghToken',this)">📋 Kopyala</button></div>
         <button type="button" class="btn-success" id="publishBtn" onclick="publishToGitHub()">🚀 Değişiklikleri Canlı Siteye Kaydet</button>
         <div id="publishStatus" style="margin-top: 10px; font-weight: 700; font-size: 13px; text-align: center; color: rgb(51, 51, 51);"></div>
@@ -689,6 +700,38 @@
     }
   ],
   "orders": [
+    {
+      "orderNo": "SIP-20261210-4292",
+      "siparisNo": "SIP-20261210-4292",
+      "date": "10.12.2026 02:01:39",
+      "customerName": "Hasan Uzun",
+      "customerPhone": "0555 555 55 55",
+      "phone": "0555 555 55 55",
+      "district": "Selçuklu",
+      "address": "Konya",
+      "productSummary": "[Kod: AKY-101] Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin (80x80 cm | Cam: Kumlamalı Desen Cam, 1 Adet)",
+      "payment": "Kredi Kartı (Link ile Ödeme)",
+      "total": 8000,
+      "totalAmount": 8000,
+      "status": "Üretimde",
+      "durum": "Üretimde",
+      "note": "",
+      "items": [
+        {
+          "code": "AKY-101",
+          "title": "Lüks Serisi | 6 mm Kumlama Desenli Temperli Cam Duşakabin",
+          "image": "",
+          "size": "80x80 cm",
+          "glass": "Kumlamalı Desen Cam",
+          "baza": "Hayır (Bazasız)",
+          "montaj": "Hayır",
+          "qty": 1,
+          "lineTotal": 8000
+        }
+      ],
+      "createdAt": "2026-12-09T23:01:40.641Z",
+      "updatedAt": "2026-12-09T23:01:55.892Z"
+    },
     {
       "orderNo": "SIP-20261210-9553",
       "date": "10.12.2026 00:05:21",
@@ -2832,6 +2875,7 @@
     renderSite();
     syncOrdersFromBackend(false);
   </script>
+
 
 
 
