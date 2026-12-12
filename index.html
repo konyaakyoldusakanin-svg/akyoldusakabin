@@ -385,7 +385,7 @@
             <label style="margin:0">Ölçü ve Fiyat Seçenekleri (Her satıra Ölçü=Fiyat):</label>
             <button type="button" class="btn-sm btn-warn" onclick="fillSizeTemplate()">📐 Temel Şablon</button>
           </div>
-          <textarea id="newSizes" rows="10" oninput="syncBasePriceFromFirstSize();refreshAdminLivePreview()" style="width: 332px; height: 105px;">80x80 cm=
+          <textarea id="newSizes" rows="10" oninput="syncBasePriceFromFirstSize();refreshAdminLivePreview()" style="width: 340px; height: 163px;">80x80 cm=
 90x90 cm=
 100x100 cm=</textarea>
           <div class="template-btn-row">
@@ -397,7 +397,7 @@
         </div>
         <div class="form-group">
           <label>Cam / Model Tipleri &amp; Ek Fark (Seçenek=Fark — Boş bırakırsanız müşteride görünmez):</label>
-          <textarea id="newGlass" rows="3" placeholder="Boş bırakırsanız müşteriye seçenek ve ek fiyat gösterilmez. Eklemek isterseniz her satıra Seçenek=Fiyat yazın (Örn: Füme Cam=500)" oninput="refreshAdminLivePreview()" style="width: 325px; height: 353px;"></textarea>
+          <textarea id="newGlass" rows="3" placeholder="Boş bırakırsanız müşteriye seçenek ve ek fiyat gösterilmez. Eklemek isterseniz her satıra Seçenek=Fiyat yazın (Örn: Füme Cam=500)" oninput="refreshAdminLivePreview()" style="width: 318px; height: 228px;"></textarea>
           <button type="button" class="field-copy-btn" onclick="copyFieldVal('newGlass',this)">📋 Kopyala</button>
         </div>
         <div class="form-group">
@@ -1565,6 +1565,10 @@
       ],
       "desc": "",
       "sizes": [
+        {
+          "label": "Lütfen Ölçü Seçiniz",
+          "price": 6750
+        },
         {
           "label": "En 80-90 cm H 180 cm",
           "price": 6750
