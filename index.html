@@ -149,7 +149,7 @@
       <div class="logo"><span id="logoMainText">AKYOL</span> <span id="logoSubText">DUŞAKABİN</span></div>
       <div class="header-actions">
         <button class="track-btn" onclick="openTrackModal()">📦 Sipariş Takip</button>
-        <button class="cart-btn" onclick="openCart()">🛒 Sepetim (<span id="cartCount">1</span>)</button>
+        <button class="cart-btn" onclick="openCart()">🛒 Sepetim (<span id="cartCount">0</span>)</button>
       </div>
     </div>
   </header>
@@ -282,7 +282,7 @@
         <div class="form-group"><label>Logo İkinci Kelime (Sarı):</label><input type="text" id="admLogoSub"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admLogoSub',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>En Üst Duyuru Bandı:</label><input type="text" id="admTopBar"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admTopBar',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Ana Vitrin Başlığı:</label><input type="text" id="admHeroTitle"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admHeroTitle',this)">📋 Kopyala</button></div>
-        <div class="form-group"><label>Ana Vitrin Alt Açıklaması:</label><textarea id="admHeroSub" rows="2"></textarea><button type="button" class="field-copy-btn" onclick="copyFieldVal('admHeroSub',this)">📋 Kopyala</button></div>
+        <div class="form-group"><label>Ana Vitrin Alt Açıklaması:</label><textarea id="admHeroSub" rows="2" style="width: 311px; height: 15px;"></textarea><button type="button" class="field-copy-btn" onclick="copyFieldVal('admHeroSub',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Teslimat &amp; Üretim Bilgi Kutusu:</label><textarea id="admDeliveryBox" rows="2"></textarea><button type="button" class="field-copy-btn" onclick="copyFieldVal('admDeliveryBox',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Ürün Kartı Teslimat Süresi Rozeti:</label><input type="text" id="admDeliveryBadge"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admDeliveryBadge',this)">📋 Kopyala</button></div>
         <div class="form-group"><label>Sipariş Sorgulama Metni:</label><input type="text" id="admTrackPrompt"><button type="button" class="field-copy-btn" onclick="copyFieldVal('admTrackPrompt',this)">📋 Kopyala</button></div>
@@ -3628,6 +3628,7 @@
     renderSite();
     syncOrdersFromBackend(false);
   </script>
+
 
 
 
