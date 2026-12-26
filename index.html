@@ -141,8 +141,38 @@
     .cart-item-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .cart-item-thumb { width: 46px; height: 46px; border-radius: 6px; object-fit: cover; background: #eef1f5; border: 1px solid #ddd; flex-shrink: 0; }
   </style>
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NV53BGV8');
+  </script>
+  <!-- End Google Tag Manager -->
+  <!-- Google tag (gtag.js) - Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18603703331"></script>
+  <script>
+    gtag('config', 'AW-18603703331');
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof url !== 'undefined' && url) window.location = url;
+      };
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18603703331/jz0CCJGCvdUdEKP496ZF',
+        'value': 1.0,
+        'currency': 'TRY',
+        'event_callback': callback
+      });
+      return false;
+    }
+  </script>
+
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NV53BGV8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <div class="top-bar" id="topBarText">ÖZEL ÖLÇÜ ÜRETİM DUŞAKABİN | 2 YIL CAM GARANTİSİ | KONYA İÇİ HİZMET</div>
   <header>
     <div class="header-inner">
@@ -2197,11 +2227,25 @@
     }
 
     function extractSizeNumbers(label) {
-      return (String(label || '').match(/\d+(?:[.,]\d+)?/g) || []).map(x => Number(x.replace(',', '.'))).filter(n => isFinite(n) && n > 0);
+      // H 180 / H 190 yükseklik bilgisini ölçü rakamlarından ayır.
+      const withoutHeight = String(label || '').replace(/H\s*(?:180|190)\s*cm?/ig, ' ');
+      return (withoutHeight.match(/\d+(?:[.,]\d+)?/g) || []).map(x => Number(x.replace(',', '.'))).filter(n => isFinite(n) && n > 0);
     }
 
-    function evaluateCustomMeasurement(prod, rawInput) {
-      const sizesArr = Array.isArray(prod.sizes) && prod.sizes.length ? prod.sizes : [{ label: 'Standart Ölçü', price: 0 }];
+    function getHeightFilteredSizes(prod, height) {
+      const all = Array.isArray(prod?.sizes) ? prod.sizes : [];
+      const tagged = all.filter(x => /H\s*(?:180|190)\b/i.test(String(x.label || '')));
+      if (!tagged.length || !height) return all;
+      const wanted = tagged.filter(x => new RegExp('H\\s*' + Number(height) + '\\b', 'i').test(String(x.label || '')));
+      // Yüksekliğe özel fiyat tablosu varsa genel (yükseklik yazmayan) satırları
+      // karıştırma; aksi halde iki yükseklik aynı genel fiyat satırına düşebilir.
+      if (wanted.length) return wanted;
+      return all.filter(x => !/H\s*(?:180|190)\b/i.test(String(x.label || '')));
+    }
+
+    function evaluateCustomMeasurement(prod, rawInput, selectedHeight) {
+      const sizesArr = getHeightFilteredSizes(prod, selectedHeight).filter(x => !/lütfen ölçü seçiniz/i.test(String(x.label || '')));
+      const usableSizes = sizesArr.length ? sizesArr : (Array.isArray(prod.sizes) ? prod.sizes : [{ label: 'Standart Ölçü', price: 0 }]);
       const fallbackBase = getProdCustomSizeBase(prod);
       const txt = String(rawInput || '').trim();
       const nums = (txt.match(/\d+(?:[.,]\d+)?/g) || []).map(x => Number(x.replace(',', '.'))).filter(n => isFinite(n) && n > 0);
@@ -2216,7 +2260,7 @@
       } else {
         targetValue = nums[0];
       }
-      const parsedTiers = sizesArr.map((sz, idx) => {
+      const parsedTiers = usableSizes.map((sz, idx) => {
         const sNums = extractSizeNumbers(sz.label);
         const p = parseTL(sz.price);
         let minV = 0, maxV = 0, repV = 0;
@@ -2285,7 +2329,7 @@
       if (!sz) return 0;
       if (sz.value === 'Özel Ölçü') {
         const customInp = card.querySelector('.custom-size-input');
-        const evalRes = evaluateCustomMeasurement(prod, customInp ? customInp.value : '');
+        const evalRes = evaluateCustomMeasurement(prod, customInp ? customInp.value : '', card.querySelector('.height-select')?.value);
         const hint = card.querySelector('.custom-calc-hint');
         if (hint) {
           hint.style.display = 'block';
@@ -2390,8 +2434,11 @@
           ? `<div class="img-wrap" onclick="openDetail(${prod.id})"><img src="${imgs[0]}" class="card-img"><span class="zoom-hint">🔍 İncele</span></div>`
           : `<div class="img-wrap" onclick="openDetail(${prod.id})"><div class="card-img">${prod.title}</div><span class="zoom-hint">🔍 Detayları Gör</span></div>`;
         const specsHtml = (prod.specs || []).map(s => `<li>${s}</li>`).join('');
-        const sizesHtml = sizesArr.map(sz => `<option value="${sz.label}" data-price="${parseTL(sz.price)}">${sz.label} - ${formatTL(sz.price)}</option>`).join('') +
-          `<option value="Özel Ölçü" data-price="${customBase}">Özel Ölçü Yazacağım (${formatTL(customBase)})</option>`;
+        const hasHeightTables = (sizesArr.some(x => /H\s*180/i.test(String(x.label || ''))) && sizesArr.some(x => /H\s*190/i.test(String(x.label || '')))) || /^(luks|duşakabin|dusakabin)$/i.test(String(prod.category || '').trim()) || /duş\s*kabin/i.test(String(prod.title || ''));
+        const heightBlockHtml = hasHeightTables ? `<input type="hidden" class="height-select" value=""><div class="custom-height-buttons" style="display:flex;gap:6px;flex:0 0 auto"><button type="button" class="height-choice-btn" onclick="selectCustomHeight(this,'180')" style="padding:12px 10px;border:1px solid #c9c9c9;border-radius:8px;background:#fff;color:#1b2730;font-weight:700;white-space:nowrap">H 180</button><button type="button" class="height-choice-btn" onclick="selectCustomHeight(this,'190')" style="padding:12px 10px;border:1px solid #c9c9c9;border-radius:8px;background:#fff;color:#1b2730;font-weight:700;white-space:nowrap">H 190</button></div>` : '';
+        const initialSizes = sizesArr.filter(x => !/lütfen ölçü seçiniz/i.test(String(x.label || '')));
+        const sizesHtml = initialSizes.map(sz => `<option value="${sz.label}" data-price="${parseTL(sz.price)}">${sz.label} - ${formatTL(sz.price)}</option>`).join('') +
+          `<option value="Özel Ölçü" data-price="${customBase}">Özel Ölçü Yazacağım</option>`;
         const glassBlockHtml = validGlass.length
           ? `<div class="form-group"><label>Cam / Model Tipi:</label><select class="glass-select" onchange="updatePrice(this)">${validGlass.map(g => `<option value="${g.label}" data-extra="${parseTL(g.extra)}">${g.label}${parseTL(g.extra) > 0 ? ' (+' + formatTL(g.extra) + ')' : ''}</option>`).join('')}</select></div>`
           : '';
@@ -2408,7 +2455,7 @@
         card.dataset.montaj = prodMontaj;
         card.dataset.baza = prodBaza;
         card.dataset.prodId = prod.id;
-        card.innerHTML = `${effectiveDiscount ? `<span class="discount-badge">${effectiveDiscount}</span>` : ''}<span class="shipping-badge">${badgeText}</span>${imgHtml}<div class="card-body">${codeHtml}<div class="card-title" onclick="openDetail(${prod.id})">${prod.title}</div><ul class="specs">${specsHtml}</ul><span class="detail-link" onclick="openDetail(${prod.id})">Teknik Özellikler, Garanti &amp; Teslimat Süresi</span><div class="price-box">${effectiveOldPrice > firstPrice ? `<span class="old-price">${formatTL(effectiveOldPrice)}</span>` : ''}<span class="current-price">${formatTL(firstPrice)}</span></div><div class="form-group"><label>Ölçü Seçiniz:</label><select class="size-select" onchange="onSizeChange(this)">${sizesHtml}</select><input type="text" class="custom-size-input" placeholder="Özel ölçünüzü yazın (Örn: 85x100 veya 155)" style="display:none;margin-top:6px" oninput="updatePrice(this)"><div class="custom-calc-hint"></div></div>${glassBlockHtml}${bazaHtml}${montajHtml}<div class="card-actions"><button class="add-cart-btn" onclick="addToCart(this,${prod.id})">🛒 Sepete Ekle</button><button class="ask-prod-btn" onclick="askProductWhatsApp(${prod.id})">💬 Sor</button></div></div>`;
+        card.innerHTML = `${effectiveDiscount ? `<span class="discount-badge">${effectiveDiscount}</span>` : ''}<span class="shipping-badge">${badgeText}</span>${imgHtml}<div class="card-body">${codeHtml}<div class="card-title" onclick="openDetail(${prod.id})">${prod.title}</div><ul class="specs">${specsHtml}</ul><span class="detail-link" onclick="openDetail(${prod.id})">Teknik Özellikler, Garanti &amp; Teslimat Süresi</span><div class="price-box">${effectiveOldPrice > firstPrice ? `<span class="old-price">${formatTL(effectiveOldPrice)}</span>` : ''}<span class="current-price">${formatTL(firstPrice)}</span></div><div class="form-group"><label>Ölçü Seçiniz:</label><select class="size-select" onchange="onSizeChange(this)">${sizesHtml}</select><div class="custom-measure-row" style="display:none;align-items:stretch;gap:6px;margin-top:6px"><input type="text" class="custom-size-input" placeholder="Ölçünüz (Örn: 85x100)" style="display:block;min-width:0;flex:1;margin:0" oninput="updatePrice(this)"><div class="custom-height-wrap" style="display:flex;align-items:center">${heightBlockHtml}</div></div><div class="custom-calc-hint"></div></div>${glassBlockHtml}${bazaHtml}${montajHtml}<div class="card-actions"><button class="add-cart-btn" onclick="addToCart(this,${prod.id})">🛒 Sepete Ekle</button><button class="ask-prod-btn" onclick="askProductWhatsApp(${prod.id})">💬 Sor</button></div></div>`;
         grid.appendChild(card);
       });
     }
@@ -2418,10 +2465,43 @@
       renderSite();
     }
 
+    function onHeightChange(el) {
+      const card = el.closest('.card');
+      const prod = siteData.products.find(x => x.id === Number(card?.dataset?.prodId));
+      if (!card || !prod) return;
+      const sizeSel = card.querySelector('.size-select');
+      const customBase = getProdCustomSizeBase(prod);
+      const filtered = getHeightFilteredSizes(prod, el.value).filter(x => !/lütfen ölçü seçiniz/i.test(String(x.label || '')));
+      sizeSel.innerHTML = filtered.map(sz => `<option value="${sz.label}" data-price="${parseTL(sz.price)}">${sz.label} - ${formatTL(sz.price)}</option>`).join('') + `<option value="Özel Ölçü" data-price="${customBase}">Özel Ölçü Yazacağım</option>`;
+      sizeSel.disabled = !el.value;
+      if (!el.value) sizeSel.innerHTML = '<option value="">Önce yükseklik seçiniz</option>';
+      updatePrice(el);
+    }
+
+    function selectCustomHeight(btn, height) {
+      const card = btn.closest('.card');
+      if (!card) return;
+      const heightSel = card.querySelector('.height-select');
+      if (!heightSel) return;
+      heightSel.value = String(height);
+      card.querySelectorAll('.height-choice-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.style.background = active ? '#1b2730' : '#fff';
+        b.style.color = active ? '#fff' : '#1b2730';
+        b.style.borderColor = active ? '#1b2730' : '#c9c9c9';
+      });
+      updatePrice(btn);
+    }
+
     function onSizeChange(el) {
       const card = el.closest('.card');
-      const inp = card.querySelector('.custom-size-input');
-      inp.style.display = el.value === 'Özel Ölçü' ? 'block' : 'none';
+      const row = card.querySelector('.custom-measure-row');
+      const customSelected = el.value === 'Özel Ölçü';
+      if (row) row.style.display = customSelected ? 'flex' : 'none';
+      const heightSel = card.querySelector('.height-select');
+      if (heightSel) heightSel.value = '';
+      card.querySelectorAll('.height-choice-btn').forEach(b => b.classList.remove('active'));
       updatePrice(el);
     }
 
@@ -2436,6 +2516,9 @@
       const oldEl = card.querySelector('.old-price');
       const bzFee = parseTL(card.dataset.baza !== undefined ? card.dataset.baza : getProdBazaFee(prod));
       const mjFee = parseTL(card.dataset.montaj !== undefined ? card.dataset.montaj : getProdMontajFee(prod));
+      const heightSel = card.querySelector('.height-select');
+      const sizeSel = card.querySelector('.size-select');
+      if (heightSel && sizeSel && sizeSel.value === 'Özel Ölçü' && !heightSel.value) { pr.textContent = 'H 180 / H 190 seçiniz'; const hint = card.querySelector('.custom-calc-hint'); if (hint) hint.textContent = ''; return; }
       const measureBase = getCardBaseMeasurePrice(card, prod);
       const glassExtra = gl ? (parseTL(gl.options[gl.selectedIndex]?.dataset?.extra) || 0) : 0;
       let total = measureBase + glassExtra;
@@ -2450,7 +2533,9 @@
     }
 
     function openWhatsApp(text) {
-      window.open(['https:/', 'wa.me', '90532' + '6532803'].join('/') + '?text=' + encodeURIComponent(text));
+      // Google Ads: Kişi dönüşümü (WhatsApp iletişim tıklaması)
+      gtag_report_conversion();
+      window.open(['https:/', 'wa.me', '90532' + '6532803'].join('/') + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     }
 
     function askGeneralWhatsApp() {
@@ -2530,14 +2615,17 @@
       const bz = Boolean(bzEl && bzEl.checked);
       const mjEl = card.querySelector('.montaj-check');
       const mj = Boolean(mjEl && mjEl.checked);
+      const heightSel = card.querySelector('.height-select');
+      if (!sz.value) return alert('Lütfen ölçü seçiniz.');
+      if (heightSel && sz.value === 'Özel Ölçü' && !heightSel.value) return alert('Özel ölçünüz için H 180 veya H 190 yüksekliğini seçiniz.');
       let sizeVal = sz.value;
       let measureBase = parseTL(sz.options[sz.selectedIndex].dataset.price) || 0;
       if (sizeVal === 'Özel Ölçü') {
         const cVal = customInp.value.trim();
         if (!cVal) return alert('Lütfen özel ölçünüzü yazınız (Örn: 85x100 veya 155).');
-        const evalRes = evaluateCustomMeasurement(p, cVal);
+        const evalRes = evaluateCustomMeasurement(p, cVal, heightSel?.value);
         measureBase = evalRes.price;
-        sizeVal = `Özel Ölçü: ${cVal} → ${evalRes.matchedLabel}`;
+        sizeVal = `Özel Ölçü: ${cVal}${heightSel ? ' / H ' + heightSel.value + ' cm' : ''} → ${evalRes.matchedLabel}`;
       }
       const bzFee = parseTL(card.dataset.baza !== undefined ? card.dataset.baza : getProdBazaFee(p));
       const mjFee = parseTL(card.dataset.montaj !== undefined ? card.dataset.montaj : getProdMontajFee(p));
@@ -2552,7 +2640,7 @@
         code: p.code || '',
         image: (p.images && p.images.length) ? p.images[0] : '',
         title: p.title,
-        size: sizeVal,
+        size: heightSel && sz.value === 'Özel Ölçü' ? `H ${heightSel.value} cm / ${sizeVal}` : sizeVal,
         glass: glassVal,
         hasBaza: bz,
         baza: bz ? 'Evet (+' + formatTL(bzFee) + ')' : 'Hayır (Bazasız)',
@@ -2839,6 +2927,29 @@
       }
 
       return list;
+    }
+
+    async function syncOrdersFromBackend(showResult = false) {
+      const url = getAppsScriptUrl();
+      if (!url) {
+        if (showResult) showToast("Apps Script bağlantı adresi yönetim ayarlarında girilmemiş.", true);
+        return false;
+      }
+      try {
+        const remoteOrders = await fetchOrdersFromAppsScript("");
+        if (Array.isArray(remoteOrders)) {
+          mergeRemoteOrders(remoteOrders);
+          renderAdminOrders();
+          if (showResult) showToast(`${remoteOrders.length} sipariş durumu senkronize edildi.`, false);
+          return true;
+        }
+        if (showResult) showToast("Sipariş sunucusundan geçerli bir liste alınamadı.", true);
+        return false;
+      } catch (err) {
+        console.error("Sipariş senkronizasyon hatası:", err);
+        if (showResult) showToast("Siparişler alınamadı. Apps Script bağlantısını kontrol edin.", true);
+        return false;
+      }
     }
 
     function mergeRemoteOrders(remoteList) {
